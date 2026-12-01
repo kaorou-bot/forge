@@ -1,5 +1,7 @@
 package forge.gamemodes.rogue.npc;
 
+import forge.util.CardTranslation;
+
 /**
  * Registry of all NPCs in Rogue Commander mode.
  * Holds identity data shared across encounters, boons, and events.
@@ -17,6 +19,10 @@ public enum NPC {
     public final int avatarIndex;
 
 
+
+    public String getDisplayName() {
+        return CardTranslation.getTranslatedName(name);
+    }
 
     NPC(String id, String name, int avatarIndex) {
         this.id = id;

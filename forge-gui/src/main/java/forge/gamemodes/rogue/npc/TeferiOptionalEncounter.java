@@ -4,6 +4,8 @@ import com.google.common.collect.ImmutableList;
 import forge.gamemodes.rogue.RogueMetaProgress;
 import java.util.List;
 
+import static forge.gamemodes.rogue.npc.TeferiEncounter.text;
+
 /**
  * Teferi encounters that can occur independently of his linear story progression.
  */
@@ -13,15 +15,15 @@ public enum TeferiOptionalEncounter implements NPCOptionalEncounter {
         @Override
         public List<String> getStoryTextChunks() {
             return ImmutableList.of(
-                "Teferi offers you his hand. \"Easy, Commander. You're back in the Aether. Take a moment.\"",
-                "He traces a small circle in the air between you. For a moment, its light holds still against " +
+                text("TEMPORAL_ANCHOR.1", "Teferi offers you his hand. \"Easy, Commander. You're back in the Aether. Take a moment.\""),
+                text("TEMPORAL_ANCHOR.2", "He traces a small circle in the air between you. For a moment, its light holds still against " +
                     "your skin. \"A temporal link, anchored here. I establish it just before you leave. If you're " +
                     "killed, or the expedition is lost, I'll revert the time and bring you back here as you were before you left. " +
-                    "It sounds weirder than it is, trust me. That's how I brought you back this time. We'll both remember what happened.\"",
-                "And what's even more important: You'll keep the Echoes gained in all Runs, Win or Loss. Use these memories of the Aether "
-                + "to rebuild lost Aetherworks that make you stronger in future Runs.",
-                "He lowers his hand. \"Well, at least now you know why I have to stay here. Someone has to be here to " +
-                    "bring you back. Just in case you were wondering why I just keep talking instead of coming with you.\""
+                    "It sounds weirder than it is, trust me. That's how I brought you back this time. We'll both remember what happened.\""),
+                text("TEMPORAL_ANCHOR.3", "And what's even more important: You'll keep the Echoes gained in all Runs, Win or Loss. Use these memories of the Aether "
+                + "to rebuild lost Aetherworks that make you stronger in future Runs."),
+                text("TEMPORAL_ANCHOR.4", "He lowers his hand. \"Well, at least now you know why I have to stay here. Someone has to be here to " +
+                    "bring you back. Just in case you were wondering why I just keep talking instead of coming with you.\"")
             );
         }
 
@@ -34,10 +36,10 @@ public enum TeferiOptionalEncounter implements NPCOptionalEncounter {
         @Override
         public List<String> getStoryTextChunks() {
             return ImmutableList.of(
-                "Back already? I meant...keep it up, Commander. You're getting stronger every second that I am watching you.",
-                "Oh, and did you know that I try to keep track of your memories and findings during your Runs?\n"
+                text("CODEX_AND_HISTORY.1", "Back already? I meant...keep it up, Commander. You're getting stronger every second that I am watching you."),
+                text("CODEX_AND_HISTORY.2", "Oh, and did you know that I try to keep track of your memories and findings during your Runs?\n"
                     + "Open the 'Codex' to view and reset your overall game progress, stats, unlocked cards and tutorials.\n"
-                    + "View all your past Runs and Rogue Decks in the 'History'."
+                    + "View all your past Runs and Rogue Decks in the 'History'.")
             );
         }
 
@@ -50,13 +52,13 @@ public enum TeferiOptionalEncounter implements NPCOptionalEncounter {
         @Override
         public List<String> getStoryTextChunks() {
             return ImmutableList.of(
-                "Umm...It might be a bad timing but...Just a quick reminder that you can (and probably should) check 'Content Downloaders' (on the left) and then select 'Check for Updates' from time to time.\n"
-                    + "That way you won't miss any new features, fixes and content.",
-                "If Forge asks which update channel to check, choose 'Release' for a release build or " +
-                    "'Snapshot' for a snapshot build. You can also set the channel under 'Auto updater' in 'Preferences'.",
-                "If a new version is available, choose 'Update Now' and follow Forge's prompts to download " +
-                    "and install it.",
-                "That...probably sounded more complicated than it is..."
+                text("AUTO_UPDATE.1", "Umm...It might be a bad timing but...Just a quick reminder that you can (and probably should) check 'Content Downloaders' (on the left) and then select 'Check for Updates' from time to time.\n"
+                    + "That way you won't miss any new features, fixes and content."),
+                text("AUTO_UPDATE.2", "If Forge asks which update channel to check, choose 'Release' for a release build or " +
+                    "'Snapshot' for a snapshot build. You can also set the channel under 'Auto updater' in 'Preferences'."),
+                text("AUTO_UPDATE.3", "If a new version is available, choose 'Update Now' and follow Forge's prompts to download " +
+                    "and install it."),
+                text("AUTO_UPDATE.4", "That...probably sounded more complicated than it is...")
             );
         }
 

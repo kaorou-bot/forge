@@ -57,7 +57,7 @@ public class NPCProgressDialog {
       comboBox.setSelectedIndex(0);
       levelInputs.put(npc, comboBox);
 
-      panel.add(new FLabel.Builder().text(npc.name).fontSize(14).build(),
+      panel.add(new FLabel.Builder().text(npc.getDisplayName()).fontSize(14).build(),
           "split 2, w 240px!, h 28px!");
       panel.add(comboBox, "w 520px!, h 28px!, wrap");
     }

@@ -247,7 +247,7 @@ final class RogueNodeQuestions {
         List<String> pages = tutorial.getMessageChunks();
         for (int i = 0; i < pages.size(); i++) {
             String page = pages.get(i);
-            int answer = RogueQuestion.ask(q -> new RogueSceneScreen(runOf(run), "tavern", NPC.TEFERI.name, page,
+            int answer = RogueQuestion.ask(q -> new RogueSceneScreen(runOf(run), "tavern", NPC.TEFERI.getDisplayName(), page,
                 RogueSceneScreen.face(NPC.TEFERI.avatarIndex), null, List.of(
                     new RogueButton(localizer.getMessage("lblRogueSkipAllTutorials"), null, RogueButton.State.NORMAL, () -> q.answer(SKIP_ALL)),
                     new RogueButton(localizer.getMessage("lblContinue"), null, RogueButton.State.MAIN, () -> q.answer(CONTINUE)))));

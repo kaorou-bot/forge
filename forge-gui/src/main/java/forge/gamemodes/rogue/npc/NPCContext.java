@@ -23,7 +23,7 @@ public record NPCContext(NPC npc, List<String> flavorTextChunks, List<NPCChoice>
     }
 
     public String displayName() {
-        return displayNameOverride != null ? displayNameOverride : npc.name;
+        return displayNameOverride != null ? displayNameOverride : npc.getDisplayName();
     }
 
     public int avatarIndex() {

@@ -103,7 +103,7 @@ public class RogueNpcProgressScreen extends RogueScreen {
         for (Map.Entry<NPC, RogueButton> entry : selectors.entrySet()) {
             float y = entry.getValue().getTop();
             RogueLook.avatar(g, entry.getKey().avatarIndex, x + 16 * u, y + 2 * u, 24 * u);
-            RogueLook.fit(g, entry.getKey().name, x + 50 * u, y + 8 * u, 1, RogueLook.INK, w / 2 - 54 * u, Align.left);
+            RogueLook.fit(g, entry.getKey().getDisplayName(), x + 50 * u, y + 8 * u, 1, RogueLook.INK, w / 2 - 54 * u, Align.left);
         }
     }
 }
