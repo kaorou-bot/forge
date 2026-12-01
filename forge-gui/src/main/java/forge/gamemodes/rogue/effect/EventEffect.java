@@ -10,6 +10,7 @@ import forge.card.CardRulesPredicates;
 import forge.item.PaperCard;
 import forge.item.PaperCardPredicates;
 import forge.util.MyRandom;
+import forge.util.Localizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -923,7 +924,7 @@ public enum EventEffect implements RogueEffect {
             int result = rollD20();
             if (result == 1) {
                 gainWound(run, ctx);
-                ctx.resultTextOverride = "A floor plate drops under your boot. Darts strike before you can reach cover.";
+                ctx.resultTextOverride = Localizer.getInstance().getLocalizedMetadata("rogue.event.outcome.trap", "A floor plate drops under your boot. Darts strike before you can reach cover.");
                 return;
             }
             if (result <= 9) {
@@ -932,7 +933,7 @@ public enum EventEffect implements RogueEffect {
             }
             if (result <= 19) {
                 addEffectCardAsCarryCard(run, ctx, CarryCardType.ITEM);
-                ctx.resultTextOverride = "You pry a loose stone from the wall and find a sealed coffer behind it.";
+                ctx.resultTextOverride = Localizer.getInstance().getLocalizedMetadata("rogue.event.outcome.coffer", "You pry a loose stone from the wall and find a sealed coffer behind it.");
                 return;
             }
 
@@ -1211,7 +1212,7 @@ public enum EventEffect implements RogueEffect {
         public void applyEffect(RogueRun run, EffectResultContext ctx) {
             gainWound(run, ctx);
             if (ctx.gainedWoundEffect == null) {
-                ctx.resultTextOverride = "You already bear all wounds.";
+                ctx.resultTextOverride = Localizer.getInstance().getLocalizedMetadata("rogue.event.outcome.allWounds", "You already bear all wounds.");
             }
         }
     },

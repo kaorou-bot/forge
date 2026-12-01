@@ -2,6 +2,7 @@ package forge.gamemodes.rogue;
 
 import com.google.common.collect.ImmutableList;
 import forge.gamemodes.rogue.effect.EventEffect;
+import forge.util.Localizer;
 import java.util.List;
 
 /**
@@ -299,20 +300,42 @@ public enum RogueEvent {
                 EventEffect.NOTHING)
         ));
 
-    public record EventChoice(String label, String resultText, EventEffect effect) {}
+    public record EventChoice(String label, String resultText, EventEffect effect, String textKey) {
+        public EventChoice(String label, String resultText, EventEffect effect) {
+            this(label, resultText, effect, null);
+        }
+
+        private EventChoice forEvent(String eventKey) {
+            return new EventChoice(label, resultText, effect, eventKey + "." + effect.name());
+        }
+
+        public String label() {
+            return textKey == null ? label : Localizer.getInstance().getLocalizedMetadata(textKey + ".label", label);
+        }
+
+        public String resultText() {
+            return textKey == null ? resultText : Localizer.getInstance().getLocalizedMetadata(textKey + ".result", resultText);
+        }
+    }
 
     private final String displayName;
+    private final String textKey;
     private final String description;
     private final List<EventChoice> choices;
 
     RogueEvent(String displayName, String description, List<EventChoice> choices) {
         this.displayName = displayName;
         this.description = description;
-        this.choices = choices;
+        this.textKey = "rogue.event." + name();
+        ImmutableList.Builder<EventChoice> localizedChoices = ImmutableList.builder();
+        for (EventChoice choice : choices) {
+            localizedChoices.add(choice.forEvent(textKey));
+        }
+        this.choices = localizedChoices.build();
     }
 
-    public String getDisplayName() { return displayName; }
-    public String getRawDescription() { return description; }
+    public String getDisplayName() { return Localizer.getInstance().getLocalizedMetadata(textKey + ".name", displayName); }
+    public String getRawDescription() { return Localizer.getInstance().getLocalizedMetadata(textKey + ".description", description); }
     public String getDescription() { return TextHelper.stripPreviewMarkers(getRawDescription()); }
     public List<PreviewReference> getPreviewReferences() { return TextHelper.extractPreviewReferences(getRawDescription()); }
     public List<EventChoice> getChoices() { return choices; }
@@ -321,5 +344,5 @@ public enum RogueEvent {
     public boolean isAvailable() { return true; }
 
     @Override
-    public String toString() { return displayName; }
+    public String toString() { return getDisplayName(); }
 }
