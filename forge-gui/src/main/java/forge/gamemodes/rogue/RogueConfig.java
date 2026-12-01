@@ -25,6 +25,7 @@ import forge.localinstance.properties.ForgeConstants;
 import forge.model.FModel;
 import forge.util.FileSection;
 import forge.util.FileUtil;
+import forge.util.Localizer;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -226,8 +227,10 @@ public class RogueConfig {
         }
 
         // Set metadata
-        rogueDeck.setDescription(meta.getProperty("description", ""));
-        rogueDeck.setThemeDescription(meta.getProperty("theme", ""));
+        final Localizer localizer = Localizer.getInstance();
+        final String textKey = "rogue.commander." + baseName + ".";
+        rogueDeck.setDescription(localizer.getLocalizedMetadata(textKey + "description", meta.getProperty("description", "")));
+        rogueDeck.setThemeDescription(localizer.getLocalizedMetadata(textKey + "theme", meta.getProperty("theme", "")));
         rogueDeck.setContributor(meta.getProperty("contributor"));
         rogueDeck.setAvatarIndex(Integer.parseInt(meta.getProperty("avatarIndex", "1")));
         rogueDeck.setSleeveIndex(Integer.parseInt(meta.getProperty("sleeveIndex", "1")));

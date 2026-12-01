@@ -63,6 +63,14 @@ public class Localizer {
         return StandardCharsets.UTF_8.name();
     }
 
+    /** Translate literal metadata (not a MessageFormat pattern); the data file supplies the English original. */
+    public String getLocalizedMetadata(final String key, final String original) {
+        if (english || resourceBundle == null || !resourceBundle.containsKey(key)) {
+            return original;
+        }
+        return resourceBundle.getString(key);
+    }
+
     public String getMessageorUseDefault(final String key, final String defaultValue, final Object... messageArguments) {
         try {
             silent = true;
