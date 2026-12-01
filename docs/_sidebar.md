@@ -9,6 +9,7 @@
   - [Advanced Yield Options](Advanced-Yield-Options.md)
   - [桌面对战皮肤制作入门](DesktopMatchSkin-Guide.zh-CN.md)
   - [桌面对战皮肤 AI 制作规范](DesktopMatchSkin-AI-Spec.zh-CN.md)
+  - [Excluded Sets](Excluded-Sets.md)
 
 - Adventure Mode
 

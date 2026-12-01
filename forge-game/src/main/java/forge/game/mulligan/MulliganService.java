@@ -35,7 +35,9 @@ public class MulliganService {
             whoCanMulligan.add(whoCanMulligan.remove(0));
         }
 
-        boolean firstMullFree = game.getPlayers().size() > 2 || game.getRules().hasAppliedVariant(GameType.Brawl);
+        boolean firstMullFree = game.getPlayers().size() > 2
+                || game.getRules().hasAppliedVariant(GameType.Brawl)
+                || game.getRules().getGameType() == GameType.RogueCommander;
 
         for (Player player : whoCanMulligan) {
             MulliganDefs.MulliganRule rule = StaticData.instance().getMulliganRule();
@@ -85,7 +87,7 @@ public class MulliganService {
         final PlayerDecisionFrame frame = PlayerDecisionFrame.enter(PlayerDecisionFrame.Kind.PLAYER_ACTION, p, null);
         try (frame) {
             final boolean keep = !mulligan.canMulligan()
-                    || p.getController().mulliganKeepHand(firstPlayer, mulligan.tuckCardsDuringMulligan());
+                    || p.getController().mulliganKeepHand(firstPlayer, mulligan.cardsToBottomIfKept());
             if (game.isGameOver() || !p.isInGame()) return false;
             if (keep) {
                 mulligan.keep();

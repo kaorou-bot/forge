@@ -7043,5 +7043,95 @@
     "questId": 52,
     "source": "Return to the spawn point at the center of the wastes and speak to the mage there.",
     "translation": "返回荒地中心的初始地点，与那里的法师交谈。"
+  },
+  {
+    "questId": 54,
+    "source": "Seek Out the Mage",
+    "translation": "寻找法师"
+  },
+  {
+    "questId": 54,
+    "source": "Return to the spawn point at the center of the wastes and ask the mage what Emrakul's fall means.",
+    "translation": "返回荒地中心的初始地点，询问法师伊莫库的陨落意味着什么。"
+  },
+  {
+    "questId": 54,
+    "source": "Find Arzakon's Castle",
+    "translation": "寻找阿扎昆的城堡"
+  },
+  {
+    "questId": 54,
+    "source": "Find the castle that has risen in the wastes.",
+    "translation": "在荒地中找到新近崛起的城堡。"
+  },
+  {
+    "questId": 54,
+    "source": "Defeat Arzakon",
+    "translation": "击败阿扎昆"
+  },
+  {
+    "questId": 54,
+    "source": "Defeat Arzakon, the Doom of Shandalar, inside his castle.",
+    "translation": "在城堡中击败“山德拉之厄”阿扎昆。"
+  },
+  {
+    "questId": 54,
+    "source": "Return to the Mage",
+    "translation": "返回法师身边"
+  },
+  {
+    "questId": 54,
+    "source": "Return to the spawn point at the center of the wastes and tell the mage that Arzakon is gone.",
+    "translation": "返回荒地中心的初始地点，告诉法师阿扎昆已被消灭。"
+  },
+  {
+    "questId": 54,
+    "source": "The Doom of Shandalar",
+    "translation": "山德拉之厄"
+  },
+  {
+    "questId": 54,
+    "source": "With Emrakul gone, the last of the Great Barrier has crumbled. Something ancient has returned to Shandalar.",
+    "translation": "伊莫库陨落后，大屏障的最后残余已经崩塌。某个古老的存在回到了山德拉。"
+  },
+  {
+    "questId": 55,
+    "source": "The Eldrazi Titan",
+    "translation": "奥札奇泰坦"
+  },
+  {
+    "questId": 55,
+    "source": "The mage traded your five keys for the key to Emrakul's castle. Something far older than the guardians waits inside.",
+    "translation": "法师用你交出的五把钥匙换给你一把通往伊莫库城堡的钥匙。里面潜伏着比守护者古老得多的存在。"
+  },
+  {
+    "questId": 55,
+    "source": "Find Emrakul's Castle",
+    "translation": "寻找伊莫库的城堡"
+  },
+  {
+    "questId": 55,
+    "source": "Find Emrakul's castle in the wastes.",
+    "translation": "在荒地中找到伊莫库的城堡。"
+  },
+  {
+    "questId": 55,
+    "source": "Defeat Emrakul",
+    "translation": "击败伊莫库"
+  },
+  {
+    "questId": 55,
+    "source": "Use the strange key to reach Emrakul and defeat her.",
+    "translation": "使用奇异钥匙找到伊莫库，并击败她。"
+  },
+  {
+    "questId": 55,
+    "source": "With Emrakul gone, you feel the last of the Great Barrier crumble. The mage at the Secluded Encampment will want to know.",
+    "translation": "伊莫库已被击败，你感到大屏障的最后残余正在崩塌。隐秘营地的法师想必很想知道这个消息。"
+  },
+  {
+    "questId": 55,
+    "source": "(Continue)",
+    "translation": "（继续）"
   }
 ]

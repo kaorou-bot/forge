@@ -73,6 +73,9 @@ public class VPrompt implements IVDoc<CPrompt> {
         lblOperationClock.setVisible(!text.isEmpty());
         if (parentCell != null) { parentCell.getBody().revalidate(); parentCell.getBody().repaint(); }
     }
+    // Only visible while a confirmation has affected cards to look at
+    private final FButton btnAffectedCards = new FButton(localizer.getMessage("lblShowAffectedCards"));
+    private Runnable affectedCardsAction;
     private CardView card = null;
 
     public void setCardView(final CardView card) {
@@ -105,7 +108,14 @@ public class VPrompt implements IVDoc<CPrompt> {
                 .build();
 
         lblOperationClock.setVisible(false);
+        btnAffectedCards.setVisible(false);
+        btnAffectedCards.addActionListener(e -> {
+            if (affectedCardsAction != null) {
+                affectedCardsAction.run();
+            }
+        });
 
+        btnAffectedCards.addKeyListener(buttonKeyAdapter);
         btnOK.addKeyListener(buttonKeyAdapter);
         btnCancel.addKeyListener(buttonKeyAdapter);
 
@@ -149,6 +159,8 @@ public class VPrompt implements IVDoc<CPrompt> {
         String constraints = largerButtons ? "w 10:50%, h 40%:40%:60px" : "w 10:50%, hmin 24px";
         constraints += ", gaptop 2px!";
 
+        container.add(btnAffectedCards, "span 2, w 10:100%, h 26px!, gaptop 2px, hidemode 3");
+
         container.add(btnOK, constraints);
         container.add(btnCancel, constraints);
     }
@@ -191,6 +203,16 @@ public class VPrompt implements IVDoc<CPrompt> {
     @Override
     public DragTab getTabLabel() {
         return tab;
+    }
+
+    /** @param action opens the affected-cards view, or null to remove the button */
+    public void setAffectedCardsAction(final Runnable action) {
+        affectedCardsAction = action;
+        btnAffectedCards.setVisible(action != null);
+        if (parentCell != null) {
+            parentCell.getBody().revalidate();
+            parentCell.getBody().repaint();
+        }
     }
 
     //========= Retrieval methods

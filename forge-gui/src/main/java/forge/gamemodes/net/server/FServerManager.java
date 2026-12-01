@@ -276,6 +276,7 @@ public final class FServerManager implements IHasForgeLog, HostingServer.Server 
                     });
 
             // Bind and start to accept incoming connections.
+            final EventLoopGroup boss = bossGroup;
             final ChannelFuture ch = (directHosting
                     ? b.bind(port)
                     : b.bind("127.0.0.1", port)).sync().channel().closeFuture();
@@ -286,7 +287,8 @@ public final class FServerManager implements IHasForgeLog, HostingServer.Server 
                     netLog.error(e, "Server channel error");
                 } finally {
                     synchronized (FServerManager.this) {
-                        if (generation == serverGeneration) stopServer();
+                        // Ignore a deliberate shutdown and a stale close notification after a restart.
+                        if (generation == serverGeneration && !boss.isShuttingDown()) stopServer();
                     }
                 }
             }).start();

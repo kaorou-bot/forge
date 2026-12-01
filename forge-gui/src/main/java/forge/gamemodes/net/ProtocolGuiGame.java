@@ -432,6 +432,8 @@ public class ProtocolGuiGame extends NetworkGuiGame implements IHasForgeLog {
         return result != null ? result : defaultIsYes;
     }
 
+    // The inherited confirmation methods use the existing text prompt for network peers.
+
     @Override
     public <T> List<T> getChoices(final String message, final int min, final int max, final List<T> choices, final List<T> selected, final FSerializableFunction<T, String> display) {
         return syncAndSendAndWait(ProtocolMethod.getChoices, message, min, max, choices, selected, display);

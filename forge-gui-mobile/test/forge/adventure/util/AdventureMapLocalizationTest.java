@@ -88,7 +88,7 @@ public class AdventureMapLocalizationTest {
                 }
             }
         }
-        assertEquals(keys.size(), 831);
+        assertEquals(keys.size(), 842);
     }
 
     private static void assertUniqueMembers(final JsonValue node, final String path) {

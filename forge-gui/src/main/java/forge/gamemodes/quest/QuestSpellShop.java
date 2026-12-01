@@ -177,8 +177,12 @@ public class QuestSpellShop {
             return;
         }
 
-        if (confirmPurchase && !SOptionPane.showConfirmDialog(localizer.getMessage("lblPayCreditsToPurchase",
-                totalCost, suffix.toLowerCase(), displayList), title,
+        // the player is told before paying, even with confirmation turned off
+        boolean hiddenInPrecons = itemFlatList.stream()
+                .anyMatch(item -> item instanceof PreconDeck pd && QuestUtilCards.hasHiddenCards(pd.getDeck()));
+        String hiddenNote = hiddenInPrecons ? "\n\n" + Localizer.getInstance().getMessage("lblPurchaseHasHiddenCards") : "";
+        if ((confirmPurchase || hiddenInPrecons) && !SOptionPane.showConfirmDialog(localizer.getMessage("lblPayCreditsToPurchase",
+                totalCost, suffix.toLowerCase(), displayList) + hiddenNote, title,
                 localizer.getMessage("lblBuy"), localizer.getMessage("lblCancel"))) {
             return;
         }
@@ -258,9 +262,9 @@ public class QuestSpellShop {
             else if (item instanceof PreconDeck) {
                 final PreconDeck deck = (PreconDeck) item;
                 for (int i = 0; i < qty; i++) {
-                    FModel.getQuest().getCards().buyPreconDeck(deck, value);
-
-                    itemsToAdd.addAllOfType(deck.getDeck().getMain());
+                    final Deck added = FModel.getQuest().getCards().buyPreconDeck(deck, value);
+                    if (added != null)
+                        itemsToAdd.addAllOfType(added.getMain());
                 }
 
                 SOptionPane.showMessageDialog(localizer.getMessage("lblPurchasedDeckAdded", qty,
@@ -269,6 +273,7 @@ public class QuestSpellShop {
         }
 
         shopManager.removeItems(itemsToBuy);
+        FModel.getQuest().getCards().removeFromShop(itemsToBuy);
         inventoryManager.addItems(itemsToAdd);
     }
 
@@ -328,6 +333,7 @@ public class QuestSpellShop {
 
         inventoryManager.removeItems(itemsToSell);
         shopManager.addItems(itemsToSell);
+        FModel.getQuest().getCards().addToShop(itemsToSell);
     }
 
     public static void sellExtras(IItemManager<InventoryItem> shopManager, IItemManager<InventoryItem> inventoryManager) {
@@ -364,6 +370,7 @@ public class QuestSpellShop {
 
         inventoryManager.removeItems(cardsToRemove);
         shopManager.addItems(cardsToRemove);
+        FModel.getQuest().getCards().addToShop(cardsToRemove);
 
         for (Entry<InventoryItem, Integer> item : cardsToRemove) {
 

@@ -313,7 +313,7 @@ public class AdventureQuestLocalizationTest {
     public void allShandalarQuestsCoverAllDisplayBranchesIncludingFailureAndDecline() {
         final JsonValue entries = new JsonReader().parse(overlay());
         final Array<AdventureQuestData> templates = quests();
-        assertEquals(templates.size, 53);
+        assertEquals(templates.size, 55);
         for (AdventureQuestData quest : templates) {
             final int id = quest.getID();
             final Set<String> expected = new HashSet<>();
@@ -397,7 +397,7 @@ public class AdventureQuestLocalizationTest {
         final JsonValue entries = new JsonReader().parse(overlay());
         final Array<AdventureQuestData> quests = quests();
         final Set<String> unique = new HashSet<>();
-        assertEquals(entries.size, 1409);
+        assertEquals(entries.size, 1427);
         for (JsonValue entry = entries.child; entry != null; entry = entry.next) {
             final int id = entry.getInt("questId");
             final String source = entry.getString("source");

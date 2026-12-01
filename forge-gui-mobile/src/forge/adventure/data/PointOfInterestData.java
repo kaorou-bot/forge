@@ -30,6 +30,7 @@ public class PointOfInterestData implements Serializable {
     public String[] questTags = new String[0];
     public DialogData.ActionData.QuestFlag[] questFlagsToActivate = new DialogData.ActionData.QuestFlag[0];
     public String displayName;
+    public boolean ignoreExcludedSets = false;
 
 
 
@@ -71,14 +72,16 @@ public class PointOfInterestData implements Serializable {
         active=other.active;
         questTags = other.questTags.clone();
         displayName= other.displayName;
+        ignoreExcludedSets = other.ignoreExcludedSets;
         questFlagsToActivate = other.questFlagsToActivate;
     }
 
     public String getDisplayName() {
-        if (displayName == null || displayName.isEmpty()) {
-            return name!=null?name:"";
+        final String label = displayName == null || displayName.isEmpty() ? name : displayName;
+        if (name == null) {
+            return label == null ? "" : label;
         }
-        return displayName;
+        return forge.Forge.getLocalizer().getMessageorUseDefault("adv.poi." + name + ".displayName", label);
     }
 
     private static final Set<String> DUNGEON_TYPES = Set.of("cave", "dungeon", "sidebosseasy", "sidebossmoderate", "sidebosshard");

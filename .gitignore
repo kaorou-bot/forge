@@ -65,6 +65,7 @@ forge-gui-mobile-dev/res
 forge-gui-mobile-dev/testAssets
 
 forge-gui/res/cardsfolder/*.bat
+forge-gui/res/cardsfolder/cardsfolder.zip
 
 # Generated changelog file
 forge-gui/release-files/CHANGES.txt

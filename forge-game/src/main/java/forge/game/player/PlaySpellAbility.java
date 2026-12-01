@@ -203,7 +203,7 @@ public class PlaySpellAbility {
             }
         }
 
-        final CostDecisionMakerBase hcd = controller.getCostDecisionMaker(p, sourceAbility, true, prompt);
+        final CostDecisionMakerBase hcd = controller.getCostDecisionMaker(p, sourceAbility, true, orString);
         boolean mandatory = cost.isMandatory();
 
         //the following costs do not need inputs
@@ -435,11 +435,15 @@ public class PlaySpellAbility {
             prompt = source + "\n" + promptCurrent;
         }
 
+        // a declined payment must only refund the mana abilities activated for it
+        final List<SpellAbility> earlierManaAbilities = new ArrayList<>(sourceAbility.getPayingManaAbilities());
+        sourceAbility.getPayingManaAbilities().clear();
         sourceAbility.clearManaPaid();
         boolean paid = p.getController().payManaCost(cost.getCostMana(), sourceAbility, prompt, null, hcd.isEffect());
         if (!paid) {
             new ManaRefundService(sourceAbility).refundManaPaid();
         }
+        sourceAbility.getPayingManaAbilities().addAll(0, earlierManaAbilities);
         return paid;
     }
 
