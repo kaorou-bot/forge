@@ -427,7 +427,7 @@ public class AssetsDownloader {
         }
         FileHandle destination = Gdx.files.absolute(LANG_DIR);
         destination.mkdirs();
-        for (String fileName : ImmutableList.of("en-US.properties", "zh-CN.properties", "cardnames-zh-CN.txt")) {
+        for (String fileName : ImmutableList.of("en-US.properties", "zh-CN.properties", "cardnames-zh-CN.txt", "rogue-cards-zh-CN.txt")) {
             FileHandle bundledFile = Gdx.files.internal("localization/" + fileName);
             if (bundledFile.exists()) {
                 installAtomically(bundledFile, destination.child(fileName));

@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class AllRogueCommandersUnlocked extends Achievement {
     public AllRogueCommandersUnlocked() {
-        super("AllRogueCommandersUnlocked", "Full Party",
-              "Unlock all Rogue Commanders",
-              "Every legend answers the call.", 0);
+        super("AllRogueCommandersUnlocked", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.AllRogueCommandersUnlocked.name", "Full Party"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.AllRogueCommandersUnlocked.goal", "Unlock all Rogue Commanders"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.AllRogueCommandersUnlocked.flavor", "Every legend answers the call."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class AllRogueCommandersUnlocked extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

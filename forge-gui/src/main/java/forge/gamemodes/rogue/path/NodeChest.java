@@ -44,8 +44,8 @@ public class NodeChest extends RoguePathNode {
     public String toString() {
         List<ChestEffect> effects = getChestEffects();
         return effects.isEmpty()
-            ? "Loot (Treasure)"
-            : "Loot (" + String.join(" / ",
+            ? forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.treasure", "Loot (Treasure)")
+            : forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.loot", "Loot (") + String.join(" / ",
                 effects.stream().map(ChestEffect::getDisplayName).collect(Collectors.toList()))
               + ")";
     }

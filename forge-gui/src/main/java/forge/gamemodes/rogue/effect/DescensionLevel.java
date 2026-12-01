@@ -179,10 +179,10 @@ public enum DescensionLevel implements RogueEffect {
     }
 
     @Override
-    public String getDisplayName() { return name; }
+    public String getDisplayName() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.DescensionLevel." + name() + ".name", name); }
 
     @Override
-    public String getRawDescription() { return description; }
+    public String getRawDescription() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.DescensionLevel." + name() + ".description", description); }
 
     @Override
     public String getEffectCardReference() { return effectCardReference; }

@@ -198,11 +198,11 @@ public class RogueRunsScreen extends RogueScreen {
         float tw = w - cw - 38 * u;
         RogueLook.text(g, localizer.getMessage("lblRogueCurrentRun"), tx, y + 13 * u, 1, RogueLook.DEEP);
         float ty = y + 27 * u;
-        ty += RogueLook.wrap(g, run.getCurrentCommanderName(), tx, ty, tw, 1.5f, RogueLook.INK, Align.left) + 3 * u;
+        ty += RogueLook.wrap(g, forge.gamemodes.rogue.TextHelper.cardName(run.getCurrentCommanderName()), tx, ty, tw, 1.5f, RogueLook.INK, Align.left) + 3 * u;
         int level = run.getDescensionLevel();
         DescensionLevel descension = DescensionLevel.forLevel(level);
         String descensionText = level == 0 ? localizer.getMessage("lblOff")
-            : descension == null ? localizer.getMessage("lblRogueLevel", level) : localizer.getMessage("lblRogueNamedLevel", level, descension.name);
+            : descension == null ? localizer.getMessage("lblRogueLevel", level) : localizer.getMessage("lblRogueNamedLevel", level, descension.getDisplayName());
         ty += RogueLook.wrap(g, localizer.getMessage("lblRogueDescensionLevel", descensionText), tx, ty, tw, 1, RogueLook.SOFT, Align.left) + 4 * u;
         RogueLook.line(g, tx, ty, tx + tw, ty, 1.2f, RogueLook.RULE);
         ty += 7 * u;

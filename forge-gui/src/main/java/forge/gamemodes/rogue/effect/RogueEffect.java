@@ -115,7 +115,7 @@ public interface RogueEffect {
     default String getUIDisplayName() {
         PaperCard effectCard = getEffectCard();
         if (effectCard != null) {
-            return effectCard.getName();
+            return TextHelper.cardName(effectCard.getName());
         }
 
         String effectCardDisplayName = getEffectCardDisplayName();
@@ -126,7 +126,7 @@ public interface RogueEffect {
     default String getUIDisplayText() {
         PaperCard effectCard = getEffectCard();
         if (effectCard != null) {
-            return effectCard.getName();
+            return TextHelper.cardName(effectCard.getName());
         }
 
         String displayName = getEffectCardDisplayName();
@@ -142,7 +142,7 @@ public interface RogueEffect {
         if (effectCard != null && effectCard.getRules() != null
             && effectCard.getRules().getOracleText() != null
             && !StringUtils.isBlank(effectCard.getRules().getOracleText())) {
-            return effectCard.getRules().getOracleText();
+            return TextHelper.cardOracle(effectCard);
         }
 
         if (!getRawDescription().contains("{{Trait}}")) {
@@ -163,19 +163,19 @@ public interface RogueEffect {
             || StringUtils.isBlank(card.getRules().getOracleText())) {
             return getDescription();
         }
-        return card.getRules().getOracleText();
+        return TextHelper.cardOracle(card);
     }
 
     private static String getUIDisplayPrefix(RogueEffect effect) {
-        if (effect instanceof CustomRunModification) return "Run Mod: ";
-        if (effect instanceof WoundEffect) return "Wound - ";
-        if (effect instanceof AetherEffect) return "Aetherwork - ";
-        if (effect instanceof NPCEffect) return "NPC Trait - ";
-        if (effect instanceof EventEffect) return "Event Trait - ";
-        if (effect instanceof ChestEffect) return "Chest Trait - ";
-        if (effect instanceof DescensionLevel) return "Descension - ";
-        if (effect instanceof WrathfulEffect) return "Wrathful - ";
-        if (effect instanceof CursedEffect) return "Cursed - ";
+        if (effect instanceof CustomRunModification) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Run", "Run Mod: ");
+        if (effect instanceof WoundEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Wound", "Wound - ");
+        if (effect instanceof AetherEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Aetherwork", "Aetherwork - ");
+        if (effect instanceof NPCEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.NPC_Trait", "NPC Trait - ");
+        if (effect instanceof EventEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Event_Trait", "Event Trait - ");
+        if (effect instanceof ChestEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Chest_Trait", "Chest Trait - ");
+        if (effect instanceof DescensionLevel) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Descension", "Descension - ");
+        if (effect instanceof WrathfulEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Wrathful", "Wrathful - ");
+        if (effect instanceof CursedEffect) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.prefix.Cursed", "Cursed - ");
         return "";
     }
 

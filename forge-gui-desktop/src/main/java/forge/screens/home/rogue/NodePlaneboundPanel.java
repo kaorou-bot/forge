@@ -108,7 +108,7 @@ public class NodePlaneboundPanel extends NodePanel implements ImageFetcher.Callb
     pnlNameRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 2, 0));
     pnlNameRow.setOpaque(false);
 
-    String planeboundName = showFaceDown ? "???" : node.getRoguePlanebound().planeboundName();
+    String planeboundName = showFaceDown ? "???" : forge.gamemodes.rogue.TextHelper.cardName(node.getRoguePlanebound().planeboundName());
     lblPlaneboundName = new JLabel(planeboundName);
     lblPlaneboundName.setFont(FSkin.getRelativeFont(13).getBaseFont());
     lblPlaneboundName.setForeground(FSkin.getColor(FSkin.Colors.CLR_TEXT).getColor());
@@ -183,7 +183,7 @@ public class NodePlaneboundPanel extends NodePanel implements ImageFetcher.Callb
     flipAnimation.start(() -> {
       isFaceUp = true;
       cardImage.setItem(revealImage);
-      lblPlaneboundName.setText(((NodePlanebound) node).getRoguePlanebound().planeboundName());
+      lblPlaneboundName.setText(forge.gamemodes.rogue.TextHelper.cardName(((NodePlanebound) node).getRoguePlanebound().planeboundName()));
     });
   }
 

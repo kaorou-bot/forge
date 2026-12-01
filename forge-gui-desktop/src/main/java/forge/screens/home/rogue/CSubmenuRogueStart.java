@@ -337,7 +337,7 @@ public enum CSubmenuRogueStart implements ICDoc {
       view.getScrollTheme().setVisible(false);
     } else {
       // Show normal details for unlocked commanders
-      view.setCommanderHeading(deck.getCommanderCardName(), deck.getContributor());
+      view.setCommanderHeading(forge.gamemodes.rogue.TextHelper.cardName(deck.getCommanderCardName()), deck.getContributor());
       view.getLblDescriptionLabel().setText(Localizer.getInstance().getMessage("lblRogueDescriptionLabel"));
       view.getLblDescriptionLock().setVisible(false);
       view.getTxtDescription().setText(deck.getDescription());
@@ -428,14 +428,14 @@ public enum CSubmenuRogueStart implements ICDoc {
     boolean locked = lockText != null;
 
     String levelName = dl != null
-        ? Localizer.getInstance().getMessage("lblRogueNamedLevel", selectedDescensionLevel, dl.name)
+        ? Localizer.getInstance().getMessage("lblRogueNamedLevel", selectedDescensionLevel, dl.getDisplayName())
         : Localizer.getInstance().getMessage("lblRogueLevel", selectedDescensionLevel);
     view.getLblDescensionLevel().setText(levelName);
     view.getLblDescensionLock().setVisible(locked);
     view.getBtnDescensionDown().setVisible(selectedDescensionLevel > 1);
     view.getBtnDescensionUp().setVisible(!locked && selectedDescensionLevel < DescensionLevel.getMaxLevel());
 
-    view.getLblDescensionDesc().setText(locked ? lockText : dl != null ? dl.description : "");
+    view.getLblDescensionDesc().setText(locked ? lockText : dl != null ? dl.getRawDescription() : "");
     updateStartButtonState();
   }
 

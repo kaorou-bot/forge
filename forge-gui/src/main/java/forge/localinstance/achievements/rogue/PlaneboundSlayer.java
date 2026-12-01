@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class PlaneboundSlayer extends Achievement {
     public PlaneboundSlayer() {
-        super("PlaneboundSlayer", "Planebound Slayer",
-              "Defeat every Planebound at least once",
-              "Every Planebound knows your name.", 0);
+        super("PlaneboundSlayer", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.PlaneboundSlayer.name", "Planebound Slayer"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.PlaneboundSlayer.goal", "Defeat every Planebound at least once"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.PlaneboundSlayer.flavor", "Every Planebound knows your name."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class PlaneboundSlayer extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

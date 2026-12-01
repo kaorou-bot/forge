@@ -359,8 +359,7 @@ public enum AetherEffect implements RogueEffect {
         ctx.candidateCards = offers;
         ctx.cardSelectionMinCount = requiredPicks;
         ctx.cardSelectionMaxCount = requiredPicks;
-        ctx.cardSelectionSubtitle = getDisplayName() + " - Choose " + requiredPicks
-            + (requiredPicks == 1 ? " Carry Card." : " Carry Cards.");
+        ctx.cardSelectionSubtitle = getDisplayName() + String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.carry.choose", requiredPicks == 1 ? " - Choose %d Carry Card." : " - Choose %d Carry Cards."), requiredPicks);
         ctx.onCardsSelected = selected -> {
             for (PaperCard card : selected) {
                 addCarryCard(run, ctx, card, typeForCard.apply(card));
@@ -381,15 +380,15 @@ public enum AetherEffect implements RogueEffect {
 
     @Override
     public String getDisplayName() {
-        return displayName;
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.AetherEffect." + name() + ".name", displayName);
     }
 
     @Override
-    public String getRawDescription() { return description; }
+    public String getRawDescription() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.AetherEffect." + name() + ".description", description); }
 
     public String getDescriptionForRank(int rank) {
         int value = getEffectValueAtRank(rank);
-        return String.format(description, value > 0 ? Integer.toString(value) : "?");
+        return String.format(getRawDescription(), value > 0 ? Integer.toString(value) : "?");
     }
 
     @Override
@@ -462,7 +461,7 @@ public enum AetherEffect implements RogueEffect {
         for (int value : getRankValues(upgradeLevel)) {
             values.add(Integer.toString(value));
         }
-        return String.format(description, String.join(" / ", values));
+        return String.format(getRawDescription(), String.join(" / ", values));
     }
 
     /** The value at each rank up to the effective maximum; rank r is at index r - 1. */

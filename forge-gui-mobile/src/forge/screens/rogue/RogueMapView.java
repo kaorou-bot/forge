@@ -457,7 +457,7 @@ public class RogueMapView extends FScrollPane {
             } else {
                 RogueLook.art(g, CodexHelper.getPlaneCard(plane.getRoguePlanebound()), 0, 0, tw, art, alpha);
             }
-            RogueLook.fit(g, down ? "???" : plane.getRoguePlanebound().planeName(), u, art - 0.5f * u, 0.85f, ink, tw - 2 * u, Align.center);
+            RogueLook.fit(g, down ? "???" : forge.gamemodes.rogue.TextHelper.cardName(plane.getRoguePlanebound().planeName()), u, art - 0.5f * u, 0.85f, ink, tw - 2 * u, Align.center);
             RogueLook.item(g, "Life", 2 * u, th - 11.5f * u, 10 * u);
             RogueLook.text(g, String.valueOf(plane.getPlaneboundLife(run.getPath().countPlaneboundRowsUpTo(plane.getRowIndex()))),
                 13 * u, th - 12.5f * u, 0.85f, ink);

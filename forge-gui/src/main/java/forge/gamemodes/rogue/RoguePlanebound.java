@@ -51,7 +51,7 @@ public class RoguePlanebound {
 
     @Override
     public String toString() {
-        return planeName + " (" + planeboundName + ")";
+        return TextHelper.cardName(planeName) + " (" + TextHelper.cardName(planeboundName) + ")";
     }
 
     @Override

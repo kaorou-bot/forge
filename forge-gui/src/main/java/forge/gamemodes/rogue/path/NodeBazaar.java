@@ -22,6 +22,6 @@ public class NodeBazaar extends RoguePathNode {
 
     @Override
     public String toString() {
-        return "Bazaar (Shop)";
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.bazaar", "Bazaar (Shop)");
     }
 }

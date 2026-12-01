@@ -16,6 +16,10 @@ public enum RoguePlaneboundType {
         this.echoReward = echoReward;
     }
 
+    public String getDisplayName() {
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.guard." + name(), name());
+    }
+
     public int getGoldReward() {
         return goldReward;
     }

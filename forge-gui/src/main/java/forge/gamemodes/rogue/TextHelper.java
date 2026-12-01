@@ -123,12 +123,21 @@ public final class TextHelper {
         return parts;
     }
 
+    public static String cardName(String original) {
+        return original == null ? null : forge.util.CardTranslation.getTranslatedName(original);
+    }
+
+    public static String cardOracle(PaperCard card) {
+        String translated = forge.util.CardTranslation.getTranslatedOracle(card.getName());
+        return translated.isEmpty() ? card.getRules().getOracleText() : translated;
+    }
+
     private static String markerLabel(boolean card, String token, String prefix) {
         if ("!".equals(prefix)) { return ""; }
         String label = card ? extractCardNameFromReference(token) : token;
         if (!"@".equals(prefix)) { return label; }
         if (card) {
-            return Localizer.getInstance().getLocalizedMetadata("rogue.preview.card." + label.replace(' ', '_'), label);
+            return Localizer.getInstance().getLocalizedMetadata("rogue.preview.card." + label.replace(' ', '_'), cardName(label));
         }
         KeywordHint hint = KeywordHint.fromToken(token);
         return hint == null ? token : hint.getTitle();
@@ -196,6 +205,11 @@ public final class TextHelper {
             return "";
         }
 
+        String translated = cardName(cardName);
+        if (!translated.equals(cardName)) {
+            int sep = translated.indexOf(" · ");
+            return sep < 0 ? translated : translated.substring(sep + 3);
+        }
         int separatorIndex = cardName.indexOf(EFFECT_CARD_NAME_PREFIX);
         if (separatorIndex >= 0) {
             return cardName.substring(separatorIndex + EFFECT_CARD_NAME_PREFIX.length()).trim();

@@ -169,7 +169,7 @@ public enum VSubmenuRogueMap implements IVSubmenu<CSubmenuRogueMap> {
     lblEchoes.setText(localizer.getMessage("lblRogueEchoTotal", totalEchoes));
 
     if (run != null) {
-      lblCommanderName.setText(run.getCurrentCommanderName());
+      lblCommanderName.setText(forge.gamemodes.rogue.TextHelper.cardName(run.getCurrentCommanderName()));
       lblCommanderAvatar.setIcon(FSkin.getAvatars().get(RogueUIHelper.getAvailableAvatarIndex(run.getSelectedRogueDeck().getAvatarIndex())));
       lblLife.setText(localizer.getMessage(LIFE_TOTAL_KEY, run.getCurrentLife(), run.getMaxLife()));
       lblGold.setText(localizer.getMessage(GOLD_TOTAL_KEY, run.getCurrentGold()));
@@ -217,7 +217,7 @@ public enum VSubmenuRogueMap implements IVSubmenu<CSubmenuRogueMap> {
       DescensionLevel descension = DescensionLevel.forLevel(level);
       if (descension != null) {
         tooltip.append("* ")
-            .append(localizer.getMessage("lblRogueDescensionTooltip", level, descension.name, descension.description))
+            .append(localizer.getMessage("lblRogueDescensionTooltip", level, descension.getDisplayName(), descension.getRawDescription()))
             .append("<br>");
       }
     }
@@ -391,7 +391,7 @@ public enum VSubmenuRogueMap implements IVSubmenu<CSubmenuRogueMap> {
   }
 
   private String buildCarryCardTooltip(CarryCard carryCard, PaperCard paperCard) {
-    return paperCard.getName() + " (" + carryCard.type().label() + ")";
+    return forge.gamemodes.rogue.TextHelper.cardName(paperCard.getName()) + " (" + carryCard.type().label() + ")";
   }
 
   private JPanel createInfoRow() {

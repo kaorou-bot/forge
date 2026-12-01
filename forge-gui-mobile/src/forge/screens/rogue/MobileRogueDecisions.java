@@ -80,7 +80,7 @@ class MobileRogueDecisions implements RogueDecisions {
 
     @Override
     public int choosePortrait(PaperCard commander, int current) {
-        return RogueQuestion.ask(q -> new RoguePortraitScreen(commander.getName(), current, q));
+        return RogueQuestion.ask(q -> new RoguePortraitScreen(forge.gamemodes.rogue.TextHelper.cardName(commander.getName()), current, q));
     }
 
     @Override

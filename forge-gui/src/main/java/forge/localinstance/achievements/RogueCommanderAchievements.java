@@ -49,7 +49,10 @@ public class RogueCommanderAchievements extends AchievementCollection {
 
     @Override
     protected void add(String cardName, String displayName, String flavorText) {
-        add(new RogueCommanderRunWin(cardName, displayName, flavorText));
+        String key = "rogue.victory." + cardName.replaceAll("[^A-Za-z0-9]", "_");
+        String title = Localizer.getInstance().getLocalizedMetadata(key + ".name", displayName);
+        flavorText = Localizer.getInstance().getLocalizedMetadata(key + ".flavor", flavorText);
+        add(new RogueCommanderRunWin(cardName, title, flavorText));
         add(new RogueCommanderHighestDescensionWin(cardName, displayName, flavorText));
     }
 
@@ -295,11 +298,11 @@ public class RogueCommanderAchievements extends AchievementCollection {
 
     private static class EndlessModeWin extends Achievement {
         private EndlessModeWin() {
-            super("EndlessMode", "Endless Mode", "Complete an Endless Trail at", 0,
-                "Level 1.", 1,
-                "Level 2.", 2,
-                "Level 3.", 3,
-                "Level 4.", 4);
+            super("EndlessMode", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.EndlessMode", "Endless Mode"), forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.CompleteanEndlessTrailat", "Complete an Endless Trail at"), 0,
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.Level1", "Level 1."), 1,
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.Level2", "Level 2."), 2,
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.Level3", "Level 3."), 3,
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.Level4", "Level 4."), 4);
         }
 
         @Override
@@ -309,7 +312,7 @@ public class RogueCommanderAchievements extends AchievementCollection {
 
         @Override
         protected String getNoun() {
-            return "Endless Level";
+            return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.endless.EndlessLevel", "Endless Level");
         }
 
         @Override
@@ -321,7 +324,7 @@ public class RogueCommanderAchievements extends AchievementCollection {
     private class RogueCommanderRunWin extends ProgressiveAchievement {
         private RogueCommanderRunWin(String cardName, String displayName, String flavorText) {
             super(cardName, displayName,
-                  "Win a Rogue Commander run with " + CardTranslation.getTranslatedName(cardName),
+                  String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.runWin", "Win a Rogue Commander run with %s"), CardTranslation.getTranslatedName(cardName)),
                   flavorText);
             setHidden(true);
         }
@@ -346,9 +349,8 @@ public class RogueCommanderAchievements extends AchievementCollection {
         private final String commanderName;
 
         private RogueCommanderHighestDescensionWin(String cardName, String displayName, String flavorText) {
-            super(getHighestDescensionAchievementKey(cardName), getDescensionDisplayName(displayName),
-                  "Win a Rogue Commander run with " + CardTranslation.getTranslatedName(cardName)
-                      + " on the highest Descension Level",
+            super(getHighestDescensionAchievementKey(cardName), String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.deepName", "%s"), Localizer.getInstance().getLocalizedMetadata("rogue.deep.commander." + cardName.replaceAll("[^A-Za-z0-9]", "_"), getDescensionDisplayName(displayName))),
+                  String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.deepWin", "Win a Rogue Commander run with %s on the highest Descension Level"), CardTranslation.getTranslatedName(cardName)),
                   flavorText, 0);
             this.commanderName = cardName;
             setHidden(true);
@@ -374,7 +376,7 @@ public class RogueCommanderAchievements extends AchievementCollection {
             if (includeTimestamp) {
                 String formattedTimestamp = getFormattedTimestamp();
                 if (formattedTimestamp != null) {
-                    return "Earned " + formattedTimestamp;
+                    return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
                 }
             }
             return null;

@@ -311,8 +311,8 @@ public enum VSubmenuRogueAether implements IVSubmenu<CSubmenuRogueAether> {
     }
 
     void update(AetherUpgrade upgrade) {
-      lblName.setText(upgrade.name);
-      lblDescription.setText(upgrade.description);
+      lblName.setText(upgrade.getDisplayName());
+      lblDescription.setText(upgrade.getDescription());
       btnUpgrade.setText(Localizer.getInstance().getMessage("lblRogueUpgradeLabel"));
       btnUpgrade.setIcon(new UpgradeCostIcon(upgrade.sparkCost, upgrade.echoCost));
       btnUpgrade.setEnabled(RogueMetaProgress.getInstance().canAffordUpgrade(upgrade));

@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class CodexComplete extends Achievement {
     public CodexComplete() {
-        super("CodexComplete", "Codex",
-              "Complete the Codex",
-              "All records have been uncovered.", 0);
+        super("CodexComplete", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.CodexComplete.name", "Codex"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.CodexComplete.goal", "Complete the Codex"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.CodexComplete.flavor", "All records have been uncovered."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class CodexComplete extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

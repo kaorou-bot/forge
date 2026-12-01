@@ -82,7 +82,7 @@ class NodePlaneboundHelper {
                 humanLobbyPlayer.setAvatarIndex(avatar);
                 humanLobbyPlayer.setSleeveIndex(sleeve);
             };
-            humanLobbyPlayer.setName(currentRun.getCurrentCommanderName());
+            humanLobbyPlayer.setName(forge.gamemodes.rogue.TextHelper.cardName(currentRun.getCurrentCommanderName()));
             humanLobbyPlayer.setAvatarIndex(availableAvatar(currentRun.getSelectedRogueDeck().getAvatarIndex()));
             humanLobbyPlayer.setSleeveIndex(currentRun.getSelectedRogueDeck().getSleeveIndex());
             human.setPlayer(humanLobbyPlayer);
@@ -106,7 +106,7 @@ class NodePlaneboundHelper {
                 null, false, sharedPlaneDeck, null
             );
             LobbyPlayer aiLobbyPlayer = GamePlayerUtil.createAiPlayer(
-                planebound.planeboundName(),
+                forge.gamemodes.rogue.TextHelper.cardName(planebound.planeboundName()),
                 availableAvatar(planebound.avatarIndex()),
                 0);
             ai.setPlayer(aiLobbyPlayer);

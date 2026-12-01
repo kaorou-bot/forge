@@ -253,7 +253,7 @@ public class RogueCodexScreen extends RogueScreen {
         sort(startDeck);
         String credit = experimental && commander.getContributor() != null
             ? l.getMessage("lblRogueContributedBy", commander.getContributor()) : null;
-        main.put(new Head(commander.getName(), 1.3f, RogueLook.INK, credit));
+        main.put(new Head(forge.gamemodes.rogue.TextHelper.cardName(commander.getName()), 1.3f, RogueLook.INK, credit));
         if (!experimental) {
             List<CodexState> rewards = rewardStates(commander, progress);
             String name = commander.getCommanderCardName();
@@ -282,7 +282,7 @@ public class RogueCodexScreen extends RogueScreen {
                 ? l.getMessage("lblRogueSeenCards", CodexHelper.countSeen(rewardStates(deck, progress)), deck.getRewardPoolCards().size())
                 : null;
             list.put(new Choice(open ? deck.getAvatarIndex() : -1,
-                open ? deck.getCommanderCardName() : l.getMessage("lblRogueLockedCommander"),
+                open ? forge.gamemodes.rogue.TextHelper.cardName(deck.getCommanderCardName()) : l.getMessage("lblRogueLockedCommander"),
                 sub, open, compact && deck == commander, compact, () -> {
                     commanderListScrollTop = list.getScrollTop();
                     commander = deck;
@@ -318,14 +318,14 @@ public class RogueCodexScreen extends RogueScreen {
                 list.put(new Head(l.getMessage("lblRoguePlanebounds"), 1.4f, RogueLook.INK));
             }
             for (RoguePlaneboundType type : RoguePlaneboundType.values()) {
-                list.put(new Head(type.name(), 1, RogueLook.DEEP));
+                list.put(new Head(type.getDisplayName(), 1, RogueLook.DEEP));
                 for (RoguePlanebound p : all) {
                     if (p.type() != type) {
                         continue;
                     }
                     boolean known = progress.hasEncounteredPlanebound(p);
-                    list.put(new Choice(known ? p.avatarIndex() : -1, known ? p.planeboundName() : l.getMessage("lblRogueUnknownPlanebound"),
-                        known && !compact ? p.planeName() : null, known, compact && p == planebound, compact, () -> {
+                    list.put(new Choice(known ? p.avatarIndex() : -1, known ? forge.gamemodes.rogue.TextHelper.cardName(p.planeboundName()) : l.getMessage("lblRogueUnknownPlanebound"),
+                        known && !compact ? forge.gamemodes.rogue.TextHelper.cardName(p.planeName()) : null, known, compact && p == planebound, compact, () -> {
                             planebound = p;
                             detail = true;
                             build();
@@ -359,7 +359,7 @@ public class RogueCodexScreen extends RogueScreen {
         sort(commanders);
         sort(cards);
         List<CodexState> states = cards.stream().map(Entry::state).collect(Collectors.toList());
-        main.put(new Head(shown.planeboundName() + " - " + shown.planeName(), 1.3f, RogueLook.INK));
+        main.put(new Head(forge.gamemodes.rogue.TextHelper.cardName(shown.planeboundName()) + " - " + forge.gamemodes.rogue.TextHelper.cardName(shown.planeName()), 1.3f, RogueLook.INK));
         main.put(new Note(String.join("   ", l.getMessage("lblRoguePlaneboundSlain", progress.getPlaneboundWins(shown)),
             l.getMessage("lblRoguePlaneboundDefeats", progress.getPlaneboundLosses(shown)),
             l.getMessage("lblRogueSeenCards", CodexHelper.countSeen(states), states.size())), RogueLook.SOFT, Align.left));
@@ -907,7 +907,7 @@ public class RogueCodexScreen extends RogueScreen {
             if (seen) {
                 g.resetAlphaComposite();
             }
-            RogueLook.fit(g, effect.getEffectCard().getName(), 36 * u, 2 * u, 1.1f, seen ? RogueLook.SOFT : RogueLook.DEEP, w - 44 * u, Align.left);
+            RogueLook.fit(g, forge.gamemodes.rogue.TextHelper.cardName(effect.getEffectCard().getName()), 36 * u, 2 * u, 1.1f, seen ? RogueLook.SOFT : RogueLook.DEEP, w - 44 * u, Align.left);
             RogueLook.wrap(g, text(), 36 * u, 18 * u, w - 46 * u, 1, seen ? RogueLook.SOFT : RogueLook.INK, Align.left);
         }
     }

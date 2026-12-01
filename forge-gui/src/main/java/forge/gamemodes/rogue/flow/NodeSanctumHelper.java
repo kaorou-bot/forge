@@ -109,7 +109,7 @@ class NodeSanctumHelper {
         boolean restEnabled = canPayRestCost && (effectiveHealAmount > 0 || hasWounds);
 
         Localizer localizer = Localizer.getInstance();
-        final String woundMarker = "{{Wound}}";
+        final String woundMarker = "@{{Wound}}";
         String restDescription;
         if (sanctumCtx.restLifeGainDisabled) {
             restDescription = localizer.getMessage("lblRogueCureWounds", woundMarker);

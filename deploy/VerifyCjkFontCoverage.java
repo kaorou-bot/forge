@@ -19,6 +19,7 @@ public final class VerifyCjkFontCoverage {
             "forge-gui-android", "assets", "bundled-font", "SourceHanSansCN.ttf");
     private static final List<Path> REQUIRED_TEXT = List.of(
             Path.of("forge-gui", "res", "languages", "cardnames-zh-CN.txt"),
+            Path.of("forge-gui", "res", "languages", "rogue-cards-zh-CN.txt"),
             Path.of("forge-gui", "res", "languages", "zh-CN.properties"),
             Path.of("forge-gui", "res", "adventure", "Shandalar", "languages", "quest-text-zh-CN.json"),
             Path.of("forge-gui", "src", "main", "resources", "forge-community-release-notes-zh-CN.txt"));

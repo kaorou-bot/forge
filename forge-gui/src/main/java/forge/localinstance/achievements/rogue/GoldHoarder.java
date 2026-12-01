@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class GoldHoarder extends Achievement {
     public GoldHoarder() {
-        super("GoldHoarder", "Gold Hoarder",
-              "Have 15 or more Gold during a Rogue Commander run",
-              "Fortune favors the bold.", 0);
+        super("GoldHoarder", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.GoldHoarder.name", "Gold Hoarder"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.GoldHoarder.goal", "Have 15 or more Gold during a Rogue Commander run"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.GoldHoarder.flavor", "Fortune favors the bold."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class GoldHoarder extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

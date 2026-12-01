@@ -59,9 +59,16 @@ public class CardTranslation {
     }
 
     private static void readTranslationFile(String language, String languagesDirectory) {
-        String filename = "cardnames-" + language + ".txt";
+        if ("zh-CN".equalsIgnoreCase(language) && Files.isRegularFile(Paths.get(languagesDirectory, "rogue-cards-zh-CN.txt"))) {
+            readTranslationFile(language, languagesDirectory, "rogue-cards-zh-CN.txt");
+        }
+        // Prefer the independently maintained card table if it later covers one of these cards.
+        readTranslationFile(language, languagesDirectory, "cardnames-" + language + ".txt");
+    }
 
-        try (LineReader translationFile = new LineReader(Files.newInputStream(Paths.get(languagesDirectory + filename)), StandardCharsets.UTF_8)) {
+    private static void readTranslationFile(String language, String languagesDirectory, String filename) {
+
+        try (LineReader translationFile = new LineReader(Files.newInputStream(Paths.get(languagesDirectory, filename)), StandardCharsets.UTF_8)) {
             for (String line : translationFile.readLines()) {
                 // Only the first three pipes delimit the four translation fields.
                 // Oracle text can legitimately contain pipes (for example, dice-roll tables).
@@ -92,7 +99,7 @@ public class CardTranslation {
             }
         } catch (IOException e) {
             if (!"en-US".equalsIgnoreCase(language))
-                System.err.println("Error reading translation file: cardnames-" + language + ".txt");
+                System.err.println("Error reading translation file: " + filename);
         }
     }
 
@@ -112,6 +119,9 @@ public class CardTranslation {
                 } else if (knownEffectNames.contains(name)) {
                     return translateKnownEffectNames(name);
                 } else {
+                    if (name.startsWith("Endless Mode - Level ") && name.substring("Endless Mode - Level ".length()).matches("[0-9]+")) {
+                        return Localizer.getInstance().getLocalizedMetadata("rogue.endless.levelPrefix", "Endless Mode - Level ") + name.substring("Endless Mode - Level ".length());
+                    }
                     String tname = translatednames.get(name);
                     return (tname == null || tname.isEmpty()) ? name : tname;
                 }

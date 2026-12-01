@@ -117,6 +117,7 @@
                     <include>en-US.properties</include>
                     <include>zh-CN.properties</include>
                     <include>cardnames-zh-CN.txt</include>
+                    <include>rogue-cards-zh-CN.txt</include>
                 </includes>
                 <targetPath>assets/localization</targetPath>
             </resource>

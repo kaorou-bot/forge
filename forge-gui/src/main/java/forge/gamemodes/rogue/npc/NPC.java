@@ -21,7 +21,7 @@ public enum NPC {
 
 
     public String getDisplayName() {
-        return CardTranslation.getTranslatedName(name);
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.npc." + id, CardTranslation.getTranslatedName(name));
     }
 
     NPC(String id, String name, int avatarIndex) {

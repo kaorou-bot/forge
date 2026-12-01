@@ -214,10 +214,10 @@ public enum CustomRunModification implements RogueEffect {
     public String getId() { return id; }
 
     @Override
-    public String getDisplayName() { return displayName; }
+    public String getDisplayName() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.CustomRunModification." + name() + ".name", displayName); }
 
     @Override
-    public String getRawDescription() { return description; }
+    public String getRawDescription() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.CustomRunModification." + name() + ".description", description); }
 
     public RogueDeck createRogueDeck(RogueDeck selectedDeck, List<PaperCard> chosenCommanders,
             BiFunction<RogueDeck, EffectResultContext, List<PaperCard>> selectCards) {

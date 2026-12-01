@@ -135,6 +135,8 @@ public class NodePlanebound extends RoguePathNode {
         RoguePlaneboundType type = getPlaneboundType();
         String typeStr = type == RoguePlaneboundType.BOSS ? "Boss" :
                         type == RoguePlaneboundType.ELITE ? "Elite" : "Plane";
-        return typeStr + ": " + roguePlanebound.planeName() + " (vs " + roguePlanebound.planeboundName() + ")";
+        return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.opponent", "%s: %s (vs %s)"),
+            forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node." + typeStr, typeStr),
+            forge.gamemodes.rogue.TextHelper.cardName(roguePlanebound.planeName()), forge.gamemodes.rogue.TextHelper.cardName(roguePlanebound.planeboundName()));
     }
 }

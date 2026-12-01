@@ -716,10 +716,10 @@ public enum NPCEffect implements RogueEffect {
     public String getId() { return id; }
 
     @Override
-    public String getDisplayName() { return displayName; }
+    public String getDisplayName() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.NPCEffect." + name() + ".name", displayName); }
 
     @Override
-    public String getRawDescription() { return formatEffectCardDescription(description); }
+    public String getRawDescription() { return formatEffectCardDescription(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.NPCEffect." + name() + ".description", description)); }
 
     @Override
     public String getEffectCardReference() { return effectCardReference; }

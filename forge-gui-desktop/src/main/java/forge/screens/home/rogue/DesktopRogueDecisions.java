@@ -53,7 +53,7 @@ class DesktopRogueDecisions implements RogueDecisions {
     @Override
     public int choosePortrait(PaperCard commander, int current) {
         int[] chosen = {current};
-        AvatarSelector avatarSelector = new AvatarSelector(commander.getName(),
+        AvatarSelector avatarSelector = new AvatarSelector(forge.gamemodes.rogue.TextHelper.cardName(commander.getName()),
             RogueUIHelper.getAvailableAvatarIndex(current), List.of());
         for (FLabel avatar : avatarSelector.getSelectables()) {
             int avatarIndex = Integer.parseInt(avatar.getName().substring(11));

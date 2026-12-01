@@ -301,7 +301,7 @@ public class RogueDeckEditor extends FDeckEditor {
 
         @Override
         public String getDeckDisplayName() {
-            return run.getCurrentCommanderName();
+            return forge.gamemodes.rogue.TextHelper.cardName(run.getCurrentCommanderName());
         }
 
         @Override

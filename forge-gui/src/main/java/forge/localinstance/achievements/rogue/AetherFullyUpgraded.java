@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class AetherFullyUpgraded extends Achievement {
     public AetherFullyUpgraded() {
-        super("AetherFullyUpgraded", "Aether",
-              "Upgrade Aether to its highest level",
-              "The Aether is rebuilt.", 0);
+        super("AetherFullyUpgraded", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.AetherFullyUpgraded.name", "Aether"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.AetherFullyUpgraded.goal", "Upgrade Aether to its highest level"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.AetherFullyUpgraded.flavor", "The Aether is rebuilt."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class AetherFullyUpgraded extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

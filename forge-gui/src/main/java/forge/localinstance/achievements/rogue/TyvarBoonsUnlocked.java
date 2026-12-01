@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class TyvarBoonsUnlocked extends Achievement {
     public TyvarBoonsUnlocked() {
-        super("TyvarBoonsUnlocked", "Tyvar",
-              "Unlock Tyvar's run-start boons",
-              "The training begins.", 0);
+        super("TyvarBoonsUnlocked", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.TyvarBoonsUnlocked.name", "Tyvar"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.TyvarBoonsUnlocked.goal", "Unlock Tyvar's run-start boons"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.TyvarBoonsUnlocked.flavor", "The training begins."), 0);
         setHidden(true);
     }
 
@@ -27,7 +27,7 @@ public class TyvarBoonsUnlocked extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

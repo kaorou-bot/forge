@@ -77,10 +77,10 @@ public record RogueStart(RogueDeck deck, boolean custom, Set<CustomRunModificati
         String commanderName = deck.getCommanderCardName();
         int maxUnlocked = progress.getMaxDescensionUnlocked(commanderName);
         if (maxUnlocked == 0) {
-            return localizer.getMessage("lblRogueUnlockCommanderDescensionHint", commanderName);
+            return localizer.getMessage("lblRogueUnlockCommanderDescensionHint", forge.gamemodes.rogue.TextHelper.cardName(commanderName));
         }
         return level > maxUnlocked
-            ? localizer.getMessage("lblRogueUnlockNextDescensionHint", commanderName, level - 1, level)
+            ? localizer.getMessage("lblRogueUnlockNextDescensionHint", forge.gamemodes.rogue.TextHelper.cardName(commanderName), level - 1, level)
             : null;
     }
 

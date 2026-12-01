@@ -66,10 +66,10 @@ public enum WoundEffect implements RogueEffect {
     public String getId() { return id; }
 
     @Override
-    public String getDisplayName() { return displayName; }
+    public String getDisplayName() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.WoundEffect." + name() + ".name", displayName); }
 
     @Override
-    public String getRawDescription() { return description; }
+    public String getRawDescription() { return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.mod.WoundEffect." + name() + ".description", description); }
 
     @Override
     public String getEffectCardReference() { return effectCardReference; }

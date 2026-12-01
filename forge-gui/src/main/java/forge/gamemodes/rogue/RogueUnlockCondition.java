@@ -111,14 +111,14 @@ public class RogueUnlockCondition {
     public String getDescription() {
         if (conditions.containsKey(KEY_DEFAULT)) {
             return Boolean.parseBoolean(conditions.get(KEY_DEFAULT))
-                ? "Always available"
-                : "Locked";
+                ? forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlock.always", "Always available")
+                : forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlock.locked", "Locked");
         }
 
         StringBuilder sb = new StringBuilder();
         for (Map.Entry<String, String> entry : conditions.entrySet()) {
             if (sb.length() > 0) {
-                sb.append(" AND ");
+                sb.append(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlock.and", " AND "));
             }
             sb.append(getConditionDescription(entry.getKey(), entry.getValue()));
         }
@@ -130,7 +130,7 @@ public class RogueUnlockCondition {
      */
     private String getConditionDescription(String key, String value) {
         // Non-stat conditions
-        if (KEY_WIN_WITH_COMMANDER.equals(key)) return "Win a Run with " + value;
+        if (KEY_WIN_WITH_COMMANDER.equals(key)) return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlock.win", "Win a Run with %s"), TextHelper.cardName(value));
 
         // Stat-backed conditions — look up by enum key
         RogueStats stat = RogueStats.fromKey(key);

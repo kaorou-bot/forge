@@ -124,7 +124,7 @@ public class CardSelectionDialog {
     final int VIEW_DECK_OPTION = 1;
     int result;
     do {
-      optionPane = new FOptionPane(null, title, null, wrapper, List.of("OK", Localizer.getInstance().getMessage("lblViewDeck")), 0);
+      optionPane = new FOptionPane(null, title, null, wrapper, List.of(Localizer.getInstance().getMessage("lblOK"), Localizer.getInstance().getMessage("lblViewDeck")), 0);
       optionPane.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
       RogueUIHelper.disableSpacebarButtonActivation(optionPane.getContentPane());
       optionPane.getTitleBar().setVisible(false);

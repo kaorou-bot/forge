@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class Speedrunner extends Achievement {
     public Speedrunner() {
-        super("Speedrunner", "Speedrunner",
-              "Win a Rogue Commander run in under 20 minutes",
-              "No time to loot.", 0);
+        super("Speedrunner", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Speedrunner.name", "Speedrunner"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Speedrunner.goal", "Win a Rogue Commander run in under 20 minutes"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Speedrunner.flavor", "No time to loot."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class Speedrunner extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

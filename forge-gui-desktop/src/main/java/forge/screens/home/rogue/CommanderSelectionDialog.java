@@ -46,7 +46,7 @@ public class CommanderSelectionDialog {
       return selected;
     }
     return selectCommander(partners,
-        Localizer.getInstance().getMessage("lblChoosePartnerFor", commander.getName()), commander);
+        Localizer.getInstance().getMessage("lblChoosePartnerFor", forge.gamemodes.rogue.TextHelper.cardName(commander.getName())), commander);
   }
 
   private List<PaperCard> selectCommander(List<PaperCard> commanders, String title, PaperCard chosenCommander) {

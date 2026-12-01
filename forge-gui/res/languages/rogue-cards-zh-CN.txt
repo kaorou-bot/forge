@@ -1,0 +1,165 @@
+Aetherwork - Continuum Engine 1|乙太装置 · 连续引擎 1|特质|首次落败时改为以5点生命复苏。
+Aetherwork - Continuum Engine 2|乙太装置 · 连续引擎 2|特质|首次落败时改为以10点生命复苏。
+Aetherwork - Continuum Engine 3|乙太装置 · 连续引擎 3|特质|首次落败时改为以15点生命复苏。
+Aetherwork - Fractured Binding 1|乙太装置 · 破碎束缚 1|特质|你从统帅区施放指挥官的费用减少{1}。
+Aetherwork - Fractured Binding 2|乙太装置 · 破碎束缚 2|特质|你从统帅区施放指挥官的费用减少{2}。
+Aetherwork - Fractured Binding 3|乙太装置 · 破碎束缚 3|特质|你从统帅区施放指挥官的费用减少{3}。
+Aetherwork - Fractured Binding 4|乙太装置 · 破碎束缚 4|特质|你从统帅区施放指挥官的费用减少{4}。
+Aetherwork - Opening Vision 1|乙太装置 · 先见 1|特质|每场对局的起手牌多一张。
+Aetherwork - Opening Vision 2|乙太装置 · 先见 2|特质|每场对局的起手牌多两张。
+Aetherwork - Restoration Chamber 1|乙太装置 · 复原室 1|特质|每赢得一场对局，你便获得2点生命。
+Aetherwork - Restoration Chamber 2|乙太装置 · 复原室 2|特质|每赢得一场对局，你便获得4点生命。
+Aetherwork - Restoration Chamber 3|乙太装置 · 复原室 3|特质|每赢得一场对局，你便获得6点生命。
+Aetherwork - Restoration Chamber 4|乙太装置 · 复原室 4|特质|每赢得一场对局，你便获得8点生命。
+Aetherwork - Spark Kindle 1|乙太装置 · 引燃火花 1|特质|每场对局开始时，你套牌中的一张基本地已在战场上。
+Aetherwork - Spark Kindle 2|乙太装置 · 引燃火花 2|特质|每场对局开始时，你套牌中的两张基本地已在战场上。
+Aetherwork - Spark Kindle 3|乙太装置 · 引燃火花 3|特质|每场对局开始时，你套牌中的三张基本地已在战场上。
+Aetherwork - Spellwright's Press|乙太装置 · 咒匠印坊|特质|你施放的卷轴不能被反击。
+Aetherwork - Zhalfirin Ward|乙太装置 · 赛费尔结界|特质|由你操控的同伴和物品具有辟邪和不灭异能。
+Rogue - Carry Card Enabler|远征 · 携行牌许可|指挥官远征调整项|你可以从统帅区使用物品、伙伴和卷轴。
+Chest Trait - Banner Of Champions|宝箱特质 · 斗士战旗|特质|由你操控的生物得+1/+1且具有警戒异能。
+Chest Trait - Banner Of Chrysalis|宝箱特质 · 蝶蛹战旗|特质|由你操控的衍生生物具有飞行异能。
+Chest Trait - Banner Of Fervor|宝箱特质 · 热忱战旗|特质|由你操控的生物具有敏捷异能。
+Chest Trait - Banner Of Rites|宝箱特质 · 仪典战旗|特质|由你操控的生物具有「{T}：加一点任意颜色的法术力。」
+Chest Trait - Banner Of Stensia|宝箱特质 · 史顿襄战旗|特质|由你操控的生物具有先攻异能。
+Chest Trait - Banner Of War|宝箱特质 · 战争之旗|特质|由你操控的生物具有威慑异能。
+Chest Trait - Charm Of Ascendancy|宝箱特质 · 霸权护符|特质|在你的结束步骤开始时，在至多两个目标由你操控的生物上各放置一个+1/+1指示物。
+Chest Trait - Charm Of Fae|宝箱特质 · 仙灵护符|特质|在每个结束步骤开始时，若你本回合既施放过生物咒语也施放过非生物咒语，则派出一个线索、一个食品和一个珍宝衍生物。
+Chest Trait - Charm Of High Score|宝箱特质 · 佳绩护符|特质|在你的结束步骤开始时，若你操控的某个生物的力量为战场上所有生物中最大者，则抓一张牌。
+Chest Trait - Charm Of The Dead|宝箱特质 · 亡者护符|特质|在你的结束步骤开始时，若本回合中有一个或数个生物死去，则你获得等量的生命。
+Chest Trait - Charm Of The God-Pharaoh|宝箱特质 · 法老神护符|特质|在你的结束步骤开始时，每位对手各失去等同于由你操控且已横置的生物数量之生命。
+Chest Trait - Charm Of The Traveler|宝箱特质 · 旅人护符|特质|在你的结束步骤开始时，放逐至多一个目标由你操控的生物，然后将它在其拥有者的操控下移回战场。
+Chest Trait - Charm Of The Wasteland|宝箱特质 · 荒原护符|特质|略过你的抓牌步骤。\n在你的维持开始时，放逐你牌库顶的两张牌。本回合中你可以使用这些牌。
+Chest Trait - Charm Of Wilderness|宝箱特质 · 荒野护符|特质|在你的结束步骤开始时，重置所有由你操控的地。
+Chest Trait - Idol Of Broodhearts|宝箱特质 · 育群神像|特质|在你的维持开始时，刺探1。
+Chest Trait - Idol Of Darkness|宝箱特质 · 黑暗神像|特质|在你的维持开始时，你可以展示你的牌库顶牌并将它置于你手上。若你如此作，则你失去等同于其法术力值的生命。
+Chest Trait - Idol Of Dread|宝箱特质 · 惊惧神像|特质|在你的维持开始时，你可以失去1点生命并囤尸1。\n（在一个由你操控的军队上放置一个+1/+1指示物。若你未操控军队，则先派出一个0/0黑色灵俑／军队衍生生物。）
+Chest Trait - Idol Of Embers|宝箱特质 · 余烬神像|特质|在你的维持开始时，余烬神像对每位对手各造成1点伤害。
+Chest Trait - Idol Of Ivory|宝箱特质 · 象牙神像|特质|在你的维持开始时，若你手上有七张或更多牌，则你获得3点生命。
+Chest Trait - Idol Of Luck|宝箱特质 · 幸运神像|特质|在你的维持开始时，放逐你的牌库顶牌。本回合中你可以使用该牌。
+Chest Trait - Idol Of Many Eyes|宝箱特质 · 多眼神像|特质|在你的维持开始时，占卜1。
+Chest Trait - Idol Of The Ringcaller|宝箱特质 · 唤戒者神像|特质|在你的维持开始时，魔戒引诱你。
+Chest Trait - Omen Of Burgeoning|宝箱特质 · 蓬勃预兆|特质|每当任一对手使用地时，你可以将一张地牌从你手上放进战场。
+Chest Trait - Omen Of Counterbalance|宝箱特质 · 抵销预兆|特质|每当任一对手施放咒语时，你可以展示你的牌库顶牌。若你如此作，且该咒语与所展示之牌的法术力值相同，则反击该咒语。
+Chest Trait - Omen Of Dissipation|宝箱特质 · 消散预兆|特质|每当由对手操控的永久物对你造成伤害时，将它移回其拥有者手上。
+Chest Trait - Omen Of Nightmares|宝箱特质 · 梦魇预兆|特质|每当任一对手抓一张牌时，梦魇预兆对该牌手造成1点伤害。
+Chest Trait - Omen Of Powerbalance|宝箱特质 · 势均预兆|特质|每当任一对手施放咒语时，你可以展示你的牌库顶牌。若你如此作，且两者的法术力值相同，则你可以施放所展示的牌，且不需支付其法术力费用。
+Chest Trait - Omen Of Splendor|宝箱特质 · 辉煌预兆|特质|每当任一对手于每回合中抓其第二张牌时，你派出一个珍宝衍生物。
+Chest Trait - Relic Of Agility|宝箱特质 · 灵动遗宝|特质|你施放的永久物咒语减少{1}来施放。
+Chest Trait - Relic Of Arts|宝箱特质 · 技艺遗宝|特质|你施放的非生物咒语减少{1}来施放。
+Chest Trait - Relic Of Charisma|宝箱特质 · 魅力遗宝|特质|市集中所有商品的售价减少2金币。
+Chest Trait - Relic Of Endless Water|宝箱特质 · 活水遗宝|特质|你的手牌数量没有上限。
+Chest Trait - Relic Of Exploration|宝箱特质 · 探索遗宝|特质|你在自己的每个回合可以额外使用一个地。
+Chest Trait - Relic Of Ichor|宝箱特质 · 灵液遗宝|特质|若你将掷一颗或数颗时空骰，则改为多掷一颗时空骰并忽略其中一颗。
+Chest Trait - Relic Of Insight|宝箱特质 · 洞察遗宝|特质|若你将抓一张牌，且该牌不是你于自己每个抓牌步骤中抓的第一张牌，则改为抓两张牌。
+Chest Trait - Relic Of Monuments|宝箱特质 · 纪念碑遗宝|特质|在你的第一个维持开始时，选择一种颜色。\n该色咒语减少{1}来施放。
+Chest Trait - Relic Of Obedience|宝箱特质 · 服从遗宝|特质|由对手操控的生物和神器须横置进战场。
+Chest Trait - Relic Of Pathfinding|宝箱特质 · 寻路遗宝|特质|你总是可以选择地图下一排中的任一节点。
+Chest Trait - Relic Of Prisms|宝箱特质 · 棱镜遗宝|特质|在你的第一个维持开始时，选择一种颜色。\n每当你施放该色咒语时，你获得1点生命。
+Chest Trait - Relic Of Regeneration|宝箱特质 · 再生遗宝|特质|每赢得一场对局，你便获得至多5点生命。
+Chest Trait - Relic Of Strength|宝箱特质 · 力量遗宝|特质|你的指挥官得+2/+2且具有践踏异能。
+Chest Trait - Relic Of Telepathy|宝箱特质 · 心灵感应遗宝|特质|对手须展示其手牌进行游戏。
+Chest Trait - Relic Of Vigor|宝箱特质 · 活力遗宝|特质|每当由你操控的永久物横置进战场时，将它重置。
+Chest Trait - Relic Of Wealth|宝箱特质 · 财富遗宝|特质|每场对局结束后，你额外获得3金币。
+Chest Trait - Relic Of Wisdom|宝箱特质 · 智慧遗宝|特质|每场对局开始时，你额外抓一张牌。
+Chest Trait - Shield Of Care|宝箱特质 · 关怀之盾|特质|在你的维持开始时，若你的总生命为5或更少，则你获得3点生命且抓一张牌。
+Chest Trait - Shield Of Convalescence|宝箱特质 · 康复之盾|特质|在你的维持开始时，若你的总生命为10或更少，则你获得1点生命。
+Chest Trait - Shield Of Faith|宝箱特质 · 信念之盾|特质|只要你的总生命为5或更少，由你操控的生物便具有警戒、系命和辟邪异能。
+Chest Trait - Shield Of Ghosts|宝箱特质 · 幽魂之盾|特质|对每个将攻击你的生物而言，除非其操控者支付{1}，否则它不能攻击你。
+Chest Trait - Shield Of Machination|宝箱特质 · 机巧之盾|特质|在你回合的战斗开始时，目标由你操控的生物获得不灭异能直到回合结束。
+Chest Trait - Shield Of The Gods|宝箱特质 · 诸神之盾|特质|你具有辟邪异能。
+Chest Trait - Sigil Of Abzan|宝箱特质 · 阿布赞印记|特质|每当你攻击时，在目标进行攻击的生物上放置一个+1/+1指示物。它获得威慑异能直到回合结束。
+Chest Trait - Sigil Of Brighthearth|宝箱特质 · 明炉印记|特质|每当你起动非为法术力异能的异能时，你可以支付{2}。若你如此作，则复制该异能。你可以为该复制品选择新的目标。
+Chest Trait - Sigil Of Jeskai|宝箱特质 · 洁斯凯印记|特质|每当一个或数个由你操控的生物对任一牌手造成战斗伤害时，抓一张牌。
+Chest Trait - Sigil Of Multicolor|宝箱特质 · 多色印记|特质|每当你施放多色咒语时，多色印记对任意一个目标造成X点伤害，X为该咒语的颜色数量。
+Chest Trait - Sigil Of The Beanstalk|宝箱特质 · 豌豆茎印记|特质|每当你施放法术力值为5或更大的咒语时，抓一张牌。
+Chest Trait - Sigil Of The Flame|宝箱特质 · 烈焰印记|特质|每当你施放瞬间或法术咒语时，烈焰印记对每位对手各造成2点伤害。
+Chest Trait - Sigil Of The Goblin|宝箱特质 · 鬼怪印记|特质|每当你施放非生物咒语时，派出一个1/1红色、具敏捷异能的鬼怪衍生生物。
+Chest Trait - Sigil Of The Kingdom|宝箱特质 · 王国印记|特质|地落～每当由你操控的地进战场时，在目标由你操控的生物上放置一个+1/+1指示物。
+Chest Trait - Sigil Of The Military|宝箱特质 · 军旅印记|特质|每当你以两个或更多生物攻击时，抓一张牌。
+Chest Trait - Sigil Of The Molten|宝箱特质 · 熔岩印记|特质|每当你施放无色咒语时，熔岩印记对目标生物或牌手造成1点伤害。
+Chest Trait - Sigil Of The Veil|宝箱特质 · 面纱印记|特质|每当由你操控的生物攻击时，它于战斗结束时跃离。（跃离期间，视同其不存在。它于你的下一个重置步骤中，在你重置永久物之前跃回。）
+Chest Trait - Sigil Of Welcome|宝箱特质 · 迎宾印记|特质|每当由你操控的生物进战场时，你获得1点生命。
+Cursed - Asceticism|诅咒 · 苦修|诅咒|由对手操控的生物具有辟邪异能。
+Cursed - Assault|诅咒 · 突袭|诅咒|由对手操控的生物得+2/+2且具有死触异能。
+Cursed - Bargain|诅咒 · 交易|诅咒|对手施放的咒语减少{2}来施放。
+Cursed - Berserker|诅咒 · 狂战|诅咒|由对手操控且进行攻击的生物具有连击异能。
+Cursed - Crusader|诅咒 · 征伐|诅咒|每当由对手操控的生物进战场时，在每个由该牌手操控的生物上各放置一个+1/+1指示物。
+Cursed - Demonic|诅咒 · 恶魔之契|诅咒|在每位对手的结束步骤开始时，若该牌手操控的生物恰好为一个，则其派出一个5/5黑色、具飞行异能的恶魔衍生生物。
+Cursed - Dictator|诅咒 · 独裁|诅咒|每当由对手操控的生物死去时，你牺牲一个生物。
+Cursed - Eternal|诅咒 · 不朽|诅咒|由对手操控的生物得+2/+2且具有不灭异能。
+Cursed - Graceful|诅咒 · 优雅|诅咒|在每位对手的维持开始时，该牌手派出一个1/1白色、具飞行异能的精怪衍生生物。
+Cursed - Insight|诅咒 · 洞察|诅咒|每场对局开始时，每位对手各额外抓一张牌。
+Cursed - Overlord|诅咒 · 霸主|诅咒|在每位对手的维持开始时，该牌手可以派出一个衍生物，为至多一个目标由其操控的非地永久物之复制品。
+Cursed - Ramp|诅咒 · 加速|诅咒|在每位对手的第一个维持开始时，该牌手从其牌库顶开始展示牌，直到展示出一张地牌为止。其将该牌放进战场，然后将其余的牌洗回牌库。
+Cursed - Summon|诅咒 · 召唤|诅咒|在每位对手的第一个维持开始时，该牌手从其牌库顶开始展示牌，直到展示出一张法术力值为3或更小的非地永久物牌为止。其将该牌放进战场，然后将其余的牌洗回牌库。
+Descension Wound - Arm|深潜伤势 · 手臂|伤势|你每回合不能施放多于一个咒语。
+Descension Wound - Left Leg|深潜伤势 · 左腿|伤势|你施放的咒语增加{1}来施放。
+Event Trait - Confession|事件特质 · 坦白|特质|每当你的指挥官进战场时，疑犯指认它。\n（具嫌生物具有威慑异能且不能进行阻挡。）
+Event Trait - Partnership|事件特质 · 搭档|特质|你的指挥官具有「拍档」异能。\n（若两个指挥官均具有拍档异能，你便可以有两个指挥官。）
+Event Trait - Distorted Reality|事件特质 · 扭曲现实|特质|接下来两场对局结束后，你均少得1金币，且牌张奖励中少展示三张非秘稀牌。
+Event Trait - Codex Astartes|事件特质 · 阿斯塔特圣典|特质|由你拥有的生物具有小队{2}。\n（你施放此咒语时，可以支付{2}任意次，以作为额外费用。当此生物进战场时，派出该数量的衍生物，均为它的复制品。）
+Event Trait - Commander Weakened|事件特质 · 指挥官衰弱|特质|你的指挥官得-1/-1。
+Event Trait - Depart|事件特质 · 离去|特质|你不能施放你的指挥官。
+Event Trait - Ninjutsu Mastery|事件特质 · 忍术精通|特质|由你拥有的生物具有忍术{3}。\n（{3}，将一个由你操控且未受阻挡的攻击生物移回手上：将此牌从你手上横置放进战场，且正进行攻击。）
+Event Trait - Commander Boost|事件特质 · 指挥官强化|特质|由你操控的指挥官生物得+2/+2。
+Event Trait - Concealment|事件特质 · 隐匿|特质|由你操控的生物不能进行阻挡，且不能被阻挡。
+Event Trait - Forcefulness|事件特质 · 强取|特质|你施放的咒语减少{2}来施放。\n在每位对手的第一个维持开始时，该牌手从其牌库顶开始展示牌，直到展示出一张法术力值为3或更小的生物牌为止。其将该牌放进战场，然后将其余的牌洗回牌库。
+Event Trait - Greed|事件特质 · 贪婪|特质|你不能获得生命。
+Event Trait - Mutagen|事件特质 · 突变剂|特质|由你拥有的生物具有合变{3}。\n（若你支付合变费用来施放此咒语，将它置于目标由你拥有的非人类生物之上或之下。它们会合变为一体，成为其上方那个生物，并具有下方生物的所有异能。）
+Gonti Curio - Tarnished Relic|贡提的珍玩 · 失色遗物|古怪物品|一件黯淡的小玩意儿，满是刮痕，隐约透着旧皮革味。怎么看都不值这个价。它甚至根本没用。
+Gonti Curio - Dusty Bauble|贡提的珍玩 · 积灰摆件|古怪物品|黄铜底座上托着一颗浑浊的玻璃珠。既不发亮，也看不出什么用途。最值钱的说不定是那层灰。
+Gonti Curio - Incomprehensible Contraption|贡提的珍玩 · 莫名其妙的机关|古怪物品|黄铜匣子上挤满细小的齿轮和封死的暗格。摇柄转半圈就卡住了。盖子上还有个轮子，仔细一看，竟然是画上去的。
+Henzie Trait - Henzie's City|亨齐的特质 · 亨齐的城市|特质|每场对局开始时，你的战场上已有一张黄铜之都。
+Henzie Trait - Henzie's Connections|亨齐的特质 · 亨齐的人脉|特质|在你的第一个行动阶段开始时，你可以选择一项～\n• 贩卖私货～派出一个珍宝衍生物。你失去1点生命。\n• 购买情报～抓一张牌。你失去2点生命。\n• 雇用佣兵～派出一个3/2无色、具化形异能的变形兽衍生生物。你失去3点生命。（它具有所有生物类别。）
+Henzie Trait - Dramatic Entrance|亨齐的特质 · 闪亮登场|特质|你施放的永久物咒语增加{1}来施放。\n在你的第一个维持开始时，从你的牌库顶开始展示牌，直到展示出两张法术力值为3或更小的非地永久物牌为止。将它们放进战场，然后将其余的牌洗回牌库。
+Henzie Trait - Henzie's Field|亨齐的特质 · 亨齐的旷野|特质|每场对局开始时，你的战场上已有一张亡者旷野。
+Henzie Trait - So Moderate|亨齐的特质 · 适可而止|特质|你每回合不能施放多于一个咒语。\n每当你施放咒语时，抓一张牌。
+Henzie Trait - Street Smart|亨齐的特质 · 街头智慧|特质|在你的抓牌步骤开始时，你可以额外抓一张牌。若你如此作，本回合中你施放的咒语增加{2}来施放。
+Henzie Trait - Henzie's Tomb|亨齐的特质 · 亨齐的古墓|特质|每场对局开始时，你的战场上已有一张古墓。
+Henzie Trait - Tormentor|亨齐的特质 · 折磨者|特质|对手不能获得生命。\n你造成的伤害不能被防止。
+Narset Trait - Chaoswalker|娜尔施的特质 · 混沌行者|特质|若你将因掷时空骰而时空换境，则改为引发混沌。
+Narset Trait - Darkwalker|娜尔施的特质 · 暗影行者|特质|每当你掷时空骰时，此特质对每位对手各造成1点伤害。若你掷出时空换境，则改为由此特质对任意一个目标造成3点伤害。
+Narset Trait - Farsight|娜尔施的特质 · 远见|特质|在地图上额外揭示三排时空守卫。
+Narset Trait - Lightwalker|娜尔施的特质 · 光明行者|特质|每当你掷时空骰时，若你掷出时空换境，则你获得5点生命。否则，若你的总生命为10或更少，则你获得1点生命。
+Narset Trait - Matterwalker|娜尔施的特质 · 物质行者|特质|每当你掷时空骰时，你可以将一张法术力值为2或更小的非地永久物牌从你手上横置放进战场。若你掷出时空换境，则改为你可以将一张永久物牌从你手上放进战场。
+Narset Trait - Mindwalker|娜尔施的特质 · 心灵行者|特质|每当你掷时空骰时，你可以抓一张牌。若你如此作，则弃一张牌。若你掷出时空换境，则改为你可以抓一张牌。
+Narset Trait - Narset's Passage|娜尔施的特质 · 娜尔施的通道|特质|每场对局开始时，你的战场上已有一张浪客小径。
+Narset Trait - Narset's Tower|娜尔施的特质 · 娜尔施的高塔|特质|每场对局开始时，你的战场上已有一张圣物塔。
+Narset Trait - Narset's Vault|娜尔施的特质 · 娜尔施的宝库|特质|每场对局开始时，你的战场上已有一张大天使地窖。
+Narset Trait - Narset's Wolf Run|娜尔施的特质 · 娜尔施的狼栖地|特质|每场对局开始时，你的战场上已有一张凯锡革狼栖地。
+Tyvar Trait - Augmented Commander|泰瓦的特质 · 强化指挥官|特质|由你操控的指挥官生物得+2/+2且具有辟邪异能。
+Tyvar Trait - Bastion Commander|泰瓦的特质 · 堡垒指挥官|特质|由你操控的指挥官生物得+2/+2且具有不灭异能。
+Tyvar Trait - Tyvar's Beacon|泰瓦的特质 · 泰瓦的烽火|特质|每场对局开始时，你的战场上已有一张指挥信标。
+Tyvar Trait - Bloodsworn Commander|泰瓦的特质 · 血誓指挥官|特质|由你操控的指挥官生物得+2/+2且具有敏捷异能。
+Tyvar Trait - Brawler Commander|泰瓦的特质 · 斗士指挥官|特质|由你拥有的指挥官生物具有「在你的维持开始时，放逐你的牌库顶牌。此生物得+X/+0直到回合结束，X为该牌的法术力值。本回合中你可以使用该牌。」
+Tyvar Trait - Charlatan Commander|泰瓦的特质 · 江湖术士指挥官|特质|由你拥有的指挥官生物具有「{3}：此生物成为另一个目标生物的复制品。」
+Tyvar Trait - Master Chef Commander|泰瓦的特质 · 主厨指挥官|特质|由你拥有的指挥官生物具有「此生物进战场时上面额外有一个+1/+1指示物」和「其他由你操控的生物进战场时上面额外有一个+1/+1指示物」。
+Tyvar Trait - Criminal Commander|泰瓦的特质 · 罪犯指挥官|特质|由你拥有的指挥官生物具有威慑异能和「此生物得+X/+0，X为你坟墓场中的牌数。」\n（具威慑异能的生物只能被两个或更多生物阻挡。）
+Tyvar Trait - Cultist Commander|泰瓦的特质 · 邪教徒指挥官|特质|由你拥有的指挥官生物得+3/+3且具有飞行、死触、「守护～支付3点生命」和「在你的维持开始时，牺牲一个永久物。」
+Tyvar Trait - Efficiency|泰瓦的特质 · 高效施法|特质|你施放指挥官的费用减少{1}。
+Tyvar Trait - Flame Commander|泰瓦的特质 · 烈焰指挥官|特质|由你拥有的指挥官生物具有「每当此生物攻击时，它获得连击异能直到回合结束。」
+Tyvar Trait - Fury|泰瓦的特质 · 盛怒|特质|你的指挥官具有敏捷异能。
+Tyvar Trait - Might|泰瓦的特质 · 蛮力|特质|你的指挥官得+2/+2。
+Tyvar Trait - Tyvar's Palace|泰瓦的特质 · 泰瓦的宫殿|特质|每场对局开始时，你的战场上已有一张清辉宫殿。
+Tyvar Trait - Sage Commander|泰瓦的特质 · 贤者指挥官|特质|由你拥有的指挥官生物具有「当此生物进战场或离开战场时，抓一张牌。」
+Tyvar Trait - Tyvar's Sanctum|泰瓦的特质 · 泰瓦的圣所|特质|每场对局开始时，你的战场上已有一张永恒圣所。
+Tyvar Trait - Tyvar's War Room|泰瓦的特质 · 泰瓦的战情室|特质|每场对局开始时，你的战场上已有一张战情室。
+Wound - Arm|伤势 · 手臂|伤势|每当你于每回合中施放你的第二个咒语时，此特质对你造成3点伤害。
+Wound - Eye|伤势 · 眼睛|伤势|当你抵达路线上的时空时，不会将其揭示。
+Wound - Head|伤势 · 头部|伤势|每场对局开始时，你的起手牌少一张。
+Wound - Left Leg|伤势 · 左腿|伤势|你从统帅区施放的咒语增加{1}来施放。
+Wound - Right Leg|伤势 · 右腿|伤势|由你操控的神器和生物须横置进战场。
+Wrathful - Aggression|暴怒 · 侵略|暴怒|每当一个或数个由对手操控的生物对你造成战斗伤害时，你的对手各抓一张牌。
+Wrathful - Efficiency|暴怒 · 高效施法|暴怒|对手施放的指挥官咒语减少{1}来施放。
+Wrathful - Feasting|暴怒 · 饱餐|暴怒|每当由对手操控的生物进战场时，该牌手获得1点生命。
+Wrathful - Fervor|暴怒 · 热忱|暴怒|由对手操控的生物具有敏捷异能。
+Wrathful - Foresight|暴怒 · 先见|暴怒|在每位对手的维持开始时，该牌手占卜1。
+Wrathful - Kingdom|暴怒 · 王国|暴怒|地落～每当由对手操控的地进战场时，该牌手在目标由其操控的生物上放置一个+1/+1指示物。
+Wrathful - Machination|暴怒 · 机巧|暴怒|在每位对手回合的战斗开始时，目标由该牌手操控的生物获得不灭异能直到回合结束。
+Wrathful - Resilience|暴怒 · 坚韧|暴怒|在每位对手的维持开始时，该牌手获得1点生命。
+Wrathful - Strength|暴怒 · 力量|暴怒|由对手操控的指挥官生物得+2/+2且具有践踏异能。
+Wrathful - Tyranny|暴怒 · 暴政|暴怒|每位对手在自己的每个回合可以额外使用一个地。
+Wrathful - Vigor|暴怒 · 活力|暴怒|每当由对手操控的永久物横置进战场时，将它重置。
+Wrathful - Watching|暴怒 · 守望|暴怒|由对手操控的生物得+1/+1且具有警戒异能。
+Wrathful - Wildness|暴怒 · 野性|暴怒|在每位对手的结束步骤开始时，重置所有由该牌手操控的地。

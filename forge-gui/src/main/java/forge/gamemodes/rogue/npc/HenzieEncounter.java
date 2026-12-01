@@ -98,23 +98,23 @@ public enum HenzieEncounter implements NPCEncounter {
     @Override
     public List<String> getOfferingBoonMonologues() {
         return ImmutableList.of(
-            "Henzie checks the buckles on your pack. \"Heading out already? Hold on. I've been putting a few things " +
-                "aside for you. Take a look before you go getting yourself killed with somebody else's stuff.\"",
-            "Henzie folds a supplier's letter and pockets it with a grin. \"Took a little asking around, but I've got " +
-                "stuff for you. Take your time. I already did the part where we hurry.\"",
-            "Henzie pulls up a chair. \"What do you need, Commander? Let me guess...Illegal stuff the whole goddamn Multiverse is after? " +
-                "Well, you're in luck. Best offers since a long time.\""
+            forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.1", "Henzie checks the buckles on your pack. \"Heading out already? Hold on. I've been putting a few things " +
+                "aside for you. Take a look before you go getting yourself killed with somebody else's stuff.\""),
+            forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.2", "Henzie folds a supplier's letter and pockets it with a grin. \"Took a little asking around, but I've got " +
+                "stuff for you. Take your time. I already did the part where we hurry.\""),
+            forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.3", "Henzie pulls up a chair. \"What do you need, Commander? Let me guess...Illegal stuff the whole goddamn Multiverse is after? " +
+                "Well, you're in luck. Best offers since a long time.\"")
         );
     }
 
     private NPCContext buildAcceptedContractContext() {
         return buildContext(
             ImmutableList.of(
-                "The devil folds the signed contract and slips it inside his coat. \"Smarter than I thought. Name's Henzie 'Toolbox' Torre. " +
-                    "You need something acquired, come find me.\"",
-                "He glances over your belongings and outfit. \"Actually, find me before your next trip. I can get you better " +
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.4", "The devil folds the signed contract and slips it inside his coat. \"Smarter than I thought. Name's Henzie 'Toolbox' Torre. " +
+                    "You need something acquired, come find me.\""),
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.5", "He glances over your belongings and outfit. \"Actually, find me before your next trip. I can get you better " +
                     "than that. First lot's on me. You keep coming back from places most people won't go near, " +
-                    "I reckon we'll have plenty of business.\""
+                    "I reckon we'll have plenty of business.\"")
             ),
             ImmutableList.of()
         );
@@ -124,11 +124,11 @@ public enum HenzieEncounter implements NPCEncounter {
         return buildContext(
             "???", getNpc().avatarIndex,
             ImmutableList.of(
-                "The unsigned contract begins to fade, but the devil catches it between two claws and studies you " +
-                    "with theatrical disappointment.",
-                "\"Bad choice. Would've guessed you Commanders were a little smarter than that. All right, I guess " +
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.6", "The unsigned contract begins to fade, but the devil catches it between two claws and studies you " +
+                    "with theatrical disappointment."),
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.7", "\"Bad choice. Would've guessed you Commanders were a little smarter than that. All right, I guess " +
                     "no meta-progression for this one. No unlocked mobster devil at the start " +
-                    "of each Run offering crazy starting boons until a contract gets signed. You do you, pal.\""
+                    "of each Run offering crazy starting boons until a contract gets signed. You do you, pal.\"")
             ),
             ImmutableList.of()
         );
@@ -137,10 +137,10 @@ public enum HenzieEncounter implements NPCEncounter {
     private NPCContext buildAutomaticUnlockContext() {
         return buildContext(
             ImmutableList.of(
-                "The devil spots you and puts away the contract he was reaching for. \"All right. I've spent " +
-                    "enough on ink trying to sell you something. Let's try letting you see what I can do.\"",
-                "He holds out a hand. \"Henzie 'Toolbox' Torre. Come see me before you head out. I'll set you up " +
-                    "with a sample. You like the results, keep coming back. I've got plenty more where that came from.\""
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.8", "The devil spots you and puts away the contract he was reaching for. \"All right. I've spent " +
+                    "enough on ink trying to sell you something. Let's try letting you see what I can do.\""),
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.henzie.9", "He holds out a hand. \"Henzie 'Toolbox' Torre. Come see me before you head out. I'll set you up " +
+                    "with a sample. You like the results, keep coming back. I've got plenty more where that came from.\"")
             ),
             ImmutableList.of()
         );

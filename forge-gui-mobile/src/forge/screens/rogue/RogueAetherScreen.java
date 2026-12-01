@@ -181,7 +181,7 @@ public class RogueAetherScreen extends RogueScreen {
             if (progress().purchaseAetherUpgrade(next.level)) {
                 SoundSystem.instance.play(SoundEffectType.Artifact, SoundEffectType.Artifact.isSynced());
                 FThreads.invokeInEdtLater(() -> RogueDialog.show(localizer.getMessage("lblRogueAetherUpgradeUnlocked"),
-                    localizer.getMessage("lblRogueUnlockedAetherUpgrade", next.name, next.description), FSkinImage.QUEST_ELIXIR,
+                    localizer.getMessage("lblRogueUnlockedAetherUpgrade", next.getDisplayName(), next.getDescription()), FSkinImage.QUEST_ELIXIR,
                     RogueDialog.Entrance.RAYS, List.of(localizer.getMessage("lblOK")), choice -> { }));
             }
         });
@@ -438,7 +438,7 @@ public class RogueAetherScreen extends RogueScreen {
 
         float preferredHeight(float w) {
             float u = RogueLook.unit();
-            return RogueLook.wrappedHeight(upgrade.description, w - 12 * u, 0.95f) + 56 * u;
+            return RogueLook.wrappedHeight(upgrade.getDescription(), w - 12 * u, 0.95f) + 56 * u;
         }
 
         @Override
@@ -454,8 +454,8 @@ public class RogueAetherScreen extends RogueScreen {
             float h = getHeight();
             g.fillRect(RogueLook.PALE, 0, 0, w, h);
             RogueLook.box(g, 0, 0, w, h, 0.8f, RogueLook.SOFT);
-            RogueLook.text(g, upgrade.name, 6 * u, 3 * u, 1.05f, RogueLook.DEEP);
-            RogueLook.wrap(g, upgrade.description, 6 * u, 19 * u, w - 12 * u, 0.95f, RogueLook.INK, Align.left);
+            RogueLook.text(g, upgrade.getDisplayName(), 6 * u, 3 * u, 1.05f, RogueLook.DEEP);
+            RogueLook.wrap(g, upgrade.getDescription(), 6 * u, 19 * u, w - 12 * u, 0.95f, RogueLook.INK, Align.left);
             float x = currency(g, FSkinImage.QUEST_ELIXIR, upgrade.sparkCost, 6 * u, h - 24 * u);
             currency(g, FSkinImage.QUEST_GOLD, upgrade.echoCost, x, h - 24 * u);
         }

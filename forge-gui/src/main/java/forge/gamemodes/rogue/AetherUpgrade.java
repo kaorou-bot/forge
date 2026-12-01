@@ -29,6 +29,14 @@ public enum AetherUpgrade {
         this.extraEffectRanks = extraEffectRanks;
     }
 
+    public String getDisplayName() {
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.upgrade." + level + ".name", name);
+    }
+
+    public String getDescription() {
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.upgrade." + level + ".description", description);
+    }
+
     public static AetherUpgrade forLevel(int level) {
         for (AetherUpgrade u : values()) {
             if (u.level == level) return u;

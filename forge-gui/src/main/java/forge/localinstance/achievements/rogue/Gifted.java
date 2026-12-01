@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class Gifted extends Achievement {
     public Gifted() {
-        super("Gifted", "Gifted",
-              "Win a Rogue Commander run with 3 or more active Traits",
-              "Power leaves its mark.", 0);
+        super("Gifted", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Gifted.name", "Gifted"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Gifted.goal", "Win a Rogue Commander run with 3 or more active Traits"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Gifted.flavor", "Power leaves its mark."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class Gifted extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

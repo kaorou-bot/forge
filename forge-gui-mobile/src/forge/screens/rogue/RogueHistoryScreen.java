@@ -140,14 +140,14 @@ public class RogueHistoryScreen extends RogueScreen {
             List<String> lines = new ArrayList<>();
             DescensionLevel descension = DescensionLevel.forLevel(entry.getDescensionLevel());
             if (descension != null) {
-                lines.add(localizer.getMessage("lblRogueHistoryDescension", descension.level, descension.name));
+                lines.add(localizer.getMessage("lblRogueHistoryDescension", descension.level, descension.getDisplayName()));
             }
             if (entry.getEndlessLevel() > 0) {
                 lines.add(localizer.getMessage("lblRogueEndlessLevel", entry.getEndlessLevel()));
             }
             extra = String.join("   ", lines);
             path = entry.getPath().isEmpty() ? null
-                : add(new RogueText(localizer.getMessage("lblRogueHistoryPath", String.join(", ", entry.getPath())), null, 0.85f, RogueLook.SOFT));
+                : add(new RogueText(localizer.getMessage("lblRogueHistoryPath", String.join(", ", entry.getDisplayPath())), null, 0.85f, RogueLook.SOFT));
             viewDeck = entry.getDeckSnapshot() == null ? null : add(new RogueButton(localizer.getMessage("lblViewDeck"), null,
                 RogueButton.State.NORMAL, () -> FDeckViewer.show(entry.getDeckSnapshot())));
         }
@@ -194,7 +194,7 @@ public class RogueHistoryScreen extends RogueScreen {
                 RogueLook.dashTile(g, 0, 0, w, h);
             }
             RogueLook.avatar(g, entry.getAvatarIndex(), 8 * u, 8 * u, 34 * u);
-            RogueLook.fit(g, entry.getCommanderName(), 50 * u, 4 * u, 1.15f, RogueLook.INK, w - 58 * u, Align.left);
+            RogueLook.fit(g, forge.gamemodes.rogue.TextHelper.cardName(entry.getCommanderName()), 50 * u, 4 * u, 1.15f, RogueLook.INK, w - 58 * u, Align.left);
             String label;
             switch (outcome) {
                 case VICTORY -> {

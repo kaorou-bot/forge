@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class HenzieBoonsUnlocked extends Achievement {
     public HenzieBoonsUnlocked() {
-        super("HenzieBoonsUnlocked", "Henzie",
-              "Unlock Henzie's run-start boons",
-              "The contract is signed.", 0);
+        super("HenzieBoonsUnlocked", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.HenzieBoonsUnlocked.name", "Henzie"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.HenzieBoonsUnlocked.goal", "Unlock Henzie's run-start boons"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.HenzieBoonsUnlocked.flavor", "The contract is signed."), 0);
         setHidden(true);
     }
 
@@ -27,7 +27,7 @@ public class HenzieBoonsUnlocked extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

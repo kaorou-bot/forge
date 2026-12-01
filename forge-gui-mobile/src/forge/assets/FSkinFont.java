@@ -392,7 +392,8 @@ public class FSkinFont {
             offset += Character.charCount(codePoint);
         }
         String[] translationFilePaths = { ForgeConstants.LANG_DIR + "cardnames-" + langCode + ".txt",
-                ForgeConstants.LANG_DIR + langCode + ".properties" };
+                ForgeConstants.LANG_DIR + langCode + ".properties",
+                ForgeConstants.LANG_DIR + "rogue-cards-" + langCode + ".txt" };
         for (String translationFilePath : translationFilePaths) {
             FileHandle translationFileHandle = Forge.getAssets().getFileHandle(translationFilePath);
             // Skip if file doesn't exist (e.g., cardnames-en-US.txt doesn't exist because English is the base language)

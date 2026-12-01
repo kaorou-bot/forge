@@ -30,6 +30,6 @@ public class NodeSanctum extends RoguePathNode {
 
     @Override
     public String toString() {
-        return "Sanctum (Heal " + healAmount + ", Cook random Food, or gain 3 Removal Credits)";
+        return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.sanctum", "Sanctum (Heal %d, Cook random Food, or gain 3 Removal Credits)"), healAmount);
     }
 }

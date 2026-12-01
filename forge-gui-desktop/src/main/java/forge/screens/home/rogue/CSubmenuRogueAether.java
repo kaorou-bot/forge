@@ -106,7 +106,7 @@ public enum CSubmenuRogueAether implements ICDoc {
       refreshDisplay();
       AetherUpgrade u = AetherUpgrade.forLevel(nextLevel);
       if (u != null) {
-        FOptionPane.showMessageDialog(Localizer.getInstance().getMessage("lblRogueUnlockedAetherUpgrade", u.name, u.description), Localizer.getInstance().getMessage("lblRogueAetherUpgradeUnlocked"));
+        FOptionPane.showMessageDialog(Localizer.getInstance().getMessage("lblRogueUnlockedAetherUpgrade", u.getDisplayName(), u.getDescription()), Localizer.getInstance().getMessage("lblRogueAetherUpgradeUnlocked"));
       }
     }
   }

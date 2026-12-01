@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class LifeAbundance extends Achievement {
     public LifeAbundance() {
-        super("LifeAbundance", "Life Abundant",
-              "Finish a Rogue Commander match with 50 or more life",
-              "Overflowing with vitality.", 0);
+        super("LifeAbundance", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.LifeAbundance.name", "Life Abundant"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.LifeAbundance.goal", "Finish a Rogue Commander match with 50 or more life"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.LifeAbundance.flavor", "Overflowing with vitality."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class LifeAbundance extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

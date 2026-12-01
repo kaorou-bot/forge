@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class Carrier extends Achievement {
     public Carrier() {
-        super("Carrier", "Carrier",
-              "Win a Rogue Commander run with 4 or more Carry Cards",
-              "Packed for every contingency.", 0);
+        super("Carrier", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Carrier.name", "Carrier"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Carrier.goal", "Win a Rogue Commander run with 4 or more Carry Cards"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Carrier.flavor", "Packed for every contingency."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class Carrier extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

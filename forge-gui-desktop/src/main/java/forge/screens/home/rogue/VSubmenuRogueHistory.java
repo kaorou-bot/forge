@@ -192,7 +192,7 @@ public enum VSubmenuRogueHistory implements IVSubmenu<CSubmenuRogueHistory> {
       add(lblAvatar);
 
       lblName = new FLabel.Builder()
-          .text(entry.getCommanderName())
+          .text(forge.gamemodes.rogue.TextHelper.cardName(entry.getCommanderName()))
           .fontSize(15)
           .fontStyle(Font.BOLD)
           .fontAlign(SwingConstants.LEFT)
@@ -215,7 +215,7 @@ public enum VSubmenuRogueHistory implements IVSubmenu<CSubmenuRogueHistory> {
       add(lblTimestamp);
 
       if (!entry.getPath().isEmpty()) {
-        txtPath = new FTextArea(localizer.getMessage("lblRogueHistoryPath", String.join(", ", entry.getPath())));
+        txtPath = new FTextArea(localizer.getMessage("lblRogueHistoryPath", String.join(", ", entry.getDisplayPath())));
         txtPath.setEditable(false);
         txtPath.setLineWrap(true);
         txtPath.setWrapStyleWord(true);
@@ -232,7 +232,7 @@ public enum VSubmenuRogueHistory implements IVSubmenu<CSubmenuRogueHistory> {
 
       if (descensionLevel != null) {
            lblDescension = new FLabel.Builder()
-               .text(localizer.getMessage("lblRogueHistoryDescension", descensionLevel.level, descensionLevel.name))
+               .text(localizer.getMessage("lblRogueHistoryDescension", descensionLevel.level, descensionLevel.getDisplayName()))
                .fontSize(12).fontAlign(SwingConstants.LEFT).build();
            add(lblDescension);
       } else {

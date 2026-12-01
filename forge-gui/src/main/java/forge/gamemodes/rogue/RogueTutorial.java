@@ -259,15 +259,23 @@ public enum RogueTutorial {
   }
 
   public String getTitle() {
-    return title;
+    return text("title", title);
   }
 
   public String getMessage() {
-    return String.join("\n", messageChunks);
+    return String.join("\n", getMessageChunks());
   }
 
   public List<String> getMessageChunks() {
-    return messageChunks;
+    ImmutableList.Builder<String> pages = ImmutableList.builder();
+    for (int i = 0; i < messageChunks.size(); i++) {
+      pages.add(text(Integer.toString(i + 1), messageChunks.get(i)));
+    }
+    return pages.build();
+  }
+
+  private String text(String key, String original) {
+    return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.tutorial." + name() + "." + key, original);
   }
 
   public String getId() {

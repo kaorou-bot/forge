@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class Roguelike extends Achievement {
     public Roguelike() {
-        super("Roguelike", "Roguelike",
-              "Win a Rogue Commander run without active Aetherworks",
-              "No echoes. No shortcuts.", 0);
+        super("Roguelike", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Roguelike.name", "Roguelike"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Roguelike.goal", "Win a Rogue Commander run without active Aetherworks"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.Roguelike.flavor", "No echoes. No shortcuts."), 0);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class Roguelike extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;

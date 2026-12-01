@@ -442,6 +442,6 @@ public class RoguePath {
 
     @Override
     public String toString() {
-        return "Path with " + nodes.size() + " nodes (" + getCompletedCount() + " completed)";
+        return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.path", "Path with %d nodes (%d completed)"), nodes.size(), getCompletedCount());
     }
 }

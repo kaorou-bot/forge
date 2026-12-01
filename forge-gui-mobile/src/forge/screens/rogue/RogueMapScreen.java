@@ -355,7 +355,7 @@ public class RogueMapScreen extends RogueScreen {
         RogueRunBar.shownElsewhere(run);
         RogueLook.paper(g, 2 * u, cy, side, SIDE_BAR * u);
         RogueLook.avatar(g, run.getSelectedRogueDeck().getAvatarIndex(), 9 * u, cy + 8 * u, 28 * u);
-        RogueLook.fit(g, run.getCurrentCommanderName(), 43 * u, cy + 4 * u, 1.1f, RogueLook.INK, side - 50 * u, Align.left);
+        RogueLook.fit(g, forge.gamemodes.rogue.TextHelper.cardName(run.getCurrentCommanderName()), 43 * u, cy + 4 * u, 1.1f, RogueLook.INK, side - 50 * u, Align.left);
         float sx = 43 * u;
         float sy = cy + 22 * u;
         RogueLook.item(g, "Life", sx, sy, 13 * u);
@@ -478,9 +478,9 @@ public class RogueMapScreen extends RogueScreen {
             RoguePlanebound b = n.getRoguePlanebound();
             PaperCard planeCard = CodexHelper.getPlaneCard(b);
             boolean shown = !down && planeCard != null;
-            String rules = shown ? planeCard.getRules().getOracleText().replace("\\n", "\n") : localizer.getMessage("lblRogueHiddenPlanes");
+            String rules = shown ? forge.gamemodes.rogue.TextHelper.cardOracle(planeCard).replace("\\n", "\n") : localizer.getMessage("lblRogueHiddenPlanes");
             boolean named = shown && !planeCard.getName().equals(b.planeName());
-            String name = down ? "???" : b.planeboundName();
+            String name = down ? "???" : forge.gamemodes.rogue.TextHelper.cardName(b.planeboundName());
             float nameWidth = side - 54 * u;
             // A long name takes two lines rather than losing its end; everything under it moves down
             boolean wraps = RogueLook.textWidth(name, 1.05f) > nameWidth;
@@ -507,10 +507,10 @@ public class RogueMapScreen extends RogueScreen {
             } else {
                 RogueLook.text(g, name, 44 * u, top + 57 * u, 1.05f, RogueLook.INK);
             }
-            RogueLook.fit(g, down ? "???" : b.planeName(), 44 * u, top + shift + 71 * u, 0.95f, RogueLook.SOFT, nameWidth, Align.left);
+            RogueLook.fit(g, down ? "???" : forge.gamemodes.rogue.TextHelper.cardName(b.planeName()), 44 * u, top + shift + 71 * u, 0.95f, RogueLook.SOFT, nameWidth, Align.left);
             marks(g, run, n, 12 * u, top + shift + 92 * u);
             if (named) {
-                RogueLook.fit(g, planeCard.getName(), 12 * u, top + shift + 108 * u, 1, RogueLook.DEEP, side - 20 * u, Align.left);
+                RogueLook.fit(g, forge.gamemodes.rogue.TextHelper.cardName(planeCard.getName()), 12 * u, top + shift + 108 * u, 1, RogueLook.DEEP, side - 20 * u, Align.left);
             }
             RogueLook.wrap(g, rules, 12 * u, top + rulesTop, side - 24 * u, 0.8f, shown ? RogueLook.INK : RogueLook.SOFT, Align.left);
             RogueLook.line(g, 12 * u, top + y, side - 8 * u, top + y, 0.8f, RogueLook.SOFT);

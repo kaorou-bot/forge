@@ -491,7 +491,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
       }
       boolean unlocked = experimental || commander.isUnlocked();
       FLabel avatar = createAvatarLabel(unlocked ? commander.getAvatarIndex() : -1,
-          unlocked ? commander.getName() : localizer.getMessage("lblRogueLockedCommander"),
+          unlocked ? forge.gamemodes.rogue.TextHelper.cardName(commander.getName()) : localizer.getMessage("lblRogueLockedCommander"),
           selectedCommander == commander, unlocked);
       if (unlocked) {
         avatar.setCommand((Runnable) () -> selectionCallback.accept(commander));
@@ -506,14 +506,14 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
                                          Consumer<RoguePlanebound> selectionCallback) {
     JPanel panel = createAvatarSidebarPanel();
     for (RoguePlaneboundType type : RoguePlaneboundType.values()) {
-      panel.add(new FLabel.Builder().text(type.name()).fontSize(12).fontStyle(Font.BOLD).build(),
+      panel.add(new FLabel.Builder().text(type.getDisplayName()).fontSize(12).fontStyle(Font.BOLD).build(),
           "newline, span 2, wrap, gapbottom 3");
       for (RoguePlanebound planebound : planebounds.stream().filter(p -> p.type() == type).toList()) {
         boolean encountered = progress.hasEncounteredPlanebound(planebound);
         boolean selected = selectedPlanebound != null
             && selectedPlanebound.deckPath().equals(planebound.deckPath());
         FLabel avatar = createAvatarLabel(encountered ? planebound.avatarIndex() : -1,
-            encountered ? planebound.planeboundName() : localizer.getMessage("lblRogueUnknownPlanebound"), selected, encountered);
+            encountered ? forge.gamemodes.rogue.TextHelper.cardName(planebound.planeboundName()) : localizer.getMessage("lblRogueUnknownPlanebound"), selected, encountered);
         if (encountered) {
           avatar.setCommand((Runnable) () -> selectionCallback.accept(planebound));
         }
@@ -602,7 +602,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
     Deck startDeck = selectedCommander.getStartDeck();
     List<CodexCardGrid.Entry> startDeckEntries = startDeck == null ? new ArrayList<>()
         : createDeckEntries(startDeck.getMain().toFlatList(),
-            card -> new CodexCardGrid.Entry(card, card.getName(), card.getName(),
+            card -> new CodexCardGrid.Entry(card, card.getName(), forge.gamemodes.rogue.TextHelper.cardName(card.getName()),
                 CodexState.ACQUIRED));
     sortCodexCardEntries(nonMythicEntries);
     sortCodexCardEntries(mythicEntries);
@@ -624,7 +624,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
                                                          RogueMetaProgress progress) {
     CodexState state = commander.isExperimental() ? CodexState.ACQUIRED : CodexHelper.state(progress, commander, card);
     return new CodexCardGrid.Entry(card, card.getName(),
-        state == CodexState.UNKNOWN ? localizer.getMessage("lblRogueUnknownCard") : card.getName(), state);
+        state == CodexState.UNKNOWN ? localizer.getMessage("lblRogueUnknownCard") : forge.gamemodes.rogue.TextHelper.cardName(card.getName()), state);
   }
 
   private JPanel createCommanderHeader(RogueDeck selectedCommander, RogueMetaProgress progress,
@@ -632,7 +632,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
                                        List<CodexCardGrid.Entry> mythicEntries) {
     JPanel panel = new SkinnedPanel(new MigLayout(STATS_HEADER_LAYOUT, "", "[baseline]"));
     panel.setOpaque(false);
-    panel.add(new FLabel.Builder().text(selectedCommander.getName()).fontSize(16).fontStyle(Font.BOLD).build());
+    panel.add(new FLabel.Builder().text(forge.gamemodes.rogue.TextHelper.cardName(selectedCommander.getName())).fontSize(16).fontStyle(Font.BOLD).build());
     if (selectedCommander.isExperimental()) {
       if (selectedCommander.getContributor() != null) {
         panel.add(new FLabel.Builder().text(localizer.getMessage("lblRogueContributedBy", selectedCommander.getContributor()))
@@ -691,14 +691,14 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
     JPanel panel = new SkinnedPanel(new MigLayout(STATS_HEADER_LAYOUT, "[][][][]", ""));
     panel.setOpaque(false);
     panel.add(new FLabel.Builder()
-        .text(selectedPlanebound.planeboundName() + " - " + selectedPlanebound.planeName())
+        .text(forge.gamemodes.rogue.TextHelper.cardName(selectedPlanebound.planeboundName()) + " - " + forge.gamemodes.rogue.TextHelper.cardName(selectedPlanebound.planeName()))
         .fontSize(16)
         .fontStyle(Font.BOLD)
         .build());
     panel.add(new FLabel.Builder().text(localizer.getMessage("lblRoguePlaneboundSlain", progress.getPlaneboundWins(selectedPlanebound))
-        + " times").fontSize(13).build());
+        + forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.count.times", " times")).fontSize(13).build());
     panel.add(new FLabel.Builder().text(localizer.getMessage("lblRoguePlaneboundDefeats", progress.getPlaneboundLosses(selectedPlanebound))
-        + " times").fontSize(13).build());
+        + forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.count.times", " times")).fontSize(13).build());
     panel.add(new FLabel.Builder().text(localizer.getMessage("lblRogueSeenCards", countSeenCards(deckEntries), deckEntries.size())).fontSize(13).build());
     return panel;
   }
@@ -738,7 +738,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
     }
     List<CodexCardGrid.Entry> entries = new ArrayList<>();
     for (PaperCard commander : startDeck.getCommanders()) {
-      entries.add(new CodexCardGrid.Entry(commander, commander.getName(), commander.getName(),
+      entries.add(new CodexCardGrid.Entry(commander, commander.getName(), forge.gamemodes.rogue.TextHelper.cardName(commander.getName()),
           CodexState.ACQUIRED));
     }
     return entries;
@@ -757,7 +757,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
                                                         RogueMetaProgress progress) {
     CodexState state = CodexHelper.state(progress, selectedPlanebound, card);
     return new CodexCardGrid.Entry(card, card.getName(),
-        state == CodexState.UNKNOWN ? localizer.getMessage("lblRogueUnknownCard") : card.getName(), state);
+        state == CodexState.UNKNOWN ? localizer.getMessage("lblRogueUnknownCard") : forge.gamemodes.rogue.TextHelper.cardName(card.getName()), state);
   }
 
   private JPanel createTraitStatsHeader(List<CodexCardGrid.Entry> traitEntries) {
@@ -792,7 +792,7 @@ public enum VSubmenuRogueCodex implements IVSubmenu<CSubmenuRogueCodex> {
 
   private String getTraitLabel(RogueEffect effect, PaperCard card) {
     if (card != null) {
-      return card.getName();
+      return forge.gamemodes.rogue.TextHelper.cardName(card.getName());
     }
     String displayName = effect.getUIDisplayName();
     return displayName == null || displayName.isBlank() ? effect.getDisplayName() : displayName;

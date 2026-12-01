@@ -927,6 +927,6 @@ public class RogueRun {
 
     @Override
     public String toString() {
-        return getDisplayName() + " (" + matchesWon + "-" + matchesLost + ", " + currentLife + " life)";
+        return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.run.overview", "%s (%d-%d, %d life)"), getDisplayName(), matchesWon, matchesLost, currentLife);
     }
 }

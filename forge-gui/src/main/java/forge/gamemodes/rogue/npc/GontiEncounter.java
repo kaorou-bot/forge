@@ -50,17 +50,17 @@ public enum GontiEncounter implements NPCEncounter {
             incrementNpcLevel();
             return buildContext(
                 ImmutableList.of(
-                    "A figure steps out from behind the bazaar stall, eyes wide with both disbelief and fascination. " +
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.1", "A figure steps out from behind the bazaar stall, eyes wide with both disbelief and fascination. " +
                         "\"You... you actually bought it? Ha!! That thing has been sitting there for ages! " +
-                        "I had almost stopped thinking of it as stock.\"",
-                    "They turn to you. \"I'm Gonti. And anyone willing to pay that much for that worthless piece of junk " +
-                        "deserves my personal attention.",
-                        "How about this... I'll have a few discounts for you whenever you set foot in here again.\"",
-                    "Gonti wraps the relic in a square of fine cloth. \"Oh, and feel free to buy other stuff " +
-                    "nobody else wants, I'll promise you won't regret it.\""
+                        "I had almost stopped thinking of it as stock.\""),
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.2", "They turn to you. \"I'm Gonti. And anyone willing to pay that much for that worthless piece of junk " +
+                        "deserves my personal attention."),
+                        forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.3", "How about this... I'll have a few discounts for you whenever you set foot in here again.\""),
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.4", "Gonti wraps the relic in a square of fine cloth. \"Oh, and feel free to buy other stuff " +
+                    "nobody else wants, I'll promise you won't regret it.\"")
                 ),
 
-                ImmutableList.of(new NPCContext.NPCChoice("Accept", null))
+                ImmutableList.of(new NPCContext.NPCChoice(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.accept", "Accept"), null))
             );
         }
     },
@@ -97,16 +97,16 @@ public enum GontiEncounter implements NPCEncounter {
             incrementNpcLevel();
             return buildContext(
                 ImmutableList.of(
-                    "Gonti freezes when the bauble changes hands, then leans over the stall with a grin " +
-                        "that is far too sharp for such a harmless sale. \"Again? You bought another one?",
-                    "I was certain even you would notice that this one does even less than the last. " +
-                        "Remarkable. Truly remarkable.\"",
-                    "He lowers his voice. \"Very well. Next time you find " +
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.5", "Gonti freezes when the bauble changes hands, then leans over the stall with a grin " +
+                        "that is far too sharp for such a harmless sale. \"Again? You bought another one?"),
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.6", "I was certain even you would notice that this one does even less than the last. " +
+                        "Remarkable. Truly remarkable.\""),
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.7", "He lowers his voice. \"Very well. Next time you find " +
                         "me at a bazaar, ask for the special selection. I keep the stranger pieces away from " +
-                        "ordinary customers.\""
+                        "ordinary customers.\"")
                 ),
 
-                ImmutableList.of(new NPCContext.NPCChoice("Accept", null))
+                ImmutableList.of(new NPCContext.NPCChoice(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.accept", "Accept"), null))
             );
         }
     },
@@ -145,16 +145,16 @@ public enum GontiEncounter implements NPCEncounter {
             incrementNpcLevel();
             return buildContext(
                 ImmutableList.of(
-                    "Gonti stares at the contraption in your hands, then counts your coins a second time. " +
-                        "\"No. No, that cannot be right.\"",
-                    "\"That device doesn't do anything. I didn't even try to hide the painted wheel!\"",
-                    "They laugh, delighted. \"You are almost as incomprehensible as the contraption, my friend. " +
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.8", "Gonti stares at the contraption in your hands, then counts your coins a second time. " +
+                        "\"No. No, that cannot be right.\""),
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.9", "\"That device doesn't do anything. I didn't even try to hide the painted wheel!\""),
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.gonti.10", "They laugh, delighted. \"You are almost as incomprehensible as the contraption, my friend. " +
                         "Very well. From now on, the strangest shelf " +
                         "gets the same generous treatment as the ordinary wares. Discounts, even there. " +
-                        "Do try not to make me regret encouraging this.\""
+                        "Do try not to make me regret encouraging this.\"")
                 ),
 
-                ImmutableList.of(new NPCContext.NPCChoice("Accept", null))
+                ImmutableList.of(new NPCContext.NPCChoice(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.dialog.accept", "Accept"), null))
             );
         }
     },

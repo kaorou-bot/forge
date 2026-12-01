@@ -39,6 +39,6 @@ public class NodeEvent extends RoguePathNode {
 
     @Override
     public String toString() {
-        return event != null ? "Event (" + event.getDisplayName() + ")" : "Event (???)";
+        return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.node.event", "Event (%s)"), event != null ? event.getDisplayName() : "???");
     }
 }

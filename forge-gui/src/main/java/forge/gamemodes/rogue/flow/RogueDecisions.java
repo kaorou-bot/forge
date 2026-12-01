@@ -49,9 +49,9 @@ public interface RogueDecisions extends CardRewardHelper.RewardDialog {
             options.add(new SanctumOption(SanctumAction.HEAL, localizer.getMessage("lblRogueRest"), restDescription,
                 restEnabled, restDisabledReason, null));
             options.add(new SanctumOption(SanctumAction.COOK, localizer.getMessage("lblRogueCook"),
-                localizer.getMessage("lblRogueCookDescription", "{{Item}}"), true, null, null));
+                localizer.getMessage("lblRogueCookDescription", "@{{Item}}"), true, null, null));
             options.add(new SanctumOption(SanctumAction.REFLECT, localizer.getMessage("lblRogueReflect"),
-                localizer.getMessage("lblRogueReflectDescription", "{{Removal Credits}}"), true, null, null));
+                localizer.getMessage("lblRogueReflectDescription", "@{{Removal Credits}}"), true, null, null));
             for (SanctumContext.SanctumChoice choice : context.extraChoices) {
                 options.add(new SanctumOption(SanctumAction.CUSTOM, choice.label(), choice.description(), true, null, choice));
             }

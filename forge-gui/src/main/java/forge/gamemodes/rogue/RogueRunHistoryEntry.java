@@ -104,7 +104,7 @@ public class RogueRunHistoryEntry {
         if (key == null || bossOrDefeatedBy == null || bossOrDefeatedBy.isEmpty()) {
             return "";
         }
-        return Localizer.getInstance().getMessage(key, bossOrDefeatedBy);
+        return Localizer.getInstance().getMessage(key, TextHelper.cardName(bossOrDefeatedBy));
     }
 
     // Getters
@@ -113,6 +113,24 @@ public class RogueRunHistoryEntry {
     public String getOutcome() { return outcome; }
     public String getBossOrDefeatedBy() { return bossOrDefeatedBy; }
     public List<String> getPath() { return path != null ? path : new ArrayList<>(); }
+    /** Old history records store English path labels; localize when reading, not when saving. */
+    public List<String> getDisplayPath() {
+        List<String> labels = new ArrayList<>();
+        for (String value : getPath()) {
+            String key = switch (value) {
+                case "Sanctum" -> "lblRogueSanctum";
+                case "Bazaar" -> "lblRogueBazaar";
+                case "Loot" -> "lblRogueLoot";
+                case "Event" -> "lblRogueEvent";
+                default -> null;
+            };
+            int sep = value.indexOf(" (");
+            if (key != null) labels.add(Localizer.getInstance().getLocalizedMetadata(key, value));
+            else if (sep > 0 && value.endsWith(")")) labels.add(TextHelper.cardName(value.substring(0, sep)) + " (" + TextHelper.cardName(value.substring(sep + 2, value.length() - 1)) + ")");
+            else labels.add(value);
+        }
+        return labels;
+    }
     public String getTimestamp() { return timestamp; }
     public Deck getDeckSnapshot() { return deckSnapshot; }
     public int getDescensionLevel() { return descensionLevel; }

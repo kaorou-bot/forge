@@ -188,11 +188,11 @@ public enum NPCEncounterComposite {
             if (encounter.getRequiredLevel() == 0) {
                 hasLevelZero = true;
             }
-            choices.add(new LevelChoice(encounter.getRequiredLevel() + " - " + ((Enum<?>) encounter).name(),
+            choices.add(new LevelChoice(encounter.getRequiredLevel() + " - " + stageName(encounter),
                 encounter.getRequiredLevel()));
         }
         if (!hasLevelZero) {
-            choices.add(1, new LevelChoice("0 - NONE", 0));
+            choices.add(1, new LevelChoice("0 - " + stageName(null), 0));
         }
         return choices;
     }
@@ -206,6 +206,12 @@ public enum NPCEncounterComposite {
                 activeEncounter = encounter;
             }
         }
-        return activeEncounter == null ? "NONE" : ((Enum<?>) activeEncounter).name();
+        return stageName(activeEncounter);
+    }
+
+    private static String stageName(NPCEncounter encounter) {
+        String id = encounter == null ? "NONE" : ((Enum<?>) encounter).name();
+        String key = encounter instanceof TeferiEncounter ? "rogue.story.teferi." + id + ".title" : "rogue.stage." + id;
+        return Localizer.getInstance().getLocalizedMetadata(key, id);
     }
 }

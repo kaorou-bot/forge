@@ -434,7 +434,7 @@ public class RogueNewRunScreen extends RogueScreen {
         }
         String credit = d.getContributor() == null ? null
             : "(" + localizer.getMessage("lblRogueContributedBy", d.getContributor()) + ")";
-        RogueLook.drawHeading(g, d.getCommanderCardName(), 1.6f, credit, x, y, w);
+        RogueLook.drawHeading(g, forge.gamemodes.rogue.TextHelper.cardName(d.getCommanderCardName()), 1.6f, credit, x, y, w);
         y += 24 * u;
         y += RogueLook.wrap(g, d.getDescription(), x, y, w, 1, RogueLook.INK, Align.left) + 6 * u;
         if (!RogueStart.tabsUnlocked(progress)) {
@@ -495,7 +495,7 @@ public class RogueNewRunScreen extends RogueScreen {
         int[] counts = new int[3];
         for (java.util.Map.Entry<PaperCard, Integer> entry : d.getStartDeck().getMain()) {
             PaperCard card = entry.getKey();
-            String line = (entry.getValue() > 1 ? entry.getValue() + " " : "") + card.getName();
+            String line = (entry.getValue() > 1 ? entry.getValue() + " " : "") + forge.gamemodes.rogue.TextHelper.cardName(card.getName());
             int group = card.getRules().getType().isLand() ? 2 : card.getRules().getType().isCreature() ? 0 : 1;
             (group == 0 ? creatures : group == 1 ? spells : lands).add(line);
             counts[group] += entry.getValue();
@@ -679,7 +679,7 @@ public class RogueNewRunScreen extends RogueScreen {
                     RogueLook.dashTile(g, bx, by, bw, 27 * u);
                     RogueLook.skin(g, FSkinImage.LOCK, bx + bw - 18 * u, by + 8 * u, 11 * u);
                 }
-                String label = i == 0 ? localizer.getMessage("lblOff") : i + "  " + DescensionLevel.forLevel(i).name;
+                String label = i == 0 ? localizer.getMessage("lblOff") : i + "  " + DescensionLevel.forLevel(i).getDisplayName();
                 RogueLook.fit(g, label, bx + 7 * u, by + 7 * u, 1, open ? RogueLook.INK : RogueLook.SOFT, bw - (open ? 24 : 32) * u, Align.left);
                 if (chosen) {
                     RogueLook.item(g, "OK", bx + bw - 20 * u, by + 6 * u, 14 * u);
@@ -698,7 +698,7 @@ public class RogueNewRunScreen extends RogueScreen {
                         break;
                     }
                     DescensionLevel level = DescensionLevel.forLevel(i);
-                    y += RogueLook.wrap(g, localizer.getMessage("lblRogueNamedLevel", i, level.name) + ": " + level.description,
+                    y += RogueLook.wrap(g, localizer.getMessage("lblRogueNamedLevel", i, level.getDisplayName()) + ": " + level.getRawDescription(),
                         0, y, w, 1, RogueLook.INK, Align.left) + 3 * u;
                 }
             }

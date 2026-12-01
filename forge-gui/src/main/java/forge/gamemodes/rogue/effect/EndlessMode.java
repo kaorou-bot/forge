@@ -39,24 +39,18 @@ public enum EndlessMode implements RogueEffect {
 
     /** One modifier per line. */
     public static String getModifiersDescription(int level) {
-        return "Opponents start with +" + getLifeBonus(level) + " Life.\n"
-            + "They get up to +" + getHandBonus(level) + " opening cards and maximum hand size"
-            + " (capped at 30% of their main deck size).\n"
-            + "Their spells cost {" + getCostReduction(level) + "} less.\n"
-            + "Their sources deal +" + getDamageBonus(level) + " damage to you.\n"
-            + "Whenever their spells or abilities make you lose life, you lose "
-            + getDamageBonus(level) + " more life.\n"
-            + "Bazaar offers cost +" + getBazaarPriceBonus(level) + " Gold.";
+        String template = forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.endless.modifiers", "Opponents start with +%1$d Life.\nThey get up to +%2$d opening cards and maximum hand size (capped at 30%% of their main deck size).\nTheir spells cost {%3$d} less.\nTheir sources deal +%4$d damage to you.\nWhenever their spells or abilities make you lose life, you lose %4$d more life.\nBazaar offers cost +%5$d Gold.");
+        return String.format(template, getLifeBonus(level), getHandBonus(level), getCostReduction(level), getDamageBonus(level), getBazaarPriceBonus(level));
     }
 
     @Override
     public String getDisplayName() {
-        return "Endless Mode";
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.endless.name", "Endless Mode");
     }
 
     @Override
     public String getRawDescription() {
-        return "Opponent strength and Bazaar prices increase with each Endless Level.";
+        return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.endless.summary", "Opponent strength and Bazaar prices increase with each Endless Level.");
     }
 
     @Override
@@ -102,6 +96,11 @@ public enum EndlessMode implements RogueEffect {
         ctx.priceAdjustment += getBazaarPriceBonus(run.getEndlessLevel());
     }
 
+    private static String localizedRule(String key, String original, Object... args) {
+        String template = forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.endless.rule." + key, "");
+        return template.isEmpty() ? original : String.format(template, args);
+    }
+
     static PaperCard createMatchCard(int level) {
         int handBonus = getHandBonus(level);
         int costReduction = getCostReduction(level);
@@ -114,6 +113,9 @@ public enum EndlessMode implements RogueEffect {
         String damageAndLifeLossText = "If a source an opponent controls would deal damage to you, "
             + "it deals that much damage plus " + damageBonus + " instead; whenever a spell or ability "
             + "an opponent controls causes you to lose life, you lose " + damageBonus + " additional life.";
+        startingText = localizedRule("opening", startingText, getLifeBonus(level), handBonus);
+        costText = localizedRule("cost", costText, costReduction);
+        damageAndLifeLossText = localizedRule("damage", damageAndLifeLossText, damageBonus);
         CardRules rules = CardRules.fromScript(ImmutableList.of(
             "Name:Endless Mode - Level " + level,
             "ManaCost:no cost",

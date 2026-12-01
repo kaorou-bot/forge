@@ -191,7 +191,7 @@ public enum RogueStats {
 
     /** Returns human-readable unlock description with the threshold value substituted. */
     public String getUnlockDescription(String value) {
-        return String.format(unlockDescriptionFormat, value);
+        return String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.stat." + conditionKey, unlockDescriptionFormat), value);
     }
 
     public abstract int evaluate(RogueRun run, RogueMetaProgress progress);

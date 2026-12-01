@@ -21,7 +21,7 @@ public class RogueCommanderPickScreen extends RogueScreen {
         super(null);
         Localizer localizer = Localizer.getInstance();
         title = partnerOf == null ? localizer.getMessage("lblRogueChooseAnyCommander")
-            : localizer.getMessage("lblChoosePartnerFor", partnerOf.getName());
+            : localizer.getMessage("lblChoosePartnerFor", forge.gamemodes.rogue.TextHelper.cardName(partnerOf.getName()));
         list.setup(ItemManagerConfig.CARD_CATALOG);
         list.setPool(commanders);
         list.setItemActivateHandler(e -> answerSelected(question, partnerOf));

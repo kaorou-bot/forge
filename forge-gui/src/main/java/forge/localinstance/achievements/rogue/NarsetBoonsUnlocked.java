@@ -6,9 +6,9 @@ import forge.localinstance.achievements.Achievement;
 
 public class NarsetBoonsUnlocked extends Achievement {
     public NarsetBoonsUnlocked() {
-        super("NarsetBoonsUnlocked", "Narset",
-              "Unlock Narset's run-start boons",
-              "The planes begin to answer.", 0);
+        super("NarsetBoonsUnlocked", forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.NarsetBoonsUnlocked.name", "Narset"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.NarsetBoonsUnlocked.goal", "Unlock Narset's run-start boons"),
+              forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.ach.NarsetBoonsUnlocked.flavor", "The planes begin to answer."), 0);
         setHidden(true);
     }
 
@@ -27,7 +27,7 @@ public class NarsetBoonsUnlocked extends Achievement {
         if (includeTimestamp) {
             String formattedTimestamp = getFormattedTimestamp();
             if (formattedTimestamp != null) {
-                return "Earned " + formattedTimestamp;
+                return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.earned", "Earned ") + formattedTimestamp;
             }
         }
         return null;
