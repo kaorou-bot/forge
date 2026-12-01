@@ -352,8 +352,8 @@ public class RogueMetaProgress {
                 SoundSystem.instance.play(SoundEffectType.Enchantment,
                     SoundEffectType.Enchantment.isSynced());
                 GuiBase.getInterface().showImageDialog(image,
-                    name + "\n" + unlockDesc,
-                    "Commander Unlocked!");
+                    TextHelper.cardName(name) + "\n" + unlockDesc,
+                    forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.commander", "Commander Unlocked!"));
             }
         }
 
@@ -373,16 +373,15 @@ public class RogueMetaProgress {
         if (isCustomRunsUnlocked() && notifiedCommanderUnlocks.add("CUSTOM_RUNS")) {
             changed = true;
             GuiBase.getInterface().showImageDialog(null,
-                "You have won 2 Runs!\nCustom Runs are now unlocked.",
-                "Custom Runs Unlocked!");
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.custom", "You have won 2 Runs!\nCustom Runs are now unlocked."),
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.customTitle", "Custom Runs Unlocked!"));
         }
 
         if (isDescensionModeUnlocked() && notifiedCommanderUnlocks.add("DESCENSION_MODE")) {
             changed = true;
             GuiBase.getInterface().showImageDialog(null,
-                "You have won Runs with 3 different Commanders!\n" +
-                    "Descension Mode is now unlocked.",
-                "Descension Mode Unlocked!");
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.deep", "You have won Runs with 3 different Commanders!\nDescension Mode is now unlocked."),
+                forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.deepTitle", "Descension Mode Unlocked!"));
         }
         return changed;
     }
@@ -437,8 +436,8 @@ public class RogueMetaProgress {
         SoundSystem.instance.play(SoundEffectType.Enchantment,
             SoundEffectType.Enchantment.isSynced());
         GuiBase.getInterface().showImageDialog(null,
-            "You have won a Custom Run!\nEndless Mode is now unlocked.",
-            "Endless Mode Unlocked!");
+            forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.endless", "You have won a Custom Run!\nEndless Mode is now unlocked."),
+            forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.endlessTitle", "Endless Mode Unlocked!"));
     }
 
     public int getMaxEndlessCompleted(String commanderName) {
@@ -571,8 +570,8 @@ public class RogueMetaProgress {
                 forge.localinstance.properties.ForgeConstants.CACHE_ACHIEVEMENTS_DIR
                     + "/descension_" + commanderName.replace(" ", "_") + "_1.png", 1f);
         GuiBase.getInterface().showImageDialog(image,
-            "You unlocked Descension Mode for " + commanderName + "!",
-            "Descension Level 1 Unlocked!");
+            String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.first", "You unlocked Descension Mode for %s!"), TextHelper.cardName(commanderName)),
+            String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.levelTitle", "Descension Level %d Unlocked!"), 1));
     }
 
     public boolean recordDescensionWin(RogueRun run) {
@@ -594,8 +593,8 @@ public class RogueMetaProgress {
                             + "/descension_" + commanderName.replace(" ", "_") + "_" + unlockedLevel + ".png", 1f);
               if (descensionLevel == null) return false;
               GuiBase.getInterface().showImageDialog(image,
-                    "You unlocked Descension Level " + unlockedLevel + ": " + descensionLevel.name + " for " + commanderName + "!",
-                    "Descension Level " + unlockedLevel + " Unlocked!");
+                    String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.level", "You unlocked Descension Level %1$d: %2$s for %3$s!"), unlockedLevel, descensionLevel.getDisplayName(), TextHelper.cardName(commanderName)),
+                    String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.unlockNotice.levelTitle", "Descension Level %d Unlocked!"), unlockedLevel));
             }
             save();
             return true;

@@ -346,7 +346,7 @@ public class RogueWinLoseController {
         for (int i = 0; i < lostCarryCards.size(); i++) {
             if (i > 0) sb.append(", ");
             RogueRun.CarryCard card = lostCarryCards.get(i);
-            sb.append(card.cardName())
+            sb.append(TextHelper.cardName(card.cardName()))
               .append(" (")
               .append(getCarryCardTypeLabel(card.type()))
               .append(")");

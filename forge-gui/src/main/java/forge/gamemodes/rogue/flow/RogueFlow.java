@@ -152,7 +152,7 @@ public final class RogueFlow {
                 NodePlanebound nodePlanebound = (NodePlanebound) node;
                 String planeName = pathContext().hidePlanes && !nodePlanebound.isRevealed()
                     ? "???" : nodePlanebound.getRoguePlanebound().planeName();
-                yield Localizer.getInstance().getMessage("lblRogueEnterPlane", planeName);
+                yield Localizer.getInstance().getMessage("lblRogueEnterPlane", forge.gamemodes.rogue.TextHelper.cardName(planeName));
             }
             case SANCTUM -> Localizer.getInstance().getMessage("lblRogueEnterSanctum");
             case BAZAAR -> Localizer.getInstance().getMessage("lblRogueEnterBazaar");
@@ -299,7 +299,7 @@ public final class RogueFlow {
     private void showSideNodeDefeat(String defeatedBy) {
         String message = defeatedBy == null || defeatedBy.isEmpty()
             ? Localizer.getInstance().getMessage("lblRogueDefeated")
-            : Localizer.getInstance().getMessage("lblRogueDefeatedBy", defeatedBy);
+            : Localizer.getInstance().getMessage("lblRogueDefeatedBy", forge.gamemodes.rogue.TextHelper.cardName(defeatedBy));
         decisions.showResult(ResultKind.DEFEAT, Localizer.getInstance().getMessage("lblRogueDefeat"),
             message, List.of());
     }

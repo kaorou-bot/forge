@@ -1,6 +1,6 @@
-Aetherwork - Continuum Engine 1|乙太装置 · 连续引擎 1|特质|首次落败时改为以5点生命复苏。
-Aetherwork - Continuum Engine 2|乙太装置 · 连续引擎 2|特质|首次落败时改为以10点生命复苏。
-Aetherwork - Continuum Engine 3|乙太装置 · 连续引擎 3|特质|首次落败时改为以15点生命复苏。
+Aetherwork - Continuum Engine 1|乙太装置 · 永续引擎 1|特质|首次落败时改为以5点生命复苏。
+Aetherwork - Continuum Engine 2|乙太装置 · 永续引擎 2|特质|首次落败时改为以10点生命复苏。
+Aetherwork - Continuum Engine 3|乙太装置 · 永续引擎 3|特质|首次落败时改为以15点生命复苏。
 Aetherwork - Fractured Binding 1|乙太装置 · 破碎束缚 1|特质|你从统帅区施放指挥官的费用减少{1}。
 Aetherwork - Fractured Binding 2|乙太装置 · 破碎束缚 2|特质|你从统帅区施放指挥官的费用减少{2}。
 Aetherwork - Fractured Binding 3|乙太装置 · 破碎束缚 3|特质|你从统帅区施放指挥官的费用减少{3}。
@@ -16,7 +16,7 @@ Aetherwork - Spark Kindle 2|乙太装置 · 引燃火花 2|特质|每场对局�
 Aetherwork - Spark Kindle 3|乙太装置 · 引燃火花 3|特质|每场对局开始时，你套牌中的三张基本地已在战场上。
 Aetherwork - Spellwright's Press|乙太装置 · 咒匠印坊|特质|你施放的卷轴不能被反击。
 Aetherwork - Zhalfirin Ward|乙太装置 · 赛费尔结界|特质|由你操控的同伴和物品具有辟邪和不灭异能。
-Rogue - Carry Card Enabler|远征 · 携行牌许可|指挥官远征调整项|你可以从统帅区使用物品、伙伴和卷轴。
+Rogue - Carry Card Enabler|远征 · 携行牌许可|指挥官远征调整项|你可以从统帅区使用物品、同伴和卷轴。
 Chest Trait - Banner Of Champions|宝箱特质 · 斗士战旗|特质|由你操控的生物得+1/+1且具有警戒异能。
 Chest Trait - Banner Of Chrysalis|宝箱特质 · 蝶蛹战旗|特质|由你操控的衍生生物具有飞行异能。
 Chest Trait - Banner Of Fervor|宝箱特质 · 热忱战旗|特质|由你操控的生物具有敏捷异能。
@@ -33,7 +33,7 @@ Chest Trait - Charm Of The Wasteland|宝箱特质 · 荒原护符|特质|略过�
 Chest Trait - Charm Of Wilderness|宝箱特质 · 荒野护符|特质|在你的结束步骤开始时，重置所有由你操控的地。
 Chest Trait - Idol Of Broodhearts|宝箱特质 · 育群神像|特质|在你的维持开始时，刺探1。
 Chest Trait - Idol Of Darkness|宝箱特质 · 黑暗神像|特质|在你的维持开始时，你可以展示你的牌库顶牌并将它置于你手上。若你如此作，则你失去等同于其法术力值的生命。
-Chest Trait - Idol Of Dread|宝箱特质 · 惊惧神像|特质|在你的维持开始时，你可以失去1点生命并囤尸1。\n（在一个由你操控的军队上放置一个+1/+1指示物。若你未操控军队，则先派出一个0/0黑色灵俑／军队衍生生物。）
+Chest Trait - Idol Of Dread|宝箱特质 · 惊惧神像|特质|在你的维持开始时，你可以失去1点生命并囤兵灵俑1。\n（在一个由你操控的军队上放置一个+1/+1指示物。若你未操控军队，则先派出一个0/0黑色灵俑／军队衍生生物。）
 Chest Trait - Idol Of Embers|宝箱特质 · 余烬神像|特质|在你的维持开始时，余烬神像对每位对手各造成1点伤害。
 Chest Trait - Idol Of Ivory|宝箱特质 · 象牙神像|特质|在你的维持开始时，若你手上有七张或更多牌，则你获得3点生命。
 Chest Trait - Idol Of Luck|宝箱特质 · 幸运神像|特质|在你的维持开始时，放逐你的牌库顶牌。本回合中你可以使用该牌。
@@ -95,7 +95,7 @@ Cursed - Ramp|诅咒 · 加速|诅咒|在每位对手的第一个维持开始时
 Cursed - Summon|诅咒 · 召唤|诅咒|在每位对手的第一个维持开始时，该牌手从其牌库顶开始展示牌，直到展示出一张法术力值为3或更小的非地永久物牌为止。其将该牌放进战场，然后将其余的牌洗回牌库。
 Descension Wound - Arm|深潜伤势 · 手臂|伤势|你每回合不能施放多于一个咒语。
 Descension Wound - Left Leg|深潜伤势 · 左腿|伤势|你施放的咒语增加{1}来施放。
-Event Trait - Confession|事件特质 · 坦白|特质|每当你的指挥官进战场时，疑犯指认它。\n（具嫌生物具有威慑异能且不能进行阻挡。）
+Event Trait - Confession|事件特质 · 坦白|特质|每当你的指挥官进战场时，怀疑它。\n（已遭疑的生物具有威慑异能且不能进行阻挡。）
 Event Trait - Partnership|事件特质 · 搭档|特质|你的指挥官具有「拍档」异能。\n（若两个指挥官均具有拍档异能，你便可以有两个指挥官。）
 Event Trait - Distorted Reality|事件特质 · 扭曲现实|特质|接下来两场对局结束后，你均少得1金币，且牌张奖励中少展示三张非秘稀牌。
 Event Trait - Codex Astartes|事件特质 · 阿斯塔特圣典|特质|由你拥有的生物具有小队{2}。\n（你施放此咒语时，可以支付{2}任意次，以作为额外费用。当此生物进战场时，派出该数量的衍生物，均为它的复制品。）
@@ -133,7 +133,7 @@ Tyvar Trait - Bastion Commander|泰瓦的特质 · 堡垒指挥官|特质|由你
 Tyvar Trait - Tyvar's Beacon|泰瓦的特质 · 泰瓦的烽火|特质|每场对局开始时，你的战场上已有一张指挥信标。
 Tyvar Trait - Bloodsworn Commander|泰瓦的特质 · 血誓指挥官|特质|由你操控的指挥官生物得+2/+2且具有敏捷异能。
 Tyvar Trait - Brawler Commander|泰瓦的特质 · 斗士指挥官|特质|由你拥有的指挥官生物具有「在你的维持开始时，放逐你的牌库顶牌。此生物得+X/+0直到回合结束，X为该牌的法术力值。本回合中你可以使用该牌。」
-Tyvar Trait - Charlatan Commander|泰瓦的特质 · 江湖术士指挥官|特质|由你拥有的指挥官生物具有「{3}：此生物成为另一个目标生物的复制品。」
+Tyvar Trait - Charlatan Commander|泰瓦的特质 · 江湖术士指挥官|特质|由你拥有的指挥官生物具有\n「{3}：此生物成为另一个目标生物的复制品。」
 Tyvar Trait - Master Chef Commander|泰瓦的特质 · 主厨指挥官|特质|由你拥有的指挥官生物具有「此生物进战场时上面额外有一个+1/+1指示物」和「其他由你操控的生物进战场时上面额外有一个+1/+1指示物」。
 Tyvar Trait - Criminal Commander|泰瓦的特质 · 罪犯指挥官|特质|由你拥有的指挥官生物具有威慑异能和「此生物得+X/+0，X为你坟墓场中的牌数。」\n（具威慑异能的生物只能被两个或更多生物阻挡。）
 Tyvar Trait - Cultist Commander|泰瓦的特质 · 邪教徒指挥官|特质|由你拥有的指挥官生物得+3/+3且具有飞行、死触、「守护～支付3点生命」和「在你的维持开始时，牺牲一个永久物。」

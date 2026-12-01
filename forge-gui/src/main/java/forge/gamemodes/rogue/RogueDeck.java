@@ -162,6 +162,8 @@ public class RogueDeck {
     }
 
     public String getDescription() {
+        if ("A random Commander and starting deck.".equals(description)) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.generated.random", description);
+        if ("A chosen Commander and generated starting deck.".equals(description)) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.generated.chosen", description);
         return description;
     }
 
@@ -170,6 +172,7 @@ public class RogueDeck {
     }
 
     public String getThemeDescription() {
+        if ("Generated from Commander synergy and color identity.".equals(themeDescription)) return forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.generated.theme", themeDescription);
         return themeDescription;
     }
 
@@ -258,6 +261,12 @@ public class RogueDeck {
 
     @Override
     public String toString() {
-        return name + " (" + commanderCardName + ")";
+        String displayName = TextHelper.cardName(name);
+        if (("Random " + commanderCardName).equals(name)) {
+            displayName = String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.generated.randomName", "Random %s"), TextHelper.cardName(commanderCardName));
+        } else if (("Chosen " + commanderCardName).equals(name)) {
+            displayName = String.format(forge.util.Localizer.getInstance().getLocalizedMetadata("rogue.generated.chosenName", "Chosen %s"), TextHelper.cardName(commanderCardName));
+        }
+        return displayName + " (" + TextHelper.cardName(commanderCardName) + ")";
     }
 }
