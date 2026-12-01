@@ -3,6 +3,7 @@ package forge.gamemodes.rogue;
 import com.google.common.collect.ImmutableList;
 import forge.item.PaperCard;
 import forge.model.FModel;
+import forge.util.Localizer;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
@@ -22,9 +23,10 @@ public final class TextHelper {
     private static final int KEYWORD_TOKEN_GROUP = 2;
     private static final int PREVIEW_CARD_TOKEN_GROUP = 2;
     private static final int PREVIEW_KEYWORD_TOKEN_GROUP = 4;
-    private static final Pattern CARD_MARKER_PATTERN = Pattern.compile("(!)?\\[\\[(.+?)]]");
-    private static final Pattern KEYWORD_MARKER_PATTERN = Pattern.compile("(!)?\\{\\{(.+?)\\}\\}");
-    private static final Pattern PREVIEW_MARKER_PATTERN = Pattern.compile("(!)?\\[\\[(.+?)]]|(!)?\\{\\{(.+?)\\}\\}");
+    // ! keeps a reference hidden; @ translates only the visible label, never its lookup token.
+    private static final Pattern CARD_MARKER_PATTERN = Pattern.compile("([!@])?\\[\\[(.+?)]]");
+    private static final Pattern KEYWORD_MARKER_PATTERN = Pattern.compile("([!@])?\\{\\{(.+?)\\}\\}");
+    private static final Pattern PREVIEW_MARKER_PATTERN = Pattern.compile("([!@])?\\[\\[(.+?)]]|([!@])?\\{\\{(.+?)\\}\\}");
     private static final int PART_EMPHASIS_GROUP = 5;
     private static final Pattern PART_PATTERN = Pattern.compile(PREVIEW_MARKER_PATTERN.pattern() + "|\\*\\*(.+?)\\*\\*");
 
@@ -50,9 +52,7 @@ public final class TextHelper {
         StringBuffer sb = new StringBuffer();
         while (matcher.find()) {
             String token = matcher.group(CARD_TOKEN_GROUP).trim();
-            String replacement = matcher.group(CARD_HIDDEN_GROUP) == null
-                ? extractCardNameFromReference(token)
-                : "";
+            String replacement = markerLabel(true, token, matcher.group(CARD_HIDDEN_GROUP));
             matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
         }
         matcher.appendTail(sb);
@@ -64,7 +64,7 @@ public final class TextHelper {
         StringBuffer sb = new StringBuffer();
         while (matcher.find()) {
             String token = matcher.group(KEYWORD_TOKEN_GROUP).trim();
-            String replacement = matcher.group(KEYWORD_HIDDEN_GROUP) == null ? token : "";
+            String replacement = markerLabel(false, token, matcher.group(KEYWORD_HIDDEN_GROUP));
             matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
         }
         matcher.appendTail(sb);
@@ -116,11 +116,22 @@ public final class TextHelper {
             addText(parts, text.toString(), atStart, false);
             atStart = false;
             text.setLength(0);
-            parts.add(new Part(type, isCard ? extractCardNameFromReference(token) : token, token));
+            parts.add(new Part(type, markerLabel(isCard, token, matcher.group(isCard ? 1 : 3)), token));
         }
         text.append(raw, end, raw.length());
         addText(parts, text.toString(), atStart, true);
         return parts;
+    }
+
+    private static String markerLabel(boolean card, String token, String prefix) {
+        if ("!".equals(prefix)) { return ""; }
+        String label = card ? extractCardNameFromReference(token) : token;
+        if (!"@".equals(prefix)) { return label; }
+        if (card) {
+            return Localizer.getInstance().getLocalizedMetadata("rogue.preview.card." + label.replace(' ', '_'), label);
+        }
+        KeywordHint hint = KeywordHint.fromToken(token);
+        return hint == null ? token : hint.getTitle();
     }
 
     private static void addText(List<Part> parts, String text, boolean atStart, boolean atEnd) {

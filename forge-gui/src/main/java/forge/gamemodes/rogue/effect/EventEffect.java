@@ -91,7 +91,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return run.hasEnoughGold(getGoldCost()) ? null : INSUFFICIENT_GOLD;
+            return run.hasEnoughGold(getGoldCost()) ? null : reason("gold", INSUFFICIENT_GOLD);
         }
     },
     AMONG_MURDERERS_INVESTIGATE("among_murderers_investigate", "Investigate",
@@ -145,9 +145,9 @@ public enum EventEffect implements RogueEffect {
         @Override
         public String getUnavailableReason(RogueRun run) {
             if (!run.hasEnoughGold(getGoldCost())) {
-                return INSUFFICIENT_GOLD;
+                return reason("gold", INSUFFICIENT_GOLD);
             }
-            return "No detectives are available for your commander.";
+            return reason("noDetectives", "No detectives are available for your commander.");
         }
     },
     BENDING_WALK("bending_walk", "Walk with a Companion", "Gain a random Ally {{Fellow}}.",
@@ -270,7 +270,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return isChoiceAvailable(run) ? null : INSUFFICIENT_MAX_LIFE;
+            return isChoiceAvailable(run) ? null : reason("maxLife", INSUFFICIENT_MAX_LIFE);
         }
     },
     BURROWED_BROWSE("burrowed_browse", "Browse",
@@ -354,7 +354,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return isChoiceAvailable(run) ? null : "Your deck has no non-Human creatures to sell.";
+            return isChoiceAvailable(run) ? null : reason("noSale", "Your deck has no non-Human creatures to sell.");
         }
     },
     CARAVAN_ROB("caravan_rob", "Caravan Plunder", "Lose 3 Life, gain 8 {{Gold}}.",
@@ -420,7 +420,7 @@ public enum EventEffect implements RogueEffect {
         @Override
         public String getUnavailableReason(RogueRun run) {
             return isChoiceAvailable(run) ? null
-                : "You already have The One Ring in your deck or as an active Item.";
+                : reason("ring", "You already have The One Ring in your deck or as an active Item.");
         }
     },
     CROOKED_COUNSEL_NAZGUL("crooked_counsel_nazgul", "Join with the dark lord",
@@ -452,9 +452,9 @@ public enum EventEffect implements RogueEffect {
         @Override
         public String getUnavailableReason(RogueRun run) {
             if (run.getSelectableDeckCards(getDeckCardFilter()).size() < 9) {
-                return "You need at least 9 creatures in your deck.";
+                return reason("nineCreatures", "You need at least 9 creatures in your deck.");
             }
-            return isChoiceAvailable(run) ? null : "Your commander or deck does not allow Nazgûl.";
+            return isChoiceAvailable(run) ? null : reason("nazgul", "Your commander or deck does not allow Nazgûl.");
         }
     },
     DISTORTION_EMBRACE("distortion_embrace", "Distortion - Embrace",
@@ -580,11 +580,11 @@ public enum EventEffect implements RogueEffect {
         @Override
         public String getUnavailableReason(RogueRun run) {
             if (run.getSelectableDeckCards(getDeckCardFilter()).size() < 3) {
-                return "You need at least 3 creatures in your deck.";
+                return reason("threeCreatures", "You need at least 3 creatures in your deck.");
             }
             PaperCard goldenThrone = RogueConfig.getCard("The Golden Throne", "40K", 1);
             return run.canAddCardAsCarryCard(goldenThrone) ? null
-                : "You already have The Golden Throne in your deck or as an active Item.";
+                : reason("throne", "You already have The Golden Throne in your deck or as an active Item.");
         }
     },
     FINAL_PREPARATIONS_LEARN_SUMMONING("final_preparations_learn_summoning", "Learn Summoning",
@@ -737,10 +737,10 @@ public enum EventEffect implements RogueEffect {
         @Override
         public String getUnavailableReason(RogueRun run) {
             if (!run.hasEnoughGold(getGoldCost())) {
-                return INSUFFICIENT_GOLD;
+                return reason("gold", INSUFFICIENT_GOLD);
             }
             if (run.getCurrentLife() >= run.getMaxLife()) {
-                return "You are already at maximum Life.";
+                return reason("fullLife", "You are already at maximum Life.");
             }
             return null;
         }
@@ -761,10 +761,10 @@ public enum EventEffect implements RogueEffect {
         @Override
         public String getUnavailableReason(RogueRun run) {
             if (!run.hasEnoughGold(getGoldCost())) {
-                return INSUFFICIENT_GOLD;
+                return reason("gold", INSUFFICIENT_GOLD);
             }
             if (run.getActiveWoundEffects().isEmpty()) {
-                return "You have no active wounds.";
+                return reason("noWounds", "You have no active wounds.");
             }
             return null;
         }
@@ -784,7 +784,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return run.hasEnoughGold(getGoldCost()) ? null : INSUFFICIENT_GOLD;
+            return run.hasEnoughGold(getGoldCost()) ? null : reason("gold", INSUFFICIENT_GOLD);
         }
     },
     HORROR_SURRENDER("horror_surrender", "Lose All Gold", "You lose all your {{Gold}}.",
@@ -912,7 +912,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return run.hasEnoughGold(getGoldCost()) ? null : INSUFFICIENT_GOLD;
+            return run.hasEnoughGold(getGoldCost()) ? null : reason("gold", INSUFFICIENT_GOLD);
         }
     },
     LOST_NOT_FORGOTTEN_VENTURE_DEEPER("lost_not_forgotten_venture_deeper", "Venture deeper",
@@ -1019,7 +1019,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return isChoiceAvailable(run) ? null : INSUFFICIENT_MAX_LIFE;
+            return isChoiceAvailable(run) ? null : reason("maxLife", INSUFFICIENT_MAX_LIFE);
         }
     },
     NEON_LID_SHRINE("neon_lid_shrine", "Path of Inner Peace",
@@ -1244,7 +1244,7 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public String getUnavailableReason(RogueRun run) {
-            return isChoiceAvailable(run) ? null : "You don't have enough Max. Life.";
+            return isChoiceAvailable(run) ? null : reason("maxLife", "You don't have enough Max. Life.");
         }
     },
     TRAPPED_IN_THE_LAIR_SLAY("trapped_in_the_lair_slay", "Slay",
@@ -1311,10 +1311,23 @@ public enum EventEffect implements RogueEffect {
     public String getId() { return id; }
 
     @Override
-    public String getDisplayName() { return displayName; }
+    public String getDisplayName() {
+        return Localizer.getInstance().getLocalizedMetadata("rogue.effect." + name() + ".name", displayName);
+    }
 
     @Override
-    public String getRawDescription() { return formatEffectCardDescription(description); }
+    public String getRawDescription() {
+        String text = Localizer.getInstance().getLocalizedMetadata("rogue.effect." + name() + ".description", description);
+        if (!text.equals(description) && effectCardReference != null) {
+            // Keep the full edition/art reference for the clickable, translated card name.
+            return text.replace("%s", "@[[" + effectCardReference + "]]");
+        }
+        return formatEffectCardDescription(text);
+    }
+
+    private static String reason(String key, String original) {
+        return Localizer.getInstance().getLocalizedMetadata("rogue.effect.reason." + key, original);
+    }
 
     @Override
     public String getEffectCardReference() { return effectCardReference; }

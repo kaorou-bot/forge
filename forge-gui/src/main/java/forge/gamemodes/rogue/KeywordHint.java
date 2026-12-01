@@ -1,5 +1,7 @@
 package forge.gamemodes.rogue;
 
+import forge.util.Localizer;
+
 /**
  * Shared hint catalog for keyword markers embedded in Rogue description text.
  */
@@ -58,11 +60,11 @@ public enum KeywordHint {
     }
 
     public String getTitle() {
-        return token;
+        return Localizer.getInstance().getLocalizedMetadata("rogue.term." + name() + ".title", token);
     }
 
     public String getHintText() {
-        return hintText;
+        return Localizer.getInstance().getLocalizedMetadata("rogue.term." + name() + ".hint", hintText);
     }
 
     public static KeywordHint fromToken(String token) {
