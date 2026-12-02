@@ -37,6 +37,7 @@ public class TokenDb implements ITokenDatabase {
     private final Map<String, CardRules> rulesByName;
     // edition codes already reported as missing, so each is logged once
     private final Set<String> missingEditions = Sets.newConcurrentHashSet();
+    private final Set<String> reportedMissingRules = Sets.newConcurrentHashSet();
 
     // null preserves first-alphabetical match; adventure pushes a filter here.
     private Predicate<CardEdition> defaultEditionFilter = null;
@@ -70,12 +71,8 @@ public class TokenDb implements ITokenDatabase {
 
     public void preloadTokens() {
         for (CardEdition edition : this.editions) {
-            for (Map.Entry<String, Collection<CardEdition.EditionEntry>> inSet : edition.getTokens().asMap().entrySet()) {
-                String name = inSet.getKey();
-                String fullName = String.format("%s_%s", name, edition.getCode().toLowerCase());
-                for (CardEdition.EditionEntry t : inSet.getValue()) {
-                    allTokenByName.put(fullName, addTokenInSet(edition, name, t));
-                }
+            for (String name : edition.getTokens().keySet()) {
+                loadTokenFromSet(edition, name);
             }
         }
     }
@@ -89,22 +86,20 @@ public class TokenDb implements ITokenDatabase {
             return false;
         }
 
+        CardRules rules = rulesByName.get(name);
+        if (rules == null && ("w_2_2_spirit".equals(name) || "w_3_3_spirit".equals(name))) {
+            rules = rulesByName.get("w_x_x_spirit");
+        }
+        if (rules == null) {
+            if (reportedMissingRules.add(fullName)) {
+                System.err.println("TokenDb: skipping " + edition.getCode() + "/" + name + " (missing token script)");
+            }
+            return false;
+        }
         for (CardEdition.EditionEntry t : edition.getTokens().get(name)) {
-            allTokenByName.put(fullName, addTokenInSet(edition, name, t));
+            allTokenByName.put(fullName, new PaperToken(rules, edition, name, t.collectorNumber(), t.artistName()));
         }
         return true;
-    }
-
-    protected PaperToken addTokenInSet(CardEdition edition, String name, CardEdition.EditionEntry t) {
-        CardRules rules;
-        if (rulesByName.containsKey(name)) {
-            rules = rulesByName.get(name);
-        } else if ("w_2_2_spirit".equals(name) || "w_3_3_spirit".equals(name)) { // Hotfix for Endure Token
-            rules = rulesByName.get("w_x_x_spirit");
-        } else {
-            throw new RuntimeException("wrong token name:" + name);
-        }
-        return new PaperToken(rules, edition, name, t.collectorNumber(), t.artistName());
     }
 
     // Null filter: historical first-alphabetical match. Non-null: random among

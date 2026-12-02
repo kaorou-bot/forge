@@ -1,0 +1,8 @@
+Name:Angel Token
+ManaCost:no cost
+Colors:white
+Types:Creature Angel
+PT:3/3
+K:Flying
+K:Vigilance
+Oracle:Flying\nVigilance

@@ -56,8 +56,8 @@ public final class ReplayPlayer implements Runnable, IHasForgeLog {
     private ReplayPlayer(final ReplayReader reader0, final IGuiGame gui0) {
         reader = reader0;
         gui = gui0;
-        client = new ReplayClient(reader0.getTitle(), gui0, this);
         channel = new EmbeddedChannel(new CompatibleObjectDecoder(MAX_FRAME_BYTES, ClassResolvers.cacheDisabled(null)));
+        client = new ReplayClient(reader0.getTitle(), gui0, this, channel);
         // added after the channel is live, so the handler's "connected" step (which logs in to a server) never runs
         channel.pipeline().addLast(new ChannelInboundHandlerAdapter() {
             @Override
