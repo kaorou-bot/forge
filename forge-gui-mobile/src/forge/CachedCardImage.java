@@ -3,6 +3,7 @@ package forge;
 import com.badlogic.gdx.graphics.Texture;
 
 import forge.assets.ImageCache;
+import forge.ImageKeys;
 import forge.game.card.CardView;
 import forge.gui.GuiBase;
 import forge.item.InventoryItem;
@@ -30,8 +31,10 @@ public abstract class CachedCardImage implements ImageFetcher.Callback {
 
     public void fetch() {
         try {
-            if (!ImageCache.getInstance().imageKeyFileExists(key)) {
-                fetcher.fetchImage(key, this);
+            final String request = key != null && key.startsWith(ImageKeys.TOKEN_PREFIX)
+                    ? ImageCache.tokenImageKey(key) : key;
+            if (!ImageCache.getInstance().imageKeyFileExists(request)) {
+                fetcher.fetchImage(request, this);
             }
         } catch (Throwable t) {
             // never let a fetch failure kill the render thread; surface it

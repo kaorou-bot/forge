@@ -33,6 +33,8 @@ import com.badlogic.gdx.graphics.TextureData;
 import com.badlogic.gdx.graphics.glutils.FileTextureData;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import com.google.common.collect.EvictingQueue;
 import com.google.common.collect.Queues;
 import com.google.common.collect.Sets;
@@ -65,6 +67,7 @@ import forge.localinstance.properties.ForgePreferences;
 import forge.model.FModel;
 import forge.toolbox.FOptionPane;
 import forge.util.ImageUtil;
+import forge.util.ImageFetcher;
 
 /**
  * This class stores ALL card images in a cache with soft values. this means
@@ -343,9 +346,7 @@ public class ImageCache {
                 return ImageKeys.getCachedCardsFile(cardfilename) != null;
             }
         } else if (prefix.equals(ImageKeys.TOKEN_PREFIX)) {
-            final String tokenfilename = imageKey.substring(2) + ".jpg";
-            File tokenFile = new File(ForgeConstants.CACHE_TOKEN_PICS_DIR, tokenfilename);
-            return tokenFile.exists();
+            return ImageKeys.getImageFile(imageKey) != null;
         }
 
         return true;
@@ -354,8 +355,27 @@ public class ImageCache {
     /**
      * Helper for normalizing imageKey
      */
+    private static final Cache<String, String> tokenPrintings = CacheBuilder.newBuilder().maximumSize(4096).build();
+
+    public static String tokenImageKey(String key) {
+        String diskKey = ImageFetcher.tokenDiskKey(key);
+        if (diskKey.isEmpty()) return "";
+        // A numbered key already identifies the printing. Never randomly pick art again on each frame.
+        int setSeparator = diskKey.indexOf('|');
+        if (setSeparator >= 0 && diskKey.indexOf('|', setSeparator + 1) >= 0) return diskKey;
+        if (ImageKeys.getImageFile(diskKey) != null) return diskKey; // legacy local artwork
+        String resolved = tokenPrintings.getIfPresent(diskKey);
+        if (resolved == null) {
+            PaperToken token = ImageUtil.getPaperTokenFromImageKey(diskKey);
+            resolved = token == null ? diskKey : token.getCardImageKey();
+            tokenPrintings.put(diskKey, resolved);
+        }
+        return resolved;
+    }
+
     private static String normalizeImageKey(String imageKey) {
         if (StringUtils.isBlank(imageKey)) return "";
+        if (imageKey.startsWith(ImageKeys.TOKEN_PREFIX)) return tokenImageKey(imageKey);
 
         // detect suffixes
         boolean altState = imageKey.endsWith(ImageKeys.BACKFACE_POSTFIX);
@@ -384,11 +404,6 @@ public class ImageCache {
                 } else {
                     imageKey = card.getCardImageKey();
                 }
-            }
-        } else if (imageKey.startsWith(ImageKeys.TOKEN_PREFIX)) {
-            PaperToken token = ImageUtil.getPaperTokenFromImageKey(imageKey);
-            if (token != null) {
-                imageKey = token.getCardImageKey();
             }
         }
 

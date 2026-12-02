@@ -1,10 +1,13 @@
 package forge.util;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import forge.ImageKeys;
 import forge.StaticData;
 import forge.card.CardEdition;
 import forge.card.CardSplitType;
 import forge.gui.FThreads;
+import forge.gui.GuiBase;
 import forge.gui.download.CdnUuidCache;
 import forge.item.IPaperCard;
 import forge.item.PaperCard;
@@ -16,6 +19,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.io.File;
 import java.util.*;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 public abstract class ImageFetcher {
@@ -40,6 +44,26 @@ public abstract class ImageFetcher {
     }
 
     private HashMap<String, HashSet<Callback>> currentFetches = new HashMap<>();
+    // Both are touched on the UI thread. A frame must never append a fresh observer to a slow token fetch.
+    private final Map<String, Object> pendingTokens = new HashMap<>();
+    private final Cache<String, Boolean> failedTokens = CacheBuilder.newBuilder().maximumSize(4096)
+            .expireAfterWrite(30, TimeUnit.SECONDS).build();
+
+    /** Convert the logical reverse face to the same spelling used by the on-disk token collection. */
+    public static String tokenDiskKey(String key) {
+        if (key == null || !key.startsWith(ImageKeys.TOKEN_PREFIX) || key.length() <= 2
+                || key.indexOf('/', 2) >= 0 || key.indexOf('\\', 2) >= 0 || key.indexOf(':', 2) >= 0
+                || key.indexOf("..", 2) >= 0 || key.charAt(2) == '.' || key.charAt(2) == '|') return "";
+        if (!key.endsWith(ImageKeys.BACKFACE_POSTFIX)) return key;
+        String base = key.substring(0, key.length() - ImageKeys.BACKFACE_POSTFIX.length());
+        String[] parts = base.split("\\|", -1);
+        if (parts.length >= 3 && !parts[2].isEmpty()) {
+            if (!parts[2].endsWith("☇")) parts[2] += "☇";
+        } else {
+            parts[0] += "_back";
+        }
+        return String.join("|", parts);
+    }
 
     private String getScryfallDownloadURL(PaperCard c, String face, boolean useArtCrop, boolean hasSetLookup, String imagePath, ArrayList<String> downloadUrls) {
         StaticData data = StaticData.instance();
@@ -282,12 +306,14 @@ public abstract class ImageFetcher {
             ImageKeys.missingCards.add(filename);
             destFile = new File(ForgeConstants.CACHE_TOKEN_PICS_DIR, filename);
         } else if (prefix.equals(ImageKeys.TOKEN_PREFIX)) {
-            String tmp = imageKey;
-            if (tmp.endsWith(ImageKeys.BACKFACE_POSTFIX)) {
-                face = "back";
-                tmp = tmp.substring(0, tmp.length() - ImageKeys.BACKFACE_POSTFIX.length());
-            }
+            String tmp = tokenDiskKey(imageKey);
+            if (tmp.isEmpty()) return;
             String[] tempdata = tmp.substring(2).split("\\|"); // We want to check the edition first.
+            if (tempdata.length == 0) return;
+            for (String part : tempdata) {
+                if (part.isEmpty() || part.equals(".") || part.equals("..") || part.indexOf('/') >= 0
+                        || part.indexOf('\\') >= 0 || part.indexOf(':') >= 0) return;
+            }
             String tokenName = tempdata[0];
             String setCode = tempdata.length > 1 ? tempdata[1] : CardEdition.UNKNOWN_CODE;
 
@@ -299,36 +325,19 @@ public abstract class ImageFetcher {
                 sb.append(tempdata[2]).append("_");
             }
             sb.append(tokenName);
-            if (tempdata.length <= 2 && !face.isEmpty()) {
-                sb.append("_").append(face);
-            }
             sb.append(".jpg");
 
             final String filename = sb.toString();
             destFile = new File(ForgeConstants.CACHE_TOKEN_PICS_DIR, filename);
-            if (ImageKeys.missingCards.contains(filename)
+            if (pendingTokens.containsKey(filename) || failedTokens.getIfPresent(filename) != null
                     || filename.equalsIgnoreCase("null.jpg")
                     || destFile.exists())
                 return;
 
-            // Community mirror first, then the original explicit source and Scryfall.
-            downloadUrls.addAll(getTokenImageSources(filename,
-                    FileUtil.readNameUrlFile(ForgeConstants.IMAGE_LIST_TOKENS_FILE)));
-
-            if (tempdata.length < 2) {
-                if (!"planechase".equals(tempdata[0]))
-                    System.err.println("Token image key is malformed: " + imageKey);
-                ImageKeys.missingCards.add(filename);
-                return;
-            }
-
             // Load the paper token from filename + edition
-            CardEdition edition = StaticData.instance().getEditions().get(setCode);
+            CardEdition edition = tempdata.length < 2 ? null : StaticData.instance().getEditions().get(setCode);
             if (edition == null || edition.getType() == CardEdition.Type.CUSTOM_SET) {
-                // Custom/unknown set (e.g. TDLS/Duelist): rely on the URL map above.
-                if (downloadUrls.isEmpty()) return;
-                ImageKeys.missingCards.add(filename);
-                setupObserver(destFile.getAbsolutePath(), callback, downloadUrls);
+                fetchToken(filename, destFile, downloadUrls, callback);
                 return;
             }
             // PaperToken pt = StaticData.instance().getAllTokens().getToken(tokenName, setCode);
@@ -362,7 +371,8 @@ public abstract class ImageFetcher {
                 }
             }
 
-            ImageKeys.missingCards.add(filename);
+            fetchToken(filename, destFile, downloadUrls, callback);
+            return;
         }
 
         if (downloadUrls.isEmpty()) {
@@ -420,6 +430,49 @@ public abstract class ImageFetcher {
         }
         FileUtil.ensureDirectoryExists(ForgeConstants.CACHE_SLEEVE_PICS_DIR);
         setupObserver(destFile.getAbsolutePath(), callback, downloadUrls);
+    }
+
+    private void fetchToken(String filename, File destination, List<String> urls, Callback callback) {
+        Object attempt = new Object();
+        pendingTokens.put(filename, attempt);
+        // The platform task posts its success callback to the UI thread before returning. Post
+        // the failure cleanup to the same FIFO, so it only runs if no success was delivered.
+        Runnable success = () -> {
+            if (!pendingTokens.remove(filename, attempt)) return;
+            ImageKeys.clearMissingCards();
+            if (callback != null) callback.onImageFetched();
+        };
+        Runnable failed = () -> {
+            if (pendingTokens.remove(filename, attempt)) failedTokens.put(filename, true);
+        };
+        try {
+            ThreadUtil.getServicePool().submit(() -> {
+                try {
+                    // This file contains thousands of mappings. Never open/parse it on the render thread.
+                    List<String> sources = getTokenImageSources(filename, TokenMappings.ENTRIES);
+                    sources.addAll(urls);
+                    if (!sources.isEmpty()) {
+                        getDownloadTask(sources.toArray(new String[0]), destination.getAbsolutePath(), success).run();
+                    }
+                } finally {
+                    GuiBase.getInterface().invokeInEdtLater(failed);
+                }
+            });
+        } catch (RejectedExecutionException ex) {
+            failed.run();
+        }
+    }
+
+    private static class TokenMappings {
+        static final List<org.apache.commons.lang3.tuple.Pair<String, String>> ENTRIES = load();
+        private static List<org.apache.commons.lang3.tuple.Pair<String, String>> load() {
+            try {
+                return FileUtil.readNameUrlFile(ForgeConstants.IMAGE_LIST_TOKENS_FILE);
+            } catch (RuntimeException e) {
+                System.err.println("Cannot read optional token URL list: " + e);
+                return Collections.emptyList(); // community mirror and Scryfall remain usable
+            }
+        }
     }
 
     static List<String> getTokenImageSources(final String filename,
