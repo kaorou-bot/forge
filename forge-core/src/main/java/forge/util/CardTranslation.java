@@ -112,7 +112,9 @@ public class CardTranslation {
                 return translatednames.getOrDefault(leftname, leftname) + " // " + translatednames.getOrDefault(rightname, rightname);
             }
             try {
-                if (name.endsWith(" Token")) {
+                if (PlanarDieText.NAME.equals(name)) {
+                    return Localizer.getInstance().getLocalizedMetadata("lblPlanarDieName", name);
+                } else if (name.endsWith(" Token")) {
                     return translateTokenName(name);
                 } else if (name.startsWith("Emblem — ") || name.contains("'s Effect") || name.contains("'s Boon")) {
                     return translateEffectNames(name);
@@ -464,6 +466,7 @@ public class CardTranslation {
         // the answer comes out of one card's oracle mapping, so it can only be reused for that
         // card - two cards sharing an ability need not word its translation the same way
         String key = card.getTranslationKey();
+        if (PlanarDieText.NAME.equals(key)) return PlanarDieText.description(descText);
         Map <String, String> cardCache = translatedCaches.computeIfAbsent(key, k -> new ConcurrentHashMap<>());
         if (cardCache.containsKey(descText)) return cardCache.get(descText);
 

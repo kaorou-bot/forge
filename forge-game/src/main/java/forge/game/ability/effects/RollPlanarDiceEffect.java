@@ -30,7 +30,7 @@ public class RollPlanarDiceEffect extends SpellAbilityEffect {
         }
         PlanarDice result = PlanarDice.roll(activator, null);
         game.fireEvent(new GameEventRollDie(result));
-        String message = Localizer.getInstance().getMessage("lblPlanarDiceResult", result.toString());
+        String message = Localizer.getInstance().getMessage("lblPlanarDiceResult", result.getDisplayName());
         game.getAction().notifyOfValue(sa, activator, message, null);
     }
 }

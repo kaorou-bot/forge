@@ -33,6 +33,7 @@ import forge.game.card.Card;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
 import forge.util.Lang;
+import forge.util.Localizer;
 import forge.util.TextUtil;
 
 /**
@@ -100,7 +101,7 @@ public class TargetRestrictions implements IHasForgeParams {
      *            a {@link forge.game.spellability.TargetRestrictions} object.
      */
     public TargetRestrictions(final TargetRestrictions target) {
-        this.uiPrompt = target.getVTSelection();
+        this.uiPrompt = target.uiPrompt;
         this.originalValidTgts = target.getValidTgts();
         this.validTgts = this.originalValidTgts.clone();
         this.minTargets = target.getMinTargets();
@@ -273,7 +274,7 @@ public class TargetRestrictions implements IHasForgeParams {
      * @return a {@link java.lang.String} object.
      */
     public final String getVTSelection() {
-        return this.uiPrompt;
+        return Localizer.getInstance().getLocalizedMetadata("target.prompt." + uiPrompt, uiPrompt);
     }
 
     /**

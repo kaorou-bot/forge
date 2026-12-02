@@ -6,6 +6,7 @@ import forge.game.ability.AbilityKey;
 import forge.game.player.Player;
 import forge.game.replacement.ReplacementType;
 import forge.game.trigger.TriggerType;
+import forge.util.Localizer;
 
 import java.util.Arrays;
 import java.util.List;
@@ -19,6 +20,10 @@ public enum PlanarDice {
     Planeswalk,
     Chaos,
     Blank;
+
+    public String getDisplayName() {
+        return Localizer.getInstance().getLocalizedMetadata("lblPlanarDieFace" + name(), name());
+    }
 
     public static PlanarDice roll(Player roller, PlanarDice riggedResult) {
         final Game game = roller.getGame();

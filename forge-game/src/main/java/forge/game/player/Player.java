@@ -3374,7 +3374,7 @@ public class Player extends GameEntity implements Comparable<Player> {
 
     public void createPlanechaseEffects(Game game) {
         final PlayerZone com = getZone(ZoneType.Command);
-        final String name = "Planar Dice";
+        final String name = PlanarDieText.NAME;
         final Card eff = new Card(game.nextCardId(), game);
         eff.setGameTimestamp(game.getNextTimestamp());
         eff.setName(name);
@@ -3384,15 +3384,14 @@ public class Player extends GameEntity implements Comparable<Player> {
         eff.setImageKey(image);
 
         String trigger = "Mode$ PlanarDice | Result$ Planeswalk | TriggerZones$ Command | ValidPlayer$ You | Secondary$ True | " +
-                "TriggerDescription$ Whenever you roll the Planeswalker symbol on the planar die, planeswalk.";
+                "TriggerDescription$ " + PlanarDieText.WALK;
         String rolledWalk = "DB$ Planeswalk | Cause$ PlanarDie";
         Trigger planesWalkTrigger = TriggerHandler.parseTrigger(trigger, eff, true);
         planesWalkTrigger.setOverridingAbility(AbilityFactory.getAbility(rolledWalk, eff));
         eff.addTrigger(planesWalkTrigger);
 
         String specialA = "ST$ RollPlanarDice | Cost$ X | SorcerySpeed$ True | Activator$ Player | SpecialAction$ True" +
-                " | ActivationZone$ Command | SpellDescription$ Roll the planar dice. X is equal to the number of " +
-                "times you have previously taken this action this turn. | CostDesc$ {X}: ";
+                " | ActivationZone$ Command | SpellDescription$ " + PlanarDieText.ROLL + " | CostDesc$ {X}: ";
         SpellAbility planarRoll = AbilityFactory.getAbility(specialA, eff);
         planarRoll.setSVar("X", "Count$PlanarDiceSpecialActionThisTurn");
         eff.addSpellAbility(planarRoll);

@@ -1906,7 +1906,7 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
     }
 
     private PlanarDice untimedChoosePDRollToIgnore(List<PlanarDice> rolls) {
-        return getGui().one(Localizer.getInstance().getMessage("lblChooseRollIgnore"), rolls);
+        return getGui().one(Localizer.getInstance().getMessage("lblChooseRollIgnore"), rolls, PlanarDice::getDisplayName);
     }
 
     @Override
@@ -4487,10 +4487,12 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
             }
             final Player player = gameCachePlayer.get(pv);
 
-            final PlanarDice res = getGui().oneOrNone(localizer.getMessage("lblChooseResult"), PlanarDice.values);
-            if (res == null) {
+            final List<PlanarDice> choice = getGui().getChoices(localizer.getMessage("lblChooseResult"),
+                    0, 1, PlanarDice.values, null, PlanarDice::getDisplayName);
+            if (choice.isEmpty()) {
                 return;
             }
+            final PlanarDice res = choice.get(0);
 
             System.out.println("Rigging planar dice roll: " + res.toString());
 

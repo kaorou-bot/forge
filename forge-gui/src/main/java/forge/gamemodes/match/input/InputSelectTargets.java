@@ -116,7 +116,7 @@ public final class InputSelectTargets extends InputSyncronizedBase {
             sb.append(sa.getHostCard()).append(" - ").append(tgt.getVTSelection());
         }
         if (!targets.isEmpty()) {
-            sb.append("\nTargeted: ");
+            sb.append('\n').append(Localizer.getInstance().getLocalizedMetadata("lblChosenTargetsPrefix", "Targeted: "));
         }
         for (final GameEntity o : targets) {
             //if it's not in gdx port landscape mode, append the linebreak
