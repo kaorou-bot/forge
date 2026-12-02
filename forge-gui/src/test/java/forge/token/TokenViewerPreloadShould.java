@@ -4,6 +4,8 @@ import com.google.common.collect.ArrayListMultimap;
 import forge.card.CardEdition;
 import forge.card.CardRarity;
 import forge.card.CardRules;
+import forge.item.IPaperCard;
+import forge.item.PaperToken;
 import java.util.List;
 import java.util.Map;
 import org.testng.annotations.Test;
@@ -18,8 +20,9 @@ public class TokenViewerPreloadShould {
         when(edition.getCode()).thenReturn("TEST");
         var entries = ArrayListMultimap.<String, CardEdition.EditionEntry>create();
         for (String id : List.of("missing_token", "angel")) {
-            entries.put(id, new CardEdition.EditionEntry(id, "1", CardRarity.Token, "Artist", null));
+            entries.put(id, new CardEdition.EditionEntry(id, null, CardRarity.Token, "Artist", null));
         }
+        entries.put("angel", new CardEdition.EditionEntry("angel", "3", CardRarity.Token, "Artist", null));
         when(edition.getTokens()).thenReturn(entries);
         CardEdition.Collection sets = mock(CardEdition.Collection.class);
         when(sets.iterator()).thenAnswer(call -> List.of(edition).iterator());
@@ -29,7 +32,8 @@ public class TokenViewerPreloadShould {
         TokenDb db = new TokenDb(Map.of("angel", angel), sets);
         db.preloadTokens();
         db.preloadTokens();
-        assertThat(db.getAllTokens()).hasSize(1);
+        assertThat(db.getAllTokens()).extracting(PaperToken::getCollectorNumber)
+                .containsExactlyInAnyOrder(IPaperCard.NO_COLLECTOR_NUMBER, "3");
         assertThat(db.getToken("angel", "TEST").getName()).isEqualTo("Angel Token");
         assertThat(db.getToken("missing_token", "TEST")).isNull();
     }

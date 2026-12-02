@@ -68,7 +68,7 @@ public class PaperToken implements InventoryItemFromSet, IPaperCard {
             // count the one with the same collectorNumber
             for (CardEdition.EditionEntry t : edition.getTokens().get(imageFileName)) {
                 ++idx;
-                if (!t.collectorNumber().equals(collectorNumber)) {
+                if (!collectorNumber.equals(t.collectorNumber())) {
                     continue;
                 }
                 // TODO make better image file names when collector number is known
@@ -106,7 +106,7 @@ public class PaperToken implements InventoryItemFromSet, IPaperCard {
 
     @Override
     public String getCollectorNumber() {
-        if (collectorNumber.isEmpty())
+        if (StringUtils.isEmpty(collectorNumber))
             return IPaperCard.NO_COLLECTOR_NUMBER;
         return collectorNumber;
     }
