@@ -62,7 +62,6 @@ import forge.game.player.IHasIcon;
 import forge.gui.GuiBase;
 import forge.item.InventoryItem;
 import forge.item.PaperCard;
-import forge.localinstance.properties.ForgeConstants;
 import forge.localinstance.properties.ForgePreferences;
 import forge.model.FModel;
 import forge.toolbox.FOptionPane;

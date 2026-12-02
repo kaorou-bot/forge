@@ -3,7 +3,6 @@ package forge;
 import com.badlogic.gdx.graphics.Texture;
 
 import forge.assets.ImageCache;
-import forge.ImageKeys;
 import forge.game.card.CardView;
 import forge.gui.GuiBase;
 import forge.item.InventoryItem;
