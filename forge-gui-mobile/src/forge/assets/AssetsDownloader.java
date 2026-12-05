@@ -53,8 +53,14 @@ public class AssetsDownloader {
     public static void checkForUpdates(boolean exited, Runnable runnable) {
         if (exited)
             return;
-        if (GuiBase.isAndroid()) {
+        // The standalone PC client bypasses updates before FModel initializes.
+        // Install its language bundles before run() reads the loading message.
+        if (GuiBase.isAndroid() || Boolean.getBoolean("forge.adventure.standalone")) {
             Forge.getLocalizer().initialize(Forge.locale, LANG_DIR);
+        }
+        if (!GuiBase.isAndroid() && Boolean.getBoolean("forge.adventure.standalone")) {
+            run(runnable);
+            return;
         }
         final String versionString = Forge.getDeviceAdapter().getVersionString();
         Forge.getSplashScreen().getProgressBar().setDescription(Forge.getLocalizer().getMessage("lblCheckingForUpdates"));

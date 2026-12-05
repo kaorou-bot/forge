@@ -44,6 +44,13 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>com.badlogicgames.gdx</groupId>
+            <artifactId>gdx-platform</artifactId>
+            <version>1.14.2</version>
+            <classifier>natives-desktop</classifier>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>forge</groupId>
             <artifactId>forge-core</artifactId>
             <version>${project.version}</version>

@@ -76,12 +76,15 @@
                             <outfile>${project.build.directory}/forge-adventure.exe</outfile>
                             <jar>${project.build.finalName}-jar-with-dependencies.jar</jar>
                             <dontWrapJar>true</dontWrapJar>
+                            <chdir>.</chdir>
                             <errTitle>forge</errTitle>
                             <downloadUrl>https://bell-sw.com/pages/downloads/#jdk-17-lts</downloadUrl>
                             <icon>src/main/config/forge-adventure.ico</icon>
                             <jre>
+                                <path>runtime</path>
                                 <minVersion>17</minVersion>
-                                <requiresJdk>true</requiresJdk>
+                                <requiresJdk>false</requiresJdk>
+                                <requires64Bit>true</requires64Bit>
                                 <maxHeapSize>4096</maxHeapSize>
                                 <opts>
                                     <opt>${mandatory.java.args}</opt>
@@ -89,18 +92,18 @@
                             </jre>
                             <versionInfo>
                                 <fileVersion>
-                                    1.0.0.0
+                                    ${versionCode}.0
                                 </fileVersion>
                                 <txtFileVersion>
-                                    1.0.0.0
+                                    ${revision} Adventure portable test
                                 </txtFileVersion>
-                                <fileDescription>Forge</fileDescription>
+                                <fileDescription>Forge Adventure portable test</fileDescription>
                                 <copyright>Forge</copyright>
                                 <productVersion>
-                                    1.0.0.0
+                                    ${versionCode}.0
                                 </productVersion>
                                 <txtProductVersion>
-                                    1.0.0.0
+                                    ${revision} Adventure portable test
                                 </txtProductVersion>
                                 <productName>forge-adventure</productName>
                                 <internalName>forge-adventure</internalName>
@@ -176,15 +179,15 @@
             <resource>
                 <directory>${project.basedir}</directory>
                 <includes>
-                    <include>**/title_bg_lq.png</include>
-                    <include>**/title_bg_lq_portrait.png</include>
-                    <include>**/transition.png</include>
-                    <include>**/adv_bg_texture.jpg</include>
-                    <include>**/adv_bg_splash.png</include>
-                    <include>**/bg_splash.png</include>
-                    <include>**/bg_texture.jpg</include>
-                    <include>**/font1.ttf</include>
-                    <include>**/logo.gif</include>
+                    <include>fallback_skin/title_bg_lq.png</include>
+                    <include>fallback_skin/title_bg_lq_portrait.png</include>
+                    <include>fallback_skin/transition.png</include>
+                    <include>fallback_skin/adv_bg_texture.jpg</include>
+                    <include>fallback_skin/adv_bg_splash.png</include>
+                    <include>fallback_skin/bg_splash.png</include>
+                    <include>fallback_skin/bg_texture.jpg</include>
+                    <include>fallback_skin/font1.ttf</include>
+                    <include>splash/logo.gif</include>
                 </includes>
             </resource>
             <resource>

@@ -23,6 +23,9 @@ import java.util.Optional;
 public class Main {
     private static final String versionString = BuildInfo.getVersionString();
     public static void main(String[] args) {
+        // This client has no published Adventure update channel yet. The desktop
+        // channel contains the Swing client, which cannot update this package.
+        System.setProperty("forge.adventure.standalone", "true");
         if (!OperatingSystem.isWindows()) {
             /* Prevents crash on non Windows OS before creating the LWJGL3 window.
                It seems it defeats the purpose of having a splash image since

@@ -78,6 +78,7 @@ public class MapDialog {
         this.skipClickListener = new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                if (event.isTouchFocusCancel()) return;
                 if (event.getListenerActor() instanceof Dialog d) {
                     for (Actor child : d.getContentTable().getChildren()) {
                         if (child instanceof TypingLabel) {
@@ -108,6 +109,7 @@ public class MapDialog {
         this.skipClickListener = new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                if (event.isTouchFocusCancel()) return;
                 if (event.getListenerActor() instanceof Dialog d) {
                     for (Actor child : d.getContentTable().getChildren()) {
                         if (child instanceof TypingLabel) {
@@ -291,7 +293,7 @@ public class MapDialog {
                     B.getTextraLabel().setWrap(true); //We want this to wrap in case it's a wordy choice.
                     buttons.add(B);
                     B.setVisible(false);
-                    D.getButtonTable().add(B).width(WIDTH - 10); //The button table also returns a Cell when adding.
+                    D.getButtonTable().add(B).width(MapStageDialog.boundedWidth(D, WIDTH - 10, 0));
                     //TODO: Reducing the space a tiny bit could help. But should be fine as long as there aren't more than 4-5 options.
                     D.getButtonTable().row(); //Add a row. Tried to allow a few per row but it was a bit erratic.
                     i++;
@@ -305,7 +307,7 @@ public class MapDialog {
                 return false;
             }
             else{
-                stage.addScrollingText(A, width);
+                stage.addScrollingText(A, width, WIDTH - width);
                 stage.showDialog();
                 return true;
             }

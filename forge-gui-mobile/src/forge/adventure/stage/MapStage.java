@@ -893,8 +893,8 @@ public class MapStage extends GameStage {
                     exitDungeon(false, defeatedByBoss);
             }
         });
-        dialog.getButtonTable().add(ok).width(240f);
-        dialog.getContentTable().add(L).width(250f);
+        dialog.getButtonTable().add(ok).width(MapStageDialog.boundedWidth(dialog, 240, 0));
+        dialog.getContentTable().add(L).width(MapStageDialog.boundedWidth(dialog, 250, 0));
         dialog.setKeepWithinStage(true);
         showDialog();
     }

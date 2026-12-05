@@ -47,6 +47,7 @@ import forge.adventure.util.Controls;
 import forge.adventure.util.Current;
 import forge.adventure.util.KeyBinding;
 import forge.adventure.util.MapDialog;
+import forge.adventure.util.MapStageDialog;
 import forge.adventure.util.Paths;
 import forge.adventure.world.WorldSave;
 import forge.assets.FBufferedImage;
@@ -177,7 +178,7 @@ public abstract class GameStage extends Stage {
                 super.clicked(event, x, y);
             }
         });
-        dialog.getButtonTable().add(ok).width(240f);
+        dialog.getButtonTable().add(ok).width(MapStageDialog.boundedWidth(dialog, 240, 0));
         addScrollingText(L, 250f);
         dialog.setKeepWithinStage(true);
         showDialog();
@@ -185,6 +186,14 @@ public abstract class GameStage extends Stage {
 
     /** Adds the dialog's text last, scrolling with a more-arrow when the rest of the dialog leaves too little room. */
     public void addScrollingText(TypingLabel label, float width) {
+        addScrollingText(label, width, 0);
+    }
+
+    public void addScrollingText(TypingLabel label, float width, float reserved) {
+        if (dialog instanceof MapStageDialog bounded) {
+            bounded.addText(label, width, reserved);
+            return;
+        }
         label.setWrap(true);
         label.setWidth(width);
         label.layout();
@@ -227,6 +236,7 @@ public abstract class GameStage extends Stage {
 
     /** Scrolls the dialog's text half a page, for keys and controllers. @return false when the text has nothing to scroll */
     protected boolean scrollDialogText(boolean down) {
+        if (dialog instanceof MapStageDialog bounded) return bounded.scrollText(down);
         if (!(dialog.findActor(SCROLLING_TEXT) instanceof ScrollPane pane) || pane.getMaxY() <= 0)
             return false;
         pane.setScrollY(pane.getScrollY() + (down ? 0.5f : -0.5f) * pane.getHeight());
@@ -328,7 +338,7 @@ public abstract class GameStage extends Stage {
             if (runnable != null) {
                 runnable.run();
             }
-        })).width(240f);
+        })).width(MapStageDialog.boundedWidth(dialog, 240, 0));
         addScrollingText(L, 250f);
         dialog.setKeepWithinStage(true);
         setDialogStage(GameHUD.getInstance());
@@ -385,7 +395,7 @@ public abstract class GameStage extends Stage {
             hideDialog();
             if (runnable != null)
                 runnable.run();
-        })).width(240);
+        })).width(MapStageDialog.boundedWidth(dialog, 240, 0));
         addScrollingText(L, 250f);
         dialog.setKeepWithinStage(true);
         setDialogStage(GameHUD.getInstance());
@@ -465,7 +475,7 @@ public abstract class GameStage extends Stage {
         addActor(backgroundSprites);
         addActor(foregroundSprites);
 
-        dialog = Controls.newDialog("");
+        dialog = new MapStageDialog(Controls.getSkin());
     }
 
     public void setWinner(boolean b, boolean a) {
