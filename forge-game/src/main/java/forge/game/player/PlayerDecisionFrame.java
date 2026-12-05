@@ -79,7 +79,9 @@ public final class PlayerDecisionFrame implements AutoCloseable {
             return !combat.isBlocking(combatant) || !combat.getAttackingPlayer().isInGame();
         }
         if (kind == Kind.RESOLVE && initiallyOnStack) {
-            return player.getGame().getStack().getInstanceMatchingSpellAbilityID(ability.getRootAbility()) == null;
+            final forge.game.zone.MagicStack stack = player.getGame().getStack();
+            final SpellAbility root = ability.getRootAbility();
+            return stack.getInstanceMatchingSpellAbilityID(root) == null && !stack.continuesAfterZoneChange(root);
         }
         return !player.isInGame();
     }

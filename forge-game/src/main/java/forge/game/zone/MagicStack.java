@@ -81,6 +81,9 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
     private final List<SpellAbility> thisTurnActivated = Lists.newArrayList();
 
     private SpellAbility curResolving = null;
+    // A zone-change instruction can move the resolving spell itself (Paradigm, for example).
+    // It is no longer on the stack, but the remaining instructions still have to resolve.
+    private boolean resolvingSpellMoved;
     private final Map<Integer, Integer> triggerRepeats = new HashMap<>();
     /** Card id -> how often it could not be added to the stack this turn because its targets were not legal. */
     private final Map<Integer, Integer> illegalAdditions = new HashMap<>();
@@ -670,6 +673,7 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
 
         final Card source = sa.getHostCard();
         curResolving = sa;
+        resolvingSpellMoved = false;
 
         boolean thisHasFizzled = hasFizzled(sa, null);
 
@@ -703,7 +707,7 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
         } else if (sa.getApi() != null) {
             AbilityUtils.handleRemembering(sa);
             AbilityUtils.resolve(sa);
-            if (getInstanceMatchingSpellAbilityID(sa) != null) {
+            if (getInstanceMatchingSpellAbilityID(sa) != null || continuesAfterZoneChange(sa)) {
                 final Map<AbilityKey, Object> runParams = AbilityKey.mapFromCard(source);
                 runParams.put(AbilityKey.SpellAbility, sa);
                 game.getTriggerHandler().runTrigger(TriggerType.AbilityResolves, runParams, false);
@@ -722,7 +726,7 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
             }
         }
 
-        if (getInstanceMatchingSpellAbilityID(sa) == null) {
+        if (getInstanceMatchingSpellAbilityID(sa) == null && !continuesAfterZoneChange(sa)) {
             // Leaving the game removed this particular object. Do not move its card back
             // into a zone or announce that its unexecuted effects successfully resolved.
             curResolving = null;
@@ -750,7 +754,11 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
         final SpellAbilityStackInstance si = getInstanceMatchingSpellAbilityID(sa);
 
         // remove SA and card from the stack
-        removeCardFromStack(sa, si, fizzle);
+        if (!resolvingSpellMoved) {
+            removeCardFromStack(sa, si, fizzle);
+        } else {
+            game.getTriggerHandler().resetActiveTriggers();
+        }
 
         if (si != null) {
             remove(si);
@@ -860,6 +868,26 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
         stack.remove(si);
         game.updateStackForView();
         game.fireEvent(new GameEventSpellRemovedFromStack(SpellAbilityView.get(si.getSpellAbility())));
+    }
+
+    public boolean continuesAfterZoneChange(final SpellAbility root) {
+        return resolvingSpellMoved && curResolving == root && root != null && root.getActivatingPlayer().isInGame();
+    }
+
+    /** Distinguish a normal zone change from a counter or a player's departure. */
+    public void removeForZoneChange(final SpellAbilityStackInstance si) {
+        if (si.isSpell() && si.getSpellAbility() == curResolving) {
+            resolvingSpellMoved = true;
+        }
+        remove(si);
+    }
+
+    public void removeForZoneChange(final Card card) {
+        for (SpellAbilityStackInstance si : stack) {
+            if (si.isSpell() && card.equals(si.getSourceCard())) {
+                removeForZoneChange(si);
+            }
+        }
     }
 
     public final void remove(final Card c) {

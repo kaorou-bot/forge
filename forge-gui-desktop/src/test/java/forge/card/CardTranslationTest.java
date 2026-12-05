@@ -23,6 +23,22 @@ import forge.util.CardTranslation;
  */
 public class CardTranslationTest extends AITest {
 
+    @Test
+    public void translatedManaReminderDoesNotReplaceTheSpellInstruction() {
+        String name = "Teach by Example";
+        try {
+            CardTranslation.preloadTranslation("zh-CN", ForgeConstants.LANG_DIR);
+            Card card = createCard(name, initAndCreateGame().getPlayers().get(1));
+            String full = CardTranslation.getTranslatedOracle(name);
+            String rule = CardTranslation.translateSingleDescriptionText(card.getOracleText(), card);
+            AssertJUnit.assertTrue(full.contains("{U/R}"));
+            AssertJUnit.assertTrue(rule.contains("复制"));
+            AssertJUnit.assertFalse(rule.contains("{U/R}"));
+        } finally {
+            CardTranslation.preloadTranslation("en-US", ForgeConstants.LANG_DIR);
+        }
+    }
+
     /** Mana symbols and stat changes read the same in every language. */
     private static final Pattern INVARIANT = Pattern.compile("\\{[^}]{1,6}\\}|[+-]\\d+/[+-]\\d+");
 

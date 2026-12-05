@@ -358,6 +358,7 @@ public class CardTranslation {
         String [] splitOracleText = oracleText.split("\\\\n");
         String [] splitTranslatedText = translatedText.split("\r\n\r\n");
 
+        splitTranslatedText = alignStandaloneReminders(splitOracleText, splitTranslatedText);
         int offset = leadingLineOffset(splitOracleText, splitTranslatedText);
 
         for (int i = 0; i < splitOracleText.length; i++) {
@@ -376,6 +377,53 @@ public class CardTranslation {
             mapping.add(Pair.of(toracle, ttranslated));
         }
         oracleMappings.put(translationKey, mapping);
+    }
+
+    // Printed translations sometimes add a separate explanatory paragraph (e.g. hybrid mana).
+    // Keep the full translated oracle for card details; only align the in-game ability mapping.
+    static String[] alignStandaloneReminders(String[] english, String[] translated) {
+        if (translated.length <= english.length) {
+            return translated;
+        }
+        String[] aligned = new String[english.length];
+        int t = 0;
+        for (int e = 0; e < english.length; e++) {
+            boolean reminder = isStandaloneReminder(english[e]);
+            if (!reminder) {
+                while (t < translated.length && isStandaloneReminder(translated[t])) {
+                    t++;
+                }
+            }
+            if (t == translated.length || reminder != isStandaloneReminder(translated[t])) {
+                return translated; // Not just additional reminders: do not guess at the missing rule.
+            }
+            aligned[e] = translated[t++];
+        }
+        while (t < translated.length) {
+            if (!isStandaloneReminder(translated[t++])) {
+                return translated;
+            }
+        }
+        return aligned;
+    }
+
+    private static boolean isStandaloneReminder(String line) {
+        line = line.trim();
+        if (line.length() < 2 || (line.charAt(0) != '(' && line.charAt(0) != '（')) {
+            return false;
+        }
+        int depth = 0;
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (c == '(' || c == '（') {
+                depth++;
+            } else if (c == ')' || c == '）') {
+                if (--depth == 0) {
+                    return i == line.length() - 1;
+                }
+            }
+        }
+        return false;
     }
 
     /**

@@ -78,7 +78,7 @@ public class AirbendEffect extends SpellAbilityEffect {
 
             if (si != null) {
                 // GameAction.changeZone should really take care of cleaning up SASI when a card from the stack is removed.
-                game.getStack().remove(si);
+                game.getStack().removeForZoneChange(si);
             }
 
             CardCollection exiled = zoneMovements.filterCards(null, List.of(ZoneType.Exile), null, null, null);

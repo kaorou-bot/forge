@@ -549,7 +549,7 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
             }
 
             if (originZone.is(ZoneType.Stack)) {
-                game.getStack().remove(gameCard);
+                game.getStack().removeForZoneChange(gameCard);
             }
 
             Card movedCard;
@@ -1587,7 +1587,7 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
     private void removeFromStack(final SpellAbility tgtSA, final SpellAbility srcSA, final SpellAbilityStackInstance si, final ZoneType destination, final int libPos,
                                  final Game game, CardZoneTable triggerList, GameEntityCounterTable counterTable) {
         final Card tgtHost = tgtSA.getHostCard();
-        game.getStack().remove(si);
+        game.getStack().removeForZoneChange(si);
 
         if (destination != null) {
             Map<AbilityKey,Object> params = AbilityKey.newMap();

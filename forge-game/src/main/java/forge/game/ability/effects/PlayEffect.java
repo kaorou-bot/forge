@@ -196,7 +196,12 @@ public class PlayEffect extends SpellAbilityEffect {
         Predicate<SpellAbility> validSA;
         if (sa.hasParam("ValidSA")) {
             validSA = SpellAbilityPredicates.isValid(sa.getParam("ValidSA").split(","), controller, source, sa);
-            tgtCards.removeIf(c -> AbilityUtils.getSpellsFromPlayEffect(c, controller, CardStateName.Original, false, validSA).isEmpty());
+            // For an explicitly located copy it is the NEW card that will be cast, not the
+            // historical source (a Paradigm spell's last known zone can still be Stack).
+            // The actual copy is checked with the same predicate and casting restrictions below.
+            if (!sa.hasParam("CopyCardZone")) {
+                tgtCards.removeIf(c -> AbilityUtils.getSpellsFromPlayEffect(c, controller, CardStateName.Original, false, validSA).isEmpty());
+            }
             if (tgtCards.isEmpty()) {
                 return;
             }
@@ -272,7 +277,8 @@ public class PlayEffect extends SpellAbilityEffect {
 
             if (sa.hasParam("CopyCard")) {
                 final Card original = tgtCard;
-                final Zone zone = tgtCard.getZone();
+                final Zone zone = sa.hasParam("CopyCardZone")
+                        ? controller.getZone(ZoneType.smartValueOf(sa.getParam("CopyCardZone"))) : tgtCard.getZone();
                 tgtCard = Card.fromPaperCard(tgtCard.getPaperCard(), controller);
 
                 tgtCard.setGamePieceType(GamePieceType.TOKEN);

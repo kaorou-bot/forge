@@ -127,7 +127,7 @@ public class ChangeZoneAllEffect extends SpellAbilityEffect {
 
             // Fizzle spells so that they are removed from stack (e.g. Summary Dismissal)
             if (originZone.is(ZoneType.Stack)) {
-                game.getStack().remove(c);
+                game.getStack().removeForZoneChange(c);
             }
 
             final Card lkiCopy = remLKI ? CardCopyService.getLKICopy(c) : null;
