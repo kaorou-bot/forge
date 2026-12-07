@@ -20,7 +20,10 @@ package forge;
 import forge.control.FControl;
 import forge.gui.FThreads;
 import forge.gui.GuiBase;
+import forge.localinstance.properties.ForgeConstants;
+import forge.localinstance.properties.ForgePreferences.FPref;
 import forge.model.FModel;
+import forge.util.Localizer;
 import forge.view.FView;
 
 /**
@@ -49,6 +52,8 @@ public final class Singletons {
         }
 
         if (withUi) {
+            // The view constructs the localized splash before FModel starts loading cards.
+            Localizer.getInstance().initialize(FModel.getPreferences().getPref(FPref.UI_LANGUAGE), ForgeConstants.LANG_DIR);
             view = FView.SINGLETON_INSTANCE;
         }
 

@@ -22,6 +22,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
+import java.lang.reflect.InvocationTargetException;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
@@ -73,8 +74,8 @@ public class SplashFrame extends JFrame {
     };
 
     /**
-     * Create the frame; this <strong>must</strong> be called from an event
-     * dispatch thread.
+     * Called on the startup thread; install and show the components on the EDT
+     * before returning the progress bar to the loader.
      * 
      */
     public SplashFrame() {
@@ -84,7 +85,12 @@ public class SplashFrame extends JFrame {
         try {
             SwingUtilities.invokeAndWait(SplashFrame.this::init);
         }
-        catch (Exception e) {
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted while opening the Forge loading screen", e);
+        }
+        catch (InvocationTargetException e) {
+            throw new IllegalStateException("Could not open the Forge loading screen", e.getCause());
         }
     }
 
@@ -129,7 +135,7 @@ public class SplashFrame extends JFrame {
         pnlContent.getInputMap().put(KeyStroke.getKeyStroke("ESCAPE"), "escAction");
         pnlContent.getActionMap().put("escAction", actClose);
 
-        barProgress.setString("Your Forge is warming up");
+        barProgress.setString(getTitle());
         barProgress.setBounds(20, 373, 410, 57);
         pnlContent.add(barProgress);
 
