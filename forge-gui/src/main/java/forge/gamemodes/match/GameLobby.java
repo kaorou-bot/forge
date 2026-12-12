@@ -123,7 +123,18 @@ public abstract class GameLobby implements IHasGameType {
         return format == null ? GameType.Constructed : format;
     }
 
+    public List<Object> getAvailableFormatChoices() {
+        final List<Object> choices = FormatChoices.get(true);
+        if (isAllowNetworking()) {
+            choices.remove(GameType.DuelCommander);
+        }
+        return choices;
+    }
+
     public void setFormatChoice(final Object choice) {
+        if (choice == GameType.DuelCommander && isAllowNetworking()) {
+            return;
+        }
         if (choice instanceof GameType type && type != GameType.Constructed) {
             setFormat(null);
             applyVariant(type);
@@ -166,7 +177,7 @@ public abstract class GameLobby implements IHasGameType {
      * for example an archived format once archived formats are turned off.
      */
     public void restoreSetup() {
-        final List<Object> choices = FormatChoices.get(true);
+        final List<Object> choices = getAvailableFormatChoices();
         for (final String field : StringUtils.split(FModel.getPreferences().getPref(FPref.UI_LOBBY_SETUP), SETUP_SEPARATOR)) {
             if (field.startsWith(SETUP_VARIANTS)) {
                 for (final String name : StringUtils.split(field.substring(SETUP_VARIANTS.length()), ',')) {
@@ -353,6 +364,10 @@ public abstract class GameLobby implements IHasGameType {
     }
 
     public void applyVariant(final GameType variant) {
+        // Older clients cannot deserialize this variant in a lobby update.
+        if (variant == GameType.DuelCommander && isAllowNetworking()) {
+            return;
+        }
         setGameType(variant);
         data.appliedVariants.add(variant);
 
@@ -375,6 +390,7 @@ public abstract class GameLobby implements IHasGameType {
             data.appliedVariants.remove(GameType.ArchenemyRumble);
             data.appliedVariants.remove(GameType.Oathbreaker);
             data.appliedVariants.remove(GameType.TinyLeaders);
+            data.appliedVariants.remove(GameType.DuelCommander);
             data.appliedVariants.remove(GameType.Brawl);
             if (hasVariant(GameType.Commander)) {
                 setGameType(GameType.Commander); // the desktop deck choosers follow the game type
@@ -384,6 +400,7 @@ public abstract class GameLobby implements IHasGameType {
         case Commander:
             data.appliedVariants.remove(GameType.Oathbreaker);
             data.appliedVariants.remove(GameType.TinyLeaders);
+            data.appliedVariants.remove(GameType.DuelCommander);
             data.appliedVariants.remove(GameType.Brawl);
             data.appliedVariants.remove(GameType.MomirBasic);
             data.appliedVariants.remove(GameType.MoJhoSto);
@@ -392,6 +409,7 @@ public abstract class GameLobby implements IHasGameType {
             data.appliedVariants.remove(GameType.TwoHeadedGiant);
             data.appliedVariants.remove(GameType.Commander);
             data.appliedVariants.remove(GameType.TinyLeaders);
+            data.appliedVariants.remove(GameType.DuelCommander);
             data.appliedVariants.remove(GameType.Brawl);
             data.appliedVariants.remove(GameType.MomirBasic);
             data.appliedVariants.remove(GameType.MoJhoSto);
@@ -400,6 +418,16 @@ public abstract class GameLobby implements IHasGameType {
             data.appliedVariants.remove(GameType.TwoHeadedGiant);
             data.appliedVariants.remove(GameType.Commander);
             data.appliedVariants.remove(GameType.Oathbreaker);
+            data.appliedVariants.remove(GameType.DuelCommander);
+            data.appliedVariants.remove(GameType.Brawl);
+            data.appliedVariants.remove(GameType.MomirBasic);
+            data.appliedVariants.remove(GameType.MoJhoSto);
+            break;
+        case DuelCommander:
+            data.appliedVariants.remove(GameType.TwoHeadedGiant);
+            data.appliedVariants.remove(GameType.Commander);
+            data.appliedVariants.remove(GameType.Oathbreaker);
+            data.appliedVariants.remove(GameType.TinyLeaders);
             data.appliedVariants.remove(GameType.Brawl);
             data.appliedVariants.remove(GameType.MomirBasic);
             data.appliedVariants.remove(GameType.MoJhoSto);
@@ -409,6 +437,7 @@ public abstract class GameLobby implements IHasGameType {
             data.appliedVariants.remove(GameType.Commander);
             data.appliedVariants.remove(GameType.Oathbreaker);
             data.appliedVariants.remove(GameType.TinyLeaders);
+            data.appliedVariants.remove(GameType.DuelCommander);
             data.appliedVariants.remove(GameType.MomirBasic);
             data.appliedVariants.remove(GameType.MoJhoSto);
             break;
@@ -424,6 +453,7 @@ public abstract class GameLobby implements IHasGameType {
             data.appliedVariants.remove(GameType.Commander);
             data.appliedVariants.remove(GameType.Oathbreaker);
             data.appliedVariants.remove(GameType.TinyLeaders);
+            data.appliedVariants.remove(GameType.DuelCommander);
             data.appliedVariants.remove(GameType.Brawl);
             data.appliedVariants.remove(GameType.Vanguard);
             data.appliedVariants.remove(GameType.MoJhoSto);
@@ -432,6 +462,7 @@ public abstract class GameLobby implements IHasGameType {
             data.appliedVariants.remove(GameType.Commander);
             data.appliedVariants.remove(GameType.Oathbreaker);
             data.appliedVariants.remove(GameType.TinyLeaders);
+            data.appliedVariants.remove(GameType.DuelCommander);
             data.appliedVariants.remove(GameType.Brawl);
             data.appliedVariants.remove(GameType.Vanguard);
             data.appliedVariants.remove(GameType.MomirBasic);
@@ -461,6 +492,8 @@ public abstract class GameLobby implements IHasGameType {
                 currentGameType = GameType.Oathbreaker;
             } else if (hasVariant(GameType.TinyLeaders)) {
                 currentGameType = GameType.TinyLeaders;
+            } else if (hasVariant(GameType.DuelCommander)) {
+                currentGameType = GameType.DuelCommander;
             } else if (hasVariant(GameType.Brawl)) {
                 currentGameType = GameType.Brawl;
             } else {
@@ -560,12 +593,14 @@ public abstract class GameLobby implements IHasGameType {
         boolean isCommanderMatch = false;
         boolean isOathbreakerMatch = false;
         boolean isTinyLeadersMatch = false;
+        boolean isDuelCommanderMatch = false;
         boolean isBrawlMatch = false;
         if (!variantTypes.isEmpty()) {
             isOathbreakerMatch = variantTypes.contains(GameType.Oathbreaker);
             isTinyLeadersMatch = variantTypes.contains(GameType.TinyLeaders);
+            isDuelCommanderMatch = variantTypes.contains(GameType.DuelCommander);
             isBrawlMatch = variantTypes.contains(GameType.Brawl);
-            isCommanderMatch = isBrawlMatch || isTinyLeadersMatch || isOathbreakerMatch || variantTypes.contains(GameType.Commander);
+            isCommanderMatch = isBrawlMatch || isTinyLeadersMatch || isDuelCommanderMatch || isOathbreakerMatch || variantTypes.contains(GameType.Commander);
             if (!isCommanderMatch) {
                 for (final GameType variant : variantTypes) {
                     if (variant.isAutoGenerated()) {
@@ -665,6 +700,7 @@ public abstract class GameLobby implements IHasGameType {
                     final GameType commanderGameType =
                             isOathbreakerMatch ? GameType.Oathbreaker :
                                 isTinyLeadersMatch ? GameType.TinyLeaders :
+                                isDuelCommanderMatch ? GameType.DuelCommander :
                                     isBrawlMatch ? GameType.Brawl :
                                         GameType.Commander;
                     if (checkLegality) {

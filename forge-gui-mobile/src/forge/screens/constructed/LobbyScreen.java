@@ -194,7 +194,7 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
         add(lblFormat);
         add(cbFormat);
         cbFormat.setFont(VARIANTS_FONT);
-        for (final Object choice : FormatChoices.get(true)) {
+        for (final Object choice : lobby.getAvailableFormatChoices()) {
             cbFormat.addItem(choice);
         }
         cbFormat.setChangedHandler(event -> {
@@ -673,6 +673,16 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
             default:
                 break;
         }
+        final FDeckChooser duelCommanderDeckChooser = playerPanels.get(slot).getDuelCommanderDeckChooser();
+        selectedDeckType = duelCommanderDeckChooser.getSelectedDeckType();
+        switch (selectedDeckType){
+            case RANDOM_CARDGEN_COMMANDER_DECK:
+            case RANDOM_COMMANDER_DECK:
+                duelCommanderDeckChooser.refreshDeckListForAI();
+                break;
+            default:
+                break;
+        }
         final FDeckChooser brawlDeckChooser = playerPanels.get(slot).getBrawlDeckChooser();
         selectedDeckType = brawlDeckChooser.getSelectedDeckType();
         switch (selectedDeckType){
@@ -827,6 +837,14 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
                 playerPanel.getTinyLeadersDeckChooser().saveState();
                 deckName =  Forge.getLocalizer().getMessage("lblTinyLeadersDeck") + ": "
                         + deck.getName();
+            }
+        }
+        else if (hasVariant(GameType.DuelCommander)) {
+            deck = playerPanel.getDuelCommanderDeck();
+            if (deck != null) {
+                playerPanel.getDuelCommanderDeckChooser().saveState();
+                deckName =  Forge.getLocalizer().getMessage("lblDuelCommanderDeck") + ": "
+                        + playerPanel.getDuelCommanderDeckChooser().getDeck().getName();
             }
         }
         else if (hasVariant(GameType.Brawl)) {

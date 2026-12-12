@@ -2,7 +2,6 @@ package forge.player;
 
 import forge.game.PlanarDice;
 import forge.game.spellability.TargetRestrictions;
-import forge.localinstance.properties.ForgeConstants;
 import forge.util.CardTranslation;
 import forge.util.ITranslatable;
 import forge.util.Lang;
@@ -10,14 +9,23 @@ import forge.util.Localizer;
 import forge.util.PlanarDieText;
 import org.testng.annotations.Test;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 
 import static org.testng.Assert.*;
 
 public class PlanarDieLocalizationShould {
     private static void language(String locale) {
-        Localizer.getInstance().setLanguage(locale, ForgeConstants.LANG_DIR);
-        CardTranslation.preloadTranslation(locale, ForgeConstants.LANG_DIR);
+        Path directory = Path.of("res", "languages");
+        if (!Files.isDirectory(directory)) {
+            directory = Path.of("forge-gui").resolve(directory);
+        }
+        assertTrue(Files.isRegularFile(directory.resolve(locale + ".properties")),
+                "Missing test language resources: " + directory.toAbsolutePath());
+        String languagesDirectory = directory.toAbsolutePath().toString();
+        Localizer.getInstance().setLanguage(locale, languagesDirectory);
+        CardTranslation.preloadTranslation(locale, languagesDirectory);
     }
 
     @Test

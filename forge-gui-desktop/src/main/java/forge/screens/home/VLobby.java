@@ -86,8 +86,7 @@ public class VLobby implements ILobbyView {
             FormatChoices.VARIANTS.stream().map(VariantCheckBox::new).toList();
     private final VariantCheckBox vntVanguard = Iterables.find(vntBoxes, vcb -> vcb.variant == GameType.Vanguard);
 
-    private final FComboBoxPanel<Object> cboFormatPanel =
-            new FComboBoxPanel<>(Localizer.getInstance().getMessage("lblFormat") + ":", FormatChoices.get(true));
+    private final FComboBoxPanel<Object> cboFormatPanel;
     private boolean suppressFormatListener = false;
 
     // Player frame elements
@@ -162,6 +161,7 @@ public class VLobby implements ILobbyView {
 
     public VLobby(final GameLobby lobby) {
         this.lobby = lobby;
+        cboFormatPanel = new FComboBoxPanel<>(Localizer.getInstance().getMessage("lblFormat") + ":", lobby.getAvailableFormatChoices());
         // Create controller first — VLobby.update() and render methods rely on a non-null
         // controller. External callers (e.g. CSubmenuOnlineLobby) pick up the same instance
         // via view.getController().
@@ -907,6 +907,7 @@ public class VLobby implements ILobbyView {
         case Commander:
         case Oathbreaker:
         case TinyLeaders:
+        case DuelCommander:
         case Brawl:
             decksFrame.add(getDeckChooser(playerWithFocus), "grow, push");
             break;
@@ -1314,6 +1315,11 @@ public class VLobby implements ILobbyView {
                 forCommander = true;
                 deckType = iSlot == 0 ? DeckType.TINY_LEADERS_DECK : DeckType.RANDOM_CARDGEN_COMMANDER_DECK;
                 prefKey = FPref.TINY_LEADER_DECK_STATES[iSlot];
+                break;
+            case DuelCommander:
+                forCommander = true;
+                deckType = iSlot == 0 ? DeckType.COMMANDER_DECK : DeckType.RANDOM_CARDGEN_COMMANDER_DECK;
+                prefKey = FPref.COMMANDER_DECK_STATES[iSlot];
                 break;
             case Oathbreaker:
                 forCommander = true;

@@ -71,7 +71,9 @@ public enum GameType {
         deck.getOrCreate(DeckSection.Avatar).add(StaticData.instance().getVariantCards()
                 .getCard("Stonehewer Giant Avatar"), 1);
         return deck;
-    });
+    }),
+    // Append new types so existing network checksum values retain their ordinals.
+    DuelCommander       (DeckFormat.DuelCommander, false, false, false, "lblDuelCommander", "lblDuelCommanderDesc");
 
     private static final EnumSet<GameType> DRAFT_FORMATS = EnumSet.of(Draft, CommanderDraft, QuestDraft, AdventureEvent);
 

@@ -11,7 +11,6 @@ import java.util.concurrent.FutureTask;
 import javax.swing.JList;
 import javax.swing.WindowConstants;
 
-import com.google.common.collect.Lists;
 import org.apache.commons.lang3.StringUtils;
 
 import forge.card.CardStateName;
@@ -21,8 +20,6 @@ import forge.game.card.Card;
 import forge.game.card.CardFaceView;
 import forge.game.card.CardView;
 import forge.game.card.CardView.CardStateView;
-import forge.game.zone.ZoneType;
-import forge.gamemodes.match.Selection;
 import forge.item.InventoryItem;
 import forge.item.PaperCard;
 import forge.model.FModel;
@@ -31,7 +28,6 @@ import forge.toolbox.FOptionPane;
 import forge.util.FSerializableFunction;
 import forge.util.IHasName;
 import forge.util.Localizer;
-import forge.view.arcane.ListCardArea;
 
 public class GuiChoose {
 
@@ -272,23 +268,6 @@ public class GuiChoose {
             e.printStackTrace();
         }
         return new OrderResult<>(null, false);
-    }
-
-    public static List<CardView> manipulateCardList(final CMatchUI gui, final String title, final Iterable<CardView> cards, final Iterable<CardView> manipulable, final ZoneType secondPile) {
-        final Selection before = gui.getSelection();
-        gui.setSelection(new Selection(Lists.newArrayList(manipulable), 0, 0, before.targets(), before.chosen(), before.actionable()));
-        @SuppressWarnings("Convert2Lambda") // Avoid lambdas to maintain compatibility with Android 5 API
-        final Callable<List<CardView>> callable = new Callable<List<CardView>>() {
-            @Override
-            public List<CardView> call()  {
-                return ListCardArea.arrange(gui, title, cards, manipulable, secondPile);
-            }
-        };
-        try {
-            return FThreads.callInEdtAndWaitChoice(callable);
-        } finally {
-            gui.setSelection(before);
-        }
     }
 
 }

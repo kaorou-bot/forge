@@ -342,7 +342,8 @@ public final class NetworkChecksumUtil {
         eligibleProperties = EnumSet.noneOf(TrackableProperty.class);
         for (TrackableProperty prop : getAllProperties()) {
             TrackableType<?> type = prop.getType();
-            if (type == TrackableTypes.CardStateViewType
+            if (prop == TrackableProperty.LockedInCommandZone // Duel Commander is local to this client.
+                    || type == TrackableTypes.CardStateViewType
                     || type == TrackableTypes.CombatViewType
                     || type == TrackableTypes.IPaperCardType
                     || type == TrackableTypes.StackItemViewListType) {

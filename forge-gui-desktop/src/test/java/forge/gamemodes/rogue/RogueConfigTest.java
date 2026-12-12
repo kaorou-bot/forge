@@ -1,5 +1,6 @@
 package forge.gamemodes.rogue;
 
+import static org.mockito.Mockito.when;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNotNull;
 import static org.testng.Assert.assertNull;
@@ -11,12 +12,14 @@ import forge.card.CardMockTestCase;
 import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.gamemodes.rogue.effect.NPCEffect;
+import forge.gamemodes.rogue.effect.RogueEffect;
 import forge.gamemodes.rogue.path.NodeBazaar;
 import forge.gamemodes.rogue.path.NodePlanebound;
 import forge.gamemodes.rogue.path.RoguePath;
 import forge.item.PaperCard;
 import forge.model.FModel;
 import forge.util.ImageUtil;
+import forge.util.Localizer;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -148,6 +151,9 @@ public class RogueConfigTest extends CardMockTestCase {
     @Test
     public void aTraitNameLinksItsRogueCardOverARealCard() {
         NPCEffect trait = NPCEffect.HENZIE_DRAMATIC_ENTRANCE;
+        when(Localizer.getInstance().getLocalizedMetadata(
+                "rogue.mod.NPCEffect.HENZIE_DRAMATIC_ENTRANCE.description", RogueEffect.TRAIT_GAIN_DESCRIPTION))
+                .thenReturn(RogueEffect.TRAIT_GAIN_DESCRIPTION);
         assertNotNull(testData.getCommonCards().getCard("Dramatic Entrance"));
         TextHelper.Part part = TextHelper.parts(trait.getRawDescription(), trait.getEffectCardReference()).stream()
                 .filter(p -> p.text().equals("Dramatic Entrance")).findFirst().orElseThrow();

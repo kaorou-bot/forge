@@ -49,6 +49,7 @@ public class Assets implements Disposable {
 
     private MemoryTrackingAssetManager manager;
     private HashMap<Integer, FSkinFont> fonts;
+    private HashMap<Integer, FSkinFont> cardFonts; //the fonts of the card image renderer, made when first needed
     private LinkedHashMap<String, FImageComplex> cardArtCache;
     private HashMap<String, FImage> avatarImages;
     private HashMap<String, FSkinImageInterface> manaImages;
@@ -158,6 +159,12 @@ public class Assets implements Disposable {
             }
             fonts.clear();
         }
+        if (cardFonts != null) {
+            for (FSkinFont skinFont : cardFonts.values()) {
+                skinFont.dispose();
+            }
+            cardFonts.clear();
+        }
         FSkinFont.disposeIncrementalGenerators();
         Forge.safeDispose(manager);
     }
@@ -216,6 +223,7 @@ public class Assets implements Disposable {
             gifAnimation.stop();
     }
 
+    /** Makes a new buffer on each call, the caller owns it and has to dispose it: disposing its color texture leaves the FBO behind. */
     public FrameBuffer getItemFrameBuffer(final int w, final int h, boolean isCard) {
         FrameBuffer buffer = isCard ? cardFrameBuffer : itemFrameBuffer;
         if (buffer == null) {
@@ -251,6 +259,12 @@ public class Assets implements Disposable {
         if (fonts == null)
             fonts = new HashMap<>();
         return fonts;
+    }
+
+    public HashMap<Integer, FSkinFont> cardFonts() {
+        if (cardFonts == null)
+            cardFonts = new HashMap<>();
+        return cardFonts;
     }
 
     public LinkedHashMap<String, FImageComplex> cardArtCache() {
@@ -799,14 +813,22 @@ public class Assets implements Disposable {
         private int calcFonts() {
             if (!Forge.showFPS)
                 return 0;
-            if (fonts == null || fonts.isEmpty())
+            final int count = (fonts == null ? 0 : fonts.size()) + (cardFonts == null ? 0 : cardFonts.size());
+            if (count == 0)
                 return 0;
-            if (cSF == fonts.size())
+            if (cSF == count)
                 return cSFVal;
-            cSF = fonts.size();
+            cSF = count;
             int val = 0;
-            for (FSkinFont sf : fonts.values()) {
-                val += calcBitmapFont(sf.font);
+            if (fonts != null) {
+                for (FSkinFont sf : fonts.values()) {
+                    val += calcBitmapFont(sf.font);
+                }
+            }
+            if (cardFonts != null) {
+                for (FSkinFont sf : cardFonts.values()) {
+                    val += calcBitmapFont(sf.font);
+                }
             }
             cSFVal = val;
             return cSFVal;

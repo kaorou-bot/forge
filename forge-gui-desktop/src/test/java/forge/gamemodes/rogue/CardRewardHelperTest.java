@@ -1,5 +1,6 @@
 package forge.gamemodes.rogue;
 
+import static org.mockito.Mockito.when;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -9,6 +10,7 @@ import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.item.PaperCard;
 import forge.model.FModel;
+import forge.util.Localizer;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -22,13 +24,18 @@ public class CardRewardHelperTest extends CardMockTestCase {
         PaperCard chosenCard = rewardCards.get(0);
         RogueRun run = createRun(rewardCards, CardRewardHelper.REROLL_BASE_COST);
         AtomicBoolean reroll = new AtomicBoolean(true);
+        when(Localizer.getInstance().getMessage("lblRoguePaidReroll", 2)).thenReturn("Reroll: 2");
+        when(Localizer.getInstance().getMessage("lblRoguePaidReroll", 4)).thenReturn("Reroll: 4");
 
         List<PaperCard> chosenCards = CardRewardHelper.runReward(run, (title, cards, maxSelections,
                 rerollLabel, rerollCost, rerollEnabled, gold) -> {
             if (reroll.getAndSet(false)) {
+                assertEquals(rerollLabel, "Reroll: 2");
                 assertTrue(rerollEnabled);
                 return null;
             }
+            assertEquals(rerollLabel, "Reroll: 4");
+            assertEquals(gold, 0);
             assertTrue(cards.contains(chosenCard));
             return List.of(chosenCard);
         }, false, null, null);
