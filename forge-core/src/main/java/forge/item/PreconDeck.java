@@ -24,6 +24,7 @@ import forge.deck.io.DeckSerializer;
 import forge.deck.io.DeckStorage;
 import forge.util.FileSection;
 import forge.util.FileUtil;
+import forge.util.Localizer;
 import forge.util.storage.StorageReaderFolder;
 
 import java.io.File;
@@ -83,7 +84,11 @@ public class PreconDeck implements InventoryItemFromSet {
     }
 
     public final String getDescription() {
-        return this.description;
+        if (description == null || imageFilename == null) {
+            return description;
+        }
+        // The metadata image identifier is stable across English and translated descriptions.
+        return Localizer.getInstance().getLocalizedMetadata("quest.precon." + imageFilename + ".description", description);
     }
 
     public static class Reader extends StorageReaderFolder<PreconDeck> {

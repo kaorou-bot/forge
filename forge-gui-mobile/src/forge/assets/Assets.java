@@ -14,7 +14,6 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.TextureData;
 import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
@@ -393,7 +392,7 @@ public class Assets implements Disposable {
             return getBlackTexture();
         }
 
-        //internal path can be inside apk or jar..
+        // internal path can be inside apk or jar..
         if (!FileType.Absolute.equals(file.type()) || file.path().contains("fallback_skin")) {
             Texture f = fallback_skins().get(file.path());
             if (f == null) {
@@ -402,12 +401,12 @@ public class Assets implements Disposable {
             }
             return f;
         }
+
         Texture t = manager().get(file.path(), Texture.class, false);
+
         if (t == null) {
-            if (is2D)
-                manager().load(file.path(), Texture.class, new TextureParameter());
-            else
-                manager().load(file.path(), Texture.class, getTextureFilter());
+            TextureParameter filters = is2D ? new TextureParameter() : getTextureFilter();
+            manager().load(file.path(), Texture.class, filters);
             manager().finishLoadingAsset(file.path());
             t = manager().get(file.path(), Texture.class);
         }

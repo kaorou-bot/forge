@@ -7043,5 +7043,1240 @@
     "questId": 50,
     "source": "continue",
     "translation": "继续"
+  },
+  {
+    "questId": 101,
+    "source": "Smash the Guilds",
+    "translation": "粉碎公会"
+  },
+  {
+    "questId": 101,
+    "source": "Kill the ten guild leaders of Ravnica and bring back their cloaks as proof.",
+    "translation": "击败拉尼卡十个公会的首领，带回他们的披风作为凭证。"
+  },
+  {
+    "questId": 101,
+    "source": "Cloak of Orzhova",
+    "translation": "欧佐瓦披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Cloak of Orzhova from Teysa at Orzhov Basilica.",
+    "translation": "前往欧佐夫大教堂，从泰莎手中取得欧佐瓦披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Cloak of Prahv",
+    "translation": "布拉夫披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Cloak of Prahv from Grand Arbiter at Azorius Senate Hall.",
+    "translation": "前往俄佐立参议院，从最高仲裁者手中取得布拉夫披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Cloak of Svogthos",
+    "translation": "苏沃索披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Cloak of Svogthos from Jarad at Golgari Sewers.",
+    "translation": "前往葛加理下水道，从贾雷手中取得苏沃索披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Mantle of Dusk",
+    "translation": "暮色披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Mantle of Dusk from Lazav at Hidden Dimir Base.",
+    "translation": "前往底密尔秘密基地，从拉札夫手中取得暮色披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Novijen Cloak",
+    "translation": "诺维珍披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Novijen Cloak from Prime Speaker Zegana at Simic Breeding Pool.",
+    "translation": "前往析米克滋生之池，从首席议长洁迦娜手中取得诺维珍披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Rix Maadi Cloak",
+    "translation": "锐兹马第披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Rix Maadi Cloak from Rakdos at Rakdos Party Cave.",
+    "translation": "前往拉铎司狂欢洞窟，从拉铎司手中取得锐兹马第披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Skargg Cloak",
+    "translation": "斯卡克披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Skargg Cloak from Borborygmos at Gruul Stomping Grounds.",
+    "translation": "前往古鲁践踏地，从腹音手中取得斯卡克披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Sunhome Cloak",
+    "translation": "阳园披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Sunhome Cloak from Aurelia at Boros Fortress.",
+    "translation": "前往波洛斯要塞，从欧瑞梨手中取得阳园披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Vitu-Ghazi Cloak",
+    "translation": "维图加基披风"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Vitu-Ghazi Cloak from Trostani at Selesnya Garden.",
+    "translation": "前往瑟雷尼亚花园，从卓塔妮手中取得维图加基披风。"
+  },
+  {
+    "questId": 101,
+    "source": "Nivix Vest",
+    "translation": "尼米斯背心"
+  },
+  {
+    "questId": 101,
+    "source": "Take the Nivix Vest from Niv-Mizzet at Izzet Lab.",
+    "translation": "前往伊捷实验室，从尼米捷手中取得尼米斯背心。"
+  },
+  {
+    "questId": 101,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 101,
+    "source": "Bring the items back to $(poi_11).",
+    "translation": "将收集到的物品带回$(poi_11)。"
+  },
+  {
+    "questId": 102,
+    "source": "Revenge on the Gods",
+    "translation": "向诸神复仇"
+  },
+  {
+    "questId": 102,
+    "source": "Kill the ten gods of Theros in the two churches of Nyx, to lift a curse that turns everything to gold.",
+    "translation": "在倪克斯的两座教堂中击败塞洛斯的十位神明，解除将万物变成黄金的诅咒。"
+  },
+  {
+    "questId": 102,
+    "source": "Cloudcrest Cloak",
+    "translation": "云冠披风"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Cloudcrest Cloak from Ephara at First Church of Nyx.",
+    "translation": "前往倪克斯第一教堂，从厄芳拉手中取得云冠披风。"
+  },
+  {
+    "questId": 102,
+    "source": "Lantern-Lit Cloak",
+    "translation": "灯火披风"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Lantern-Lit Cloak from Mogis at First Church of Nyx.",
+    "translation": "前往倪克斯第一教堂，从墨癸斯手中取得灯火披风。"
+  },
+  {
+    "questId": 102,
+    "source": "Pinecrest Cloak",
+    "translation": "松冠披风"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Pinecrest Cloak from Xenagos at First Church of Nyx.",
+    "translation": "前往倪克斯第一教堂，从谢纳戈斯手中取得松冠披风。"
+  },
+  {
+    "questId": 102,
+    "source": "Tranquil Cloak",
+    "translation": "宁静披风"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Tranquil Cloak from Karametra at First Church of Nyx.",
+    "translation": "前往倪克斯第一教堂，从卡拉美特拉手中取得宁静披风。"
+  },
+  {
+    "questId": 102,
+    "source": "Waterveil Cloak",
+    "translation": "水幕披风"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Waterveil Cloak from Phenax at First Church of Nyx.",
+    "translation": "前往倪克斯第一教堂，从斐纳克手中取得水幕披风。"
+  },
+  {
+    "questId": 102,
+    "source": "Amnesiac Prayerbook",
+    "translation": "失忆祈祷书"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Amnesiac Prayerbook from Kruphix at Second Church of Nyx.",
+    "translation": "前往倪克斯第二教堂，从克罗芬斯手中取得失忆祈祷书。"
+  },
+  {
+    "questId": 102,
+    "source": "Ephemeral Prayerbook",
+    "translation": "幻影祈祷书"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Ephemeral Prayerbook from Iroas at Second Church of Nyx.",
+    "translation": "前往倪克斯第二教堂，从伊洛安手中取得幻影祈祷书。"
+  },
+  {
+    "questId": 102,
+    "source": "Nascent Prayerbook",
+    "translation": "新生祈祷书"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Nascent Prayerbook from Pharika at Second Church of Nyx.",
+    "translation": "前往倪克斯第二教堂，从法瑞卡手中取得新生祈祷书。"
+  },
+  {
+    "questId": 102,
+    "source": "Malign Prayerbook",
+    "translation": "恶念祈祷书"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Malign Prayerbook from Athreos at Second Church of Nyx.",
+    "translation": "前往倪克斯第二教堂，从雅睿欧斯手中取得恶念祈祷书。"
+  },
+  {
+    "questId": 102,
+    "source": "Volatile Prayerbook",
+    "translation": "烈变祈祷书"
+  },
+  {
+    "questId": 102,
+    "source": "Take the Volatile Prayerbook from Keranos at Second Church of Nyx.",
+    "translation": "前往倪克斯第二教堂，从刻拉诺斯手中取得烈变祈祷书。"
+  },
+  {
+    "questId": 102,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 102,
+    "source": "Bring the items back to $(poi_11).",
+    "translation": "将收集到的物品带回$(poi_11)。"
+  },
+  {
+    "questId": 103,
+    "source": "The Founder Dragons",
+    "translation": "学院创始巨龙"
+  },
+  {
+    "questId": 103,
+    "source": "Kill the five founder dragons of the Strixhaven colleges.",
+    "translation": "击败创立斯翠海文五所学院的五条巨龙。"
+  },
+  {
+    "questId": 103,
+    "source": "Explorer's Cloak",
+    "translation": "探险家披风"
+  },
+  {
+    "questId": 103,
+    "source": "Take the Explorer's Cloak from Velomachus at Lorehold Classroom.",
+    "translation": "前往衡鉴教室，从维罗玛楚斯手中取得探险家披风。"
+  },
+  {
+    "questId": 103,
+    "source": "Librarian's Robes",
+    "translation": "图书管理员法袍"
+  },
+  {
+    "questId": 103,
+    "source": "Take the Librarian's Robes from Tanazir at Quandrix Classroom.",
+    "translation": "前往量析教室，从塔娜兹尔手中取得图书管理员法袍。"
+  },
+  {
+    "questId": 103,
+    "source": "Oracle's Robes",
+    "translation": "先知法袍"
+  },
+  {
+    "questId": 103,
+    "source": "Take the Oracle's Robes from Shadrix at Silverquill Classroom.",
+    "translation": "前往银毫教室，从莎德莉手中取得先知法袍。"
+  },
+  {
+    "questId": 103,
+    "source": "Witch's Cloak",
+    "translation": "女巫披风"
+  },
+  {
+    "questId": 103,
+    "source": "Take the Witch's Cloak from Beledros at Witherbloom Classroom.",
+    "translation": "前往靡华教室，从贝雷德洛斯手中取得女巫披风。"
+  },
+  {
+    "questId": 103,
+    "source": "Student's Robes",
+    "translation": "学徒法袍"
+  },
+  {
+    "questId": 103,
+    "source": "Take the Student's Robes from Galazeth at Prismari Classroom.",
+    "translation": "前往粹丽教室，从盖拉泽司手中取得学徒法袍。"
+  },
+  {
+    "questId": 103,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 103,
+    "source": "Bring the items back to $(poi_6).",
+    "translation": "将收集到的物品带回$(poi_6)。"
+  },
+  {
+    "questId": 104,
+    "source": "A Better Tomorrow",
+    "translation": "更好的明天"
+  },
+  {
+    "questId": 104,
+    "source": "Defeat the five crime lords of New Capenna.",
+    "translation": "击败新卡佩纳的五位帮派首领。"
+  },
+  {
+    "questId": 104,
+    "source": "Brokers Boots",
+    "translation": "斡旋之靴"
+  },
+  {
+    "questId": 104,
+    "source": "Take the Brokers Boots from Falco Spara at Spara's Headquarters.",
+    "translation": "前往丝芭拉总部，从法尔科丝芭拉手中取得斡旋之靴。"
+  },
+  {
+    "questId": 104,
+    "source": "Cabaretti Kicks",
+    "translation": "街集快靴"
+  },
+  {
+    "questId": 104,
+    "source": "Take the Cabaretti Kicks from Jetmir at Jetmir's Garden.",
+    "translation": "前往杰米尔的花园，从杰米尔手中取得街集快靴。"
+  },
+  {
+    "questId": 104,
+    "source": "Obscura Shoes",
+    "translation": "玄秘之履"
+  },
+  {
+    "questId": 104,
+    "source": "Take the Obscura Shoes from Raffine at Raffine's Tower.",
+    "translation": "前往拉斐茵的高塔，从拉斐茵手中取得玄秘之履。"
+  },
+  {
+    "questId": 104,
+    "source": "Riveteer Greaves",
+    "translation": "勤工护胫"
+  },
+  {
+    "questId": 104,
+    "source": "Take the Riveteer Greaves from Ziatora at Ziatora's Proving Ground.",
+    "translation": "前往兹阿托拉的试炼场，从兹阿托拉手中取得勤工护胫。"
+  },
+  {
+    "questId": 104,
+    "source": "Maestro Loafers",
+    "translation": "绝艺便鞋"
+  },
+  {
+    "questId": 104,
+    "source": "Take the Maestro Loafers from Xander at Xander's Lounge.",
+    "translation": "前往赞德的休息室，从赞德手中取得绝艺便鞋。"
+  },
+  {
+    "questId": 104,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 104,
+    "source": "Bring the items back to $(poi_6).",
+    "translation": "将收集到的物品带回$(poi_6)。"
+  },
+  {
+    "questId": 105,
+    "source": "Revive Gaea",
+    "translation": "复苏盖亚"
+  },
+  {
+    "questId": 105,
+    "source": "Kill the head god of each tower of worship and gather their prayerbooks to restore Gaea.",
+    "translation": "击败各座祭祀塔的主神，集齐他们的祈祷书来复苏盖亚。"
+  },
+  {
+    "questId": 105,
+    "source": "Prayerbook of Fertility",
+    "translation": "丰饶祈祷书"
+  },
+  {
+    "questId": 105,
+    "source": "Take the Prayerbook of Fertility from Ojer Kaslem at Green Tower of Worship.",
+    "translation": "前往绿色祭祀塔，从欧赫卡丝莲姆手中取得丰饶祈祷书。"
+  },
+  {
+    "questId": 105,
+    "source": "Prayerbook of Fortunes",
+    "translation": "机运祈祷书"
+  },
+  {
+    "questId": 105,
+    "source": "Take the Prayerbook of Fortunes from Thassa at Blue Tower of Worship.",
+    "translation": "前往蓝色祭祀塔，从塔萨手中取得机运祈祷书。"
+  },
+  {
+    "questId": 105,
+    "source": "Prayerbook of Ire",
+    "translation": "怒火祈祷书"
+  },
+  {
+    "questId": 105,
+    "source": "Take the Prayerbook of Ire from Purphoros at Red Tower of Worship.",
+    "translation": "前往红色祭祀塔，从普罗烽斯手中取得怒火祈祷书。"
+  },
+  {
+    "questId": 105,
+    "source": "Prayerbook of Return",
+    "translation": "归返祈祷书"
+  },
+  {
+    "questId": 105,
+    "source": "Take the Prayerbook of Return from Tergrid at Black Tower of Worship.",
+    "translation": "前往黑色祭祀塔，从泰格莉手中取得归返祈祷书。"
+  },
+  {
+    "questId": 105,
+    "source": "Prayerbook of Vigor",
+    "translation": "活力祈祷书"
+  },
+  {
+    "questId": 105,
+    "source": "Take the Prayerbook of Vigor from Heliod at White Tower of Worship.",
+    "translation": "前往白色祭祀塔，从赫利欧德手中取得活力祈祷书。"
+  },
+  {
+    "questId": 105,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 105,
+    "source": "Bring the items back to $(poi_6).",
+    "translation": "将收集到的物品带回$(poi_6)。"
+  },
+  {
+    "questId": 106,
+    "source": "The Cheese of Bees",
+    "translation": "蜜蜂乳酪"
+  },
+  {
+    "questId": 106,
+    "source": "Defeat Xira Arien and recover the enchanted cheese that commands the swarms.",
+    "translation": "击败希拉艾琳，夺回能号令蜂群的魔法乳酪。"
+  },
+  {
+    "questId": 106,
+    "source": "Cheese of Bees",
+    "translation": "蜜蜂乳酪"
+  },
+  {
+    "questId": 106,
+    "source": "Take the Cheese of Bees from Xira at Insect Hive.",
+    "translation": "前往虫巢，从希拉手中取得蜜蜂乳酪。"
+  },
+  {
+    "questId": 106,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 106,
+    "source": "Bring the Cheese of Bees back to $(poi_2).",
+    "translation": "将蜜蜂乳酪带回$(poi_2)。"
+  },
+  {
+    "questId": 107,
+    "source": "Slay Vorinclex",
+    "translation": "消灭弗霖凯"
+  },
+  {
+    "questId": 107,
+    "source": "Slay the Phyrexian Praetor Vorinclex.",
+    "translation": "消灭非瑞克西亚魔判官弗霖凯。"
+  },
+  {
+    "questId": 107,
+    "source": "Green Cartouche of Victory",
+    "translation": "绿色凯旋绘符"
+  },
+  {
+    "questId": 107,
+    "source": "Take the Green Cartouche of Victory from Vorinclex at Vorinclex's Maze.",
+    "translation": "前往弗霖凯的迷宫，从弗霖凯手中取得绿色凯旋绘符。"
+  },
+  {
+    "questId": 107,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 107,
+    "source": "Bring the Green Cartouche of Victory back to $(poi_2).",
+    "translation": "将绿色凯旋绘符带回$(poi_2)。"
+  },
+  {
+    "questId": 108,
+    "source": "The Luckiest Clover",
+    "translation": "最幸运的三叶草"
+  },
+  {
+    "questId": 108,
+    "source": "Recover the druids' luckiest clover from the hydra Gargos.",
+    "translation": "从多头龙嘉戈斯手中夺回德鲁伊最幸运的三叶草。"
+  },
+  {
+    "questId": 108,
+    "source": "Take The Luckiest Clover from Gargos at Hydra Lake.",
+    "translation": "前往多头龙之湖，从嘉戈斯手中取得最幸运的三叶草。"
+  },
+  {
+    "questId": 108,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 108,
+    "source": "Bring The Luckiest Clover back to $(poi_2).",
+    "translation": "将最幸运的三叶草带回$(poi_2)。"
+  },
+  {
+    "questId": 109,
+    "source": "Threats to the Forest",
+    "translation": "森林之患"
+  },
+  {
+    "questId": 109,
+    "source": "Defeat Zacama, Nissa and Chatterfang, the three greatest threats to the forest.",
+    "translation": "击败森林的三大威胁：札卡玛、妮莎与啁牙。"
+  },
+  {
+    "questId": 109,
+    "source": "Acorn Amulet",
+    "translation": "橡子护符"
+  },
+  {
+    "questId": 109,
+    "source": "Take the Acorn Amulet from Chatterfang at Squirrel Farm.",
+    "translation": "前往松鼠农场，从啁牙手中取得橡子护符。"
+  },
+  {
+    "questId": 109,
+    "source": "Strider Reins",
+    "translation": "疾行缰绳"
+  },
+  {
+    "questId": 109,
+    "source": "Take the Strider Reins from Zacama at Dinosaur Crater.",
+    "translation": "前往恐龙坑，从札卡玛手中取得疾行缰绳。"
+  },
+  {
+    "questId": 109,
+    "source": "Joraga Boots",
+    "translation": "乔木之靴"
+  },
+  {
+    "questId": 109,
+    "source": "Take the Joraga Boots from Nissa at Sacred Elven Grove.",
+    "translation": "前往妖精圣林，从妮莎手中取得乔木之靴。"
+  },
+  {
+    "questId": 109,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 109,
+    "source": "Bring the items back to $(poi_4).",
+    "translation": "将收集到的物品带回$(poi_4)。"
+  },
+  {
+    "questId": 110,
+    "source": "Slay Jin-Gitaxias",
+    "translation": "消灭金吉塔厦"
+  },
+  {
+    "questId": 110,
+    "source": "Slay the Phyrexian Praetor Jin-Gitaxias.",
+    "translation": "消灭非瑞克西亚魔判官金吉塔厦。"
+  },
+  {
+    "questId": 110,
+    "source": "Blue Cartouche of Victory",
+    "translation": "蓝色凯旋绘符"
+  },
+  {
+    "questId": 110,
+    "source": "Take the Blue Cartouche of Victory from Jin-Gitaxias at Lab of Jin-Gitaxias.",
+    "translation": "前往金吉塔厦的实验室，从金吉塔厦手中取得蓝色凯旋绘符。"
+  },
+  {
+    "questId": 110,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 110,
+    "source": "Bring the Blue Cartouche of Victory back to $(poi_2).",
+    "translation": "将蓝色凯旋绘符带回$(poi_2)。"
+  },
+  {
+    "questId": 111,
+    "source": "A Matter of Time",
+    "translation": "时间问题"
+  },
+  {
+    "questId": 111,
+    "source": "Defeat Teferi and recover his tome of temporal repair.",
+    "translation": "击败泰菲力，夺回他的时流修复典籍。"
+  },
+  {
+    "questId": 111,
+    "source": "Tome of Temporal Repair",
+    "translation": "时流修复典籍"
+  },
+  {
+    "questId": 111,
+    "source": "Take the Tome of Temporal Repair from Teferi at Teferi's Hideout.",
+    "translation": "前往泰菲力的藏身处，从泰菲力手中取得时流修复典籍。"
+  },
+  {
+    "questId": 111,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 111,
+    "source": "Bring the Tome of Temporal Repair back to $(poi_2).",
+    "translation": "将时流修复典籍带回$(poi_2)。"
+  },
+  {
+    "questId": 112,
+    "source": "The Pirate's Ransom",
+    "translation": "海盗的赎金"
+  },
+  {
+    "questId": 112,
+    "source": "Win the map to the hostages from Admiral Beckett Brass.",
+    "translation": "从贝克特铜须司令手中赢得标明人质位置的地图。"
+  },
+  {
+    "questId": 112,
+    "source": "Map to the Hostages",
+    "translation": "人质位置图"
+  },
+  {
+    "questId": 112,
+    "source": "Take the Map to the Hostages from Admiral Brass at High and Dry Docks.",
+    "translation": "前往高旱船坞，从铜须司令手中取得人质位置图。"
+  },
+  {
+    "questId": 112,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 112,
+    "source": "Bring the Map to the Hostages back to $(poi_2).",
+    "translation": "将人质位置图带回$(poi_2)。"
+  },
+  {
+    "questId": 113,
+    "source": "Threats to the Islands",
+    "translation": "海岛之患"
+  },
+  {
+    "questId": 113,
+    "source": "Defeat Urza, Zur and Kiora, the three greatest threats to the islands.",
+    "translation": "击败海岛的三大威胁：克撒、祖尔与奇奥拉。"
+  },
+  {
+    "questId": 113,
+    "source": "Ominous Amulet",
+    "translation": "凶兆护符"
+  },
+  {
+    "questId": 113,
+    "source": "Take the Ominous Amulet from Kiora at Kiora Island.",
+    "translation": "前往奇奥拉岛，从奇奥拉手中取得凶兆护符。"
+  },
+  {
+    "questId": 113,
+    "source": "Reliquary Robes",
+    "translation": "圣物塔法袍"
+  },
+  {
+    "questId": 113,
+    "source": "Take the Reliquary Robes from Zur at Wizard Palace.",
+    "translation": "前往法师宫殿，从祖尔手中取得圣物塔法袍。"
+  },
+  {
+    "questId": 113,
+    "source": "Urza's Bauble",
+    "translation": "克撒的饰品"
+  },
+  {
+    "questId": 113,
+    "source": "Take Urza's Bauble from Urza at Urza's Tower.",
+    "translation": "前往克撒的塔，从克撒手中取得克撒的饰品。"
+  },
+  {
+    "questId": 113,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 113,
+    "source": "Bring the items back to $(poi_4).",
+    "translation": "将收集到的物品带回$(poi_4)。"
+  },
+  {
+    "questId": 114,
+    "source": "A Thousand Chickens",
+    "translation": "一千只鸡"
+  },
+  {
+    "questId": 114,
+    "source": "Slay the dragon Prossh and rescue the stolen livestock.",
+    "translation": "击败巨龙普洛许，救回被掳走的家畜。"
+  },
+  {
+    "questId": 114,
+    "source": "One Thousand Chickens",
+    "translation": "一千只鸡"
+  },
+  {
+    "questId": 114,
+    "source": "Take the One Thousand Chickens from Prossh at Kher Keep.",
+    "translation": "前往喀尔要塞，从普洛许手中取得一千只鸡。"
+  },
+  {
+    "questId": 114,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 114,
+    "source": "Bring the One Thousand Chickens back to $(poi_2).",
+    "translation": "将一千只鸡带回$(poi_2)。"
+  },
+  {
+    "questId": 115,
+    "source": "Slay Urabrask",
+    "translation": "消灭洼巴司"
+  },
+  {
+    "questId": 115,
+    "source": "Slay the Phyrexian Praetor Urabrask.",
+    "translation": "消灭非瑞克西亚魔判官洼巴司。"
+  },
+  {
+    "questId": 115,
+    "source": "Red Cartouche of Victory",
+    "translation": "红色凯旋绘符"
+  },
+  {
+    "questId": 115,
+    "source": "Take the Red Cartouche of Victory from Urabrask at Urabrask's Furnace.",
+    "translation": "前往洼巴司的熔炉，从洼巴司手中取得红色凯旋绘符。"
+  },
+  {
+    "questId": 115,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 115,
+    "source": "Bring the Red Cartouche of Victory back to $(poi_2).",
+    "translation": "将红色凯旋绘符带回$(poi_2)。"
+  },
+  {
+    "questId": 116,
+    "source": "Capture the Flag",
+    "translation": "夺回战旗"
+  },
+  {
+    "questId": 116,
+    "source": "Defeat General Tazri and recover the stolen victory standard.",
+    "translation": "击败塔兹莉将军，夺回失窃的凯旋战旗。"
+  },
+  {
+    "questId": 116,
+    "source": "Victory Standard",
+    "translation": "凯旋战旗"
+  },
+  {
+    "questId": 116,
+    "source": "Take the Victory Standard from General Tazri at Zendikar War Camp.",
+    "translation": "前往赞迪卡军营，从塔兹莉将军手中取得凯旋战旗。"
+  },
+  {
+    "questId": 116,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 116,
+    "source": "Bring the Victory Standard back to $(poi_2).",
+    "translation": "将凯旋战旗带回$(poi_2)。"
+  },
+  {
+    "questId": 117,
+    "source": "Threats to the Mountains",
+    "translation": "山脉之患"
+  },
+  {
+    "questId": 117,
+    "source": "Defeat Kaalia, Krenko and Akul, the three greatest threats to the mountains.",
+    "translation": "击败山脉的三大威胁：卡莉娅、克仑可与阿库尔。"
+  },
+  {
+    "questId": 117,
+    "source": "Courier's Boots",
+    "translation": "信使之靴"
+  },
+  {
+    "questId": 117,
+    "source": "Take the Courier's Boots from Krenko at Goblin War Camp.",
+    "translation": "前往鬼怪军营，从克仑可手中取得信使之靴。"
+  },
+  {
+    "questId": 117,
+    "source": "Outlaw's Hat",
+    "translation": "狂徒之帽"
+  },
+  {
+    "questId": 117,
+    "source": "Take the Outlaw's Hat from Akul at Tarnation.",
+    "translation": "前往塔尔内申，从阿库尔手中取得狂徒之帽。"
+  },
+  {
+    "questId": 117,
+    "source": "Armor of Urami",
+    "translation": "怨深之甲"
+  },
+  {
+    "questId": 117,
+    "source": "Take the Armor of Urami from Kaalia at Church of Kaalia.",
+    "translation": "前往卡莉娅教堂，从卡莉娅手中取得怨深之甲。"
+  },
+  {
+    "questId": 117,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 117,
+    "source": "Bring the items back to $(poi_4).",
+    "translation": "将收集到的物品带回$(poi_4)。"
+  },
+  {
+    "questId": 118,
+    "source": "Slay Elesh Norn",
+    "translation": "消灭艾蕾侬"
+  },
+  {
+    "questId": 118,
+    "source": "Slay the Phyrexian Praetor Elesh Norn.",
+    "translation": "消灭非瑞克西亚魔判官艾蕾侬。"
+  },
+  {
+    "questId": 118,
+    "source": "White Cartouche of Victory",
+    "translation": "白色凯旋绘符"
+  },
+  {
+    "questId": 118,
+    "source": "Take the White Cartouche of Victory from Elesh Norn at Elesh Norn's Basilica.",
+    "translation": "前往艾蕾侬的大教堂，从艾蕾侬手中取得白色凯旋绘符。"
+  },
+  {
+    "questId": 118,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 118,
+    "source": "Bring the White Cartouche of Victory back to $(poi_2).",
+    "translation": "将白色凯旋绘符带回$(poi_2)。"
+  },
+  {
+    "questId": 119,
+    "source": "The Watering Can",
+    "translation": "不竭洒水壶"
+  },
+  {
+    "questId": 119,
+    "source": "Recover the everflowing watering can stolen by Kemba's leonin.",
+    "translation": "夺回肯芭的狮族偷走的不竭洒水壶。"
+  },
+  {
+    "questId": 119,
+    "source": "Everflowing Watering Can",
+    "translation": "不竭洒水壶"
+  },
+  {
+    "questId": 119,
+    "source": "Take the Everflowing Watering Can from Kemba at Leonin Den.",
+    "translation": "前往狮族巢穴，从肯芭手中取得不竭洒水壶。"
+  },
+  {
+    "questId": 119,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 119,
+    "source": "Bring the Everflowing Watering Can back to $(poi_2).",
+    "translation": "将不竭洒水壶带回$(poi_2)。"
+  },
+  {
+    "questId": 120,
+    "source": "The Dusk Legion",
+    "translation": "暮影军团"
+  },
+  {
+    "questId": 120,
+    "source": "Eliminate High Marshal Arguel, leader of the Dusk Legion.",
+    "translation": "消灭暮影军团的首领、大元帅阿古尔。"
+  },
+  {
+    "questId": 120,
+    "source": "Arguel's Bloody Helm",
+    "translation": "阿古尔的染血头盔"
+  },
+  {
+    "questId": 120,
+    "source": "Take Arguel's Bloody Helm from Arguel at Dusk Legion Fortress.",
+    "translation": "前往暮影军团要塞，从阿古尔手中取得阿古尔的染血头盔。"
+  },
+  {
+    "questId": 120,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 120,
+    "source": "Bring Arguel's Bloody Helm back to $(poi_2).",
+    "translation": "将阿古尔的染血头盔带回$(poi_2)。"
+  },
+  {
+    "questId": 121,
+    "source": "Threats to the Plains",
+    "translation": "平原之患"
+  },
+  {
+    "questId": 121,
+    "source": "Defeat Kenrith, Derevi and Giada, the three greatest threats to the plains.",
+    "translation": "击败平原的三大威胁：肯理斯、黛莉薇与吉娅妲。"
+  },
+  {
+    "questId": 121,
+    "source": "Angelic Ring",
+    "translation": "天使之戒"
+  },
+  {
+    "questId": 121,
+    "source": "Take the Angelic Ring from Giada at Heavenly Sky.",
+    "translation": "前往天界，从吉娅妲手中取得天使之戒。"
+  },
+  {
+    "questId": 121,
+    "source": "Valorous Greaves",
+    "translation": "英勇护胫"
+  },
+  {
+    "questId": 121,
+    "source": "Take the Valorous Greaves from Kenrith at Kenrith's Court.",
+    "translation": "前往肯理斯王庭，从肯理斯手中取得英勇护胫。"
+  },
+  {
+    "questId": 121,
+    "source": "Sanctuary Armor",
+    "translation": "庇护之甲"
+  },
+  {
+    "questId": 121,
+    "source": "Take the Sanctuary Armor from Derevi at Aerie.",
+    "translation": "前往高巢，从黛莉薇手中取得庇护之甲。"
+  },
+  {
+    "questId": 121,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 121,
+    "source": "Bring the items back to $(poi_4).",
+    "translation": "将收集到的物品带回$(poi_4)。"
+  },
+  {
+    "questId": 122,
+    "source": "The Bowl of Ancient Blood",
+    "translation": "古血之碗"
+  },
+  {
+    "questId": 122,
+    "source": "Slay Baron Sengir and recover the bowl of ancient blood he stole.",
+    "translation": "消灭辛格男爵，夺回他偷走的古血之碗。"
+  },
+  {
+    "questId": 122,
+    "source": "Bowl of Ancient Blood",
+    "translation": "古血之碗"
+  },
+  {
+    "questId": 122,
+    "source": "Take the Bowl of Ancient Blood from Sengir at Castle Sengir.",
+    "translation": "前往辛格城堡，从辛格手中取得古血之碗。"
+  },
+  {
+    "questId": 122,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 122,
+    "source": "Bring the Bowl of Ancient Blood back to $(poi_2).",
+    "translation": "将古血之碗带回$(poi_2)。"
+  },
+  {
+    "questId": 123,
+    "source": "Slay Sheoldred",
+    "translation": "消灭希欧蕊"
+  },
+  {
+    "questId": 123,
+    "source": "Slay the Phyrexian Praetor Sheoldred.",
+    "translation": "消灭非瑞克西亚魔判官希欧蕊。"
+  },
+  {
+    "questId": 123,
+    "source": "Black Cartouche of Victory",
+    "translation": "黑色凯旋绘符"
+  },
+  {
+    "questId": 123,
+    "source": "Take the Black Cartouche of Victory from Sheoldred at Sheoldred's Stronghold.",
+    "translation": "前往希欧蕊的据点，从希欧蕊手中取得黑色凯旋绘符。"
+  },
+  {
+    "questId": 123,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 123,
+    "source": "Bring the Black Cartouche of Victory back to $(poi_2).",
+    "translation": "将黑色凯旋绘符带回$(poi_2)。"
+  },
+  {
+    "questId": 124,
+    "source": "The Warding Statue",
+    "translation": "守护雕像"
+  },
+  {
+    "questId": 124,
+    "source": "Recover the three stolen pieces of the warding statue from Gisa, Geralf and Wilhelt.",
+    "translation": "从姬沙、基拉夫和维赫特手中夺回失窃的三块守护雕像碎片。"
+  },
+  {
+    "questId": 124,
+    "source": "Warding Statue Torso",
+    "translation": "守护雕像的躯干"
+  },
+  {
+    "questId": 124,
+    "source": "Take the Warding Statue Torso from Geralf at Haunted Fengraf.",
+    "translation": "前往闹鬼荒坟，从基拉夫手中取得守护雕像的躯干。"
+  },
+  {
+    "questId": 124,
+    "source": "Warding Statue Skirt",
+    "translation": "守护雕像的裙部"
+  },
+  {
+    "questId": 124,
+    "source": "Take the Warding Statue Skirt from Gisa at Haunted Fengraf.",
+    "translation": "前往闹鬼荒坟，从姬沙手中取得守护雕像的裙部。"
+  },
+  {
+    "questId": 124,
+    "source": "Warding Statue Arms",
+    "translation": "守护雕像的双臂"
+  },
+  {
+    "questId": 124,
+    "source": "Take the Warding Statue Arms from Wilhelt at Haunted Fengraf.",
+    "translation": "前往闹鬼荒坟，从维赫特手中取得守护雕像的双臂。"
+  },
+  {
+    "questId": 124,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 124,
+    "source": "Bring the items back to $(poi_4).",
+    "translation": "将收集到的物品带回$(poi_4)。"
+  },
+  {
+    "questId": 125,
+    "source": "Threats to the Swamps",
+    "translation": "沼泽之患"
+  },
+  {
+    "questId": 125,
+    "source": "Defeat Edgar Markov, Valgavoth and the Gitrog Monster, the three greatest threats to the swamps.",
+    "translation": "击败沼泽的三大威胁：埃德加马可夫、瓦伽沃与吉特拉蛙怪。"
+  },
+  {
+    "questId": 125,
+    "source": "Bloodsworn Bite",
+    "translation": "血誓之咬"
+  },
+  {
+    "questId": 125,
+    "source": "Take the Bloodsworn Bite from Edgar Markov at Castle Voldaren.",
+    "translation": "前往沃达连城堡，从埃德加马可夫手中取得血誓之咬。"
+  },
+  {
+    "questId": 125,
+    "source": "Sinister Concoction",
+    "translation": "调和恶念"
+  },
+  {
+    "questId": 125,
+    "source": "Take the Sinister Concoction from The Gitrog Monster at Gitrog Bog.",
+    "translation": "前往吉特拉蛙沼泽，从吉特拉蛙怪手中取得调和恶念。"
+  },
+  {
+    "questId": 125,
+    "source": "Mask of Valgavoth",
+    "translation": "瓦伽沃面具"
+  },
+  {
+    "questId": 125,
+    "source": "Take the Mask of Valgavoth from Valgavoth at Church of Valgavoth.",
+    "translation": "前往瓦伽沃教堂，从瓦伽沃手中取得瓦伽沃面具。"
+  },
+  {
+    "questId": 125,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 125,
+    "source": "Bring the items back to $(poi_4).",
+    "translation": "将收集到的物品带回$(poi_4)。"
+  },
+  {
+    "questId": 126,
+    "source": "The Khans of Tarkir",
+    "translation": "鞑契可汗"
+  },
+  {
+    "questId": 126,
+    "source": "Kill the five khans of Tarkir and take their gauntlets.",
+    "translation": "击败鞑契的五位可汗，夺取他们的护手。"
+  },
+  {
+    "questId": 126,
+    "source": "Abzan Gauntlet",
+    "translation": "阿布赞护手"
+  },
+  {
+    "questId": 126,
+    "source": "Take the Abzan Gauntlet from Felothar at Abzan War Camp.",
+    "translation": "前往阿布赞军营，从斐罗萨手中取得阿布赞护手。"
+  },
+  {
+    "questId": 126,
+    "source": "Jeskai Gauntlet",
+    "translation": "洁斯凯护手"
+  },
+  {
+    "questId": 126,
+    "source": "Take the Jeskai Gauntlet from Narset at Jeskai War Camp.",
+    "translation": "前往洁斯凯军营，从娜尔施手中取得洁斯凯护手。"
+  },
+  {
+    "questId": 126,
+    "source": "Mardu Gauntlet",
+    "translation": "玛尔都护手"
+  },
+  {
+    "questId": 126,
+    "source": "Take the Mardu Gauntlet from Zurgo at Mardu War Camp.",
+    "translation": "前往玛尔都军营，从祖高手中取得玛尔都护手。"
+  },
+  {
+    "questId": 126,
+    "source": "Sultai Gauntlet",
+    "translation": "苏勒台护手"
+  },
+  {
+    "questId": 126,
+    "source": "Take the Sultai Gauntlet from Kotis at Sultai War Camp.",
+    "translation": "前往苏勒台军营，从寇缇斯手中取得苏勒台护手。"
+  },
+  {
+    "questId": 126,
+    "source": "Temur Gauntlet",
+    "translation": "铁木尔护手"
+  },
+  {
+    "questId": 126,
+    "source": "Take the Temur Gauntlet from Eshki at Temur War Camp.",
+    "translation": "前往铁木尔军营，从艾什姬手中取得铁木尔护手。"
+  },
+  {
+    "questId": 126,
+    "source": "Claim the reward",
+    "translation": "领取报酬"
+  },
+  {
+    "questId": 126,
+    "source": "Bring the items back to $(poi_6).",
+    "translation": "将收集到的物品带回$(poi_6)。"
   }
 ]

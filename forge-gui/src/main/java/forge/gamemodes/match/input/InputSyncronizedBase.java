@@ -47,6 +47,11 @@ public abstract class InputSyncronizedBase extends InputBase implements InputSyn
     }
 
     public void showAndWait() {
+        showAndWait(null);
+    }
+
+    /** Runs after the input becomes active, before waiting for its answer. */
+    public void showAndWait(final Runnable afterInput) {
         scope = GuiRequestScope.current();
         final GuiRequestScope.Registration cancellation = scope == null ? GuiRequestScope.Registration.NONE
                 : scope.onCancel(() -> {
@@ -58,6 +63,14 @@ public abstract class InputSyncronizedBase extends InputBase implements InputSyn
             if (scope != null) scope.checkActive();
             if (scope != null) requestWait = scope.beginWait();
             getController().getInputQueue().setInput(this);
+            if (afterInput != null) {
+                try {
+                    afterInput.run();
+                } catch (final RuntimeException failure) {
+                    stop();
+                    throw failure;
+                }
+            }
             awaitLatchRelease();
             if (scope != null) scope.checkActive();
             if (cleanupFailure != null) throw cleanupFailure;

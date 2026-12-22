@@ -184,7 +184,7 @@ public class GuiDownloadZipService extends GuiDownloadService {
         }
     }
 
-    public void extract(String zipFilename) {
+    public boolean extract(String zipFilename) {
         extractionSuccessful = false;
         filesExtracted = 0;
         //if assets.zip downloaded successfully, unzip into destination folder
@@ -212,7 +212,7 @@ public class GuiDownloadZipService extends GuiDownloadService {
             try {
                 charset = Charset.forName("IBM437");
             } catch (java.nio.charset.UnsupportedCharsetException e) {
-                // Fallback for environments like iOS/RoboVM that lack legacy charsets
+                // Fall back to UTF-8 when the legacy ZIP charset is unavailable.
                 charset = java.nio.charset.StandardCharsets.UTF_8;
             }
 
@@ -267,9 +267,11 @@ public class GuiDownloadZipService extends GuiDownloadService {
             zipFile.close();
             extractionSuccessful = !cancel && failedCount == 0 && filesExtracted > 0;
             if (extractionSuccessful) { new File(zipFilename).delete(); }
+            return extractionSuccessful;
         }
         catch (final Exception e) {
             e.printStackTrace();
+            return false;
         }
         finally {
             GuiBase.getInterface().preventSystemSleep(false);

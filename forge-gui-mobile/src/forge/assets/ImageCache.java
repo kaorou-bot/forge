@@ -768,6 +768,11 @@ public class ImageCache {
         return Forge.getAssets().getTextureFilter();
     }
 
+    /** Supplies the same managed image load path to Adventure reward and shop views. */
+    public static TextureParameter textureParameterFor(String fileName) {
+        return cardTextureParameter(fileName, true);
+    }
+
     public void unloadCardTextures(boolean removeAll) {
         if (removeAll) {
             try {

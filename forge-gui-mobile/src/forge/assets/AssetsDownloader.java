@@ -371,8 +371,7 @@ public class AssetsDownloader {
             try {
                 // Written only after a verified download, before any old resource is touched.
                 writeAtomically(assetsDir.child(AndroidStartupFiles.INSTALLING), resourceVersion);
-                downloader.extract(archive);
-                if (downloader.wasExtractionSuccessful() && AndroidStartupFiles.hasCoreResources(Paths.get(ASSETS_DIR))) {
+                if (downloader.extract(archive) && AndroidStartupFiles.hasCoreResources(Paths.get(ASSETS_DIR))) {
                     writeAtomically(versionFile, resourceVersion);
                     Files.delete(Paths.get(ASSETS_DIR, AndroidStartupFiles.INSTALLING));
                     installed = true;
