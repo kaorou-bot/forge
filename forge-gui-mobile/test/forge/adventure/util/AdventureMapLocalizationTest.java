@@ -88,7 +88,7 @@ public class AdventureMapLocalizationTest {
                 }
             }
         }
-        assertEquals(keys.size(), 842);
+        assertEquals(keys.size(), 843);
     }
 
     private static void assertUniqueMembers(final JsonValue node, final String path) {
@@ -240,7 +240,7 @@ public class AdventureMapLocalizationTest {
                 }
             }
         }
-        assertEquals(dialogMaps, 90);
+        assertEquals(dialogMaps, 91);
         assertEquals(addedKeys.stream().filter(key -> key.startsWith("adv.oldBorder.dwarvenHold.")).count(), 53L);
         assertEquals(addedKeys.stream().filter(key -> key.startsWith("adv.oldborder.explore.")).count(), 181L);
         assertEquals(addedKeys.stream().filter(key -> key.startsWith("adv.innistrad.opening.")).count(), 20L);

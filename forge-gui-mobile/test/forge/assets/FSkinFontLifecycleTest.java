@@ -1,5 +1,6 @@
 package forge.assets;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 import com.badlogic.gdx.files.FileHandle;
@@ -27,9 +28,21 @@ public class FSkinFontLifecycleTest {
         MobileTestEnvironment.initialize();
     }
 
+    private static FSkinFont unscaledFont() {
+        FSkinFont font = mock(FSkinFont.class, CALLS_REAL_METHODS);
+        try {
+            Field scale = FSkinFont.class.getDeclaredField("scale");
+            scale.setAccessible(true);
+            scale.setFloat(font, 1f);
+            return font;
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("Cannot initialize the native-size font fixture", e);
+        }
+    }
+
     @Test
     public void replacingIncrementalFontReleasesTexturesAndNativeData() {
-        FSkinFont skinFont = mock(FSkinFont.class, CALLS_REAL_METHODS);
+        FSkinFont skinFont = unscaledFont();
         BitmapFont previous = mock(BitmapFont.class);
         FreeTypeBitmapFontData data = mock(FreeTypeBitmapFontData.class);
         when(previous.getData()).thenReturn(data);
@@ -48,7 +61,7 @@ public class FSkinFontLifecycleTest {
 
     @Test
     public void failedReplacementKeepsWorkingFont() {
-        FSkinFont skinFont = mock(FSkinFont.class, CALLS_REAL_METHODS);
+        FSkinFont skinFont = unscaledFont();
         BitmapFont previous = mock(BitmapFont.class);
         skinFont.replaceFont(previous, true);
         skinFont.replaceFont(null, true);
@@ -59,7 +72,7 @@ public class FSkinFontLifecycleTest {
 
     @Test
     public void assetManagerFontIsNotDoubleDisposed() {
-        FSkinFont skinFont = mock(FSkinFont.class, CALLS_REAL_METHODS);
+        FSkinFont skinFont = unscaledFont();
         BitmapFont managedFont = mock(BitmapFont.class);
         skinFont.replaceFont(managedFont, false);
         skinFont.replaceFont(mock(BitmapFont.class), true);
@@ -74,7 +87,7 @@ public class FSkinFontLifecycleTest {
         localizer.setEnglish(false);
         String chineseCancel = localizer.getMessage("lblCancel");
         Forge.locale = "zh-CN";
-        FSkinFont skinFont = mock(FSkinFont.class, CALLS_REAL_METHODS);
+        FSkinFont skinFont = unscaledFont();
         doReturn("中文").when(skinFont).getCharacterSet(anyString());
         BitmapFont previous = mock(BitmapFont.class);
         BitmapFont replacement = mock(BitmapFont.class);

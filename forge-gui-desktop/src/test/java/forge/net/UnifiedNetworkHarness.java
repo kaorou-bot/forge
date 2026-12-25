@@ -342,6 +342,7 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
             clientExecutor = Executors.newFixedThreadPool(remoteClientCount);
             CountDownLatch clientsAttemptedLatch = new CountDownLatch(remoteClientCount);
             CountDownLatch clientsFinishedLatch = new CountDownLatch(remoteClientCount);
+            AtomicInteger finishedClients = new AtomicInteger();
 
             for (int i = 0; i < remoteClientCount; i++) {
                 final int clientIndex = i;
@@ -350,7 +351,7 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
 
                 clientExecutor.submit(() -> runRemoteClientThread(
                         clientIndex, clientName, finalPort,
-                        successfulConnections, clientsAttemptedLatch, clientsFinishedLatch));
+                        successfulConnections, clientsAttemptedLatch, clientsFinishedLatch, finishedClients));
 
                 Thread.sleep(100); // Small stagger between submissions
             }
@@ -397,10 +398,16 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
             waitForRemoteGameCompletion(result, hostedMatch);
 
             // 8. Wait for clients to finish
-            clientsFinishedLatch.await(10, TimeUnit.SECONDS);
+            boolean workersDone = clientsFinishedLatch.await(10, TimeUnit.SECONDS);
 
             // 9. Collect metrics from clients
+            result.finishedClients = finishedClients.get();
             collectRemoteClientMetrics(result);
+            if (!workersDone || result.finishedClients != remoteClientCount) {
+                result.errorMessage = "Not all remote clients completed the game while connected: "
+                        + result.finishedClients + "/" + remoteClientCount;
+                return result;
+            }
 
             // Validate result
             result.success = result.gameCompleted &&
@@ -432,8 +439,9 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
     private void runRemoteClientThread(int clientIndex, String clientName, int port,
                                         AtomicInteger successfulConnections,
                                         CountDownLatch attemptedLatch,
-                                        CountDownLatch finishedLatch) {
+                                        CountDownLatch finishedLatch, AtomicInteger finishedClients) {
         HeadlessNetworkClient client = null;
+        boolean finished = false;
         try {
             // Stagger connections — must be long enough that each client's LoginEvent
             // is fully processed (including updateLobbyState broadcast) before the next
@@ -471,8 +479,13 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
 
                 attemptedLatch.countDown();
 
-                client.waitForGameStart(gameTimeoutMs);
-                client.waitForGameFinish(gameTimeoutMs);
+                finished = client.waitForGameStart(gameTimeoutMs)
+                        && client.waitForGameFinish(gameTimeoutMs) && client.isConnected();
+                if (!finished) {
+                    netLog.error("Client {} failed to finish while connected", clientIndex);
+                    return;
+                }
+                finishedClients.incrementAndGet();
 
                 netLog.info("Client {} finished: {}",
                         clientIndex, client.getMetricsSummary());
@@ -487,7 +500,9 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
             e.printStackTrace();
             attemptedLatch.countDown();
         } finally {
-            if (client != null) {
+            // Peers must stay connected through the final metrics snapshot. Closing one
+            // here broadcasts a reconnect warning to peers still processing game end.
+            if (!finished && client != null) {
                 client.close();
             }
             finishedLatch.countDown();
@@ -726,6 +741,27 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
     private void cleanup() {
         netLog.info("Cleaning up...");
 
+        // Stop hosting before closing peers so intentional teardown cannot start
+        // reconnect timers or send notifications to other departing clients.
+        // Clear player GUIs between games
+        if (server != null) {
+            try {
+                server.clearPlayerGuis();
+            } catch (Exception e) {
+                // Ignore
+            }
+        }
+
+        // Stop server
+        if (server != null && serverRunning.get()) {
+            try {
+                server.stopServer();
+            } catch (Exception e) {
+                // Ignore
+            }
+            serverRunning.set(false);
+        }
+
         // Close clients
         synchronized (remoteClients) {
             for (HeadlessNetworkClient client : remoteClients) {
@@ -759,25 +795,6 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
                 Thread.currentThread().interrupt();
             }
             clientExecutor = null;
-        }
-
-        // Clear player GUIs between games
-        if (server != null) {
-            try {
-                server.clearPlayerGuis();
-            } catch (Exception e) {
-                // Ignore
-            }
-        }
-
-        // Stop server
-        if (server != null && serverRunning.get()) {
-            try {
-                server.stopServer();
-            } catch (Exception e) {
-                // Ignore
-            }
-            serverRunning.set(false);
         }
 
         // Clear last match reference
@@ -819,6 +836,7 @@ public class UnifiedNetworkHarness implements IHasForgeLog {
 
         // Client-side state snapshot (from first remote client, for assertions)
         public int sendErrors;
+        public int finishedClients;
         public boolean clientOpenViewCalled;
         public int clientSetGameViewCount;
         public GameView clientGameView;

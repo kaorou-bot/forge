@@ -61,7 +61,9 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public Predicate<PaperCard> getDeckCardFilter() {
-            return PaperCardPredicates.fromRules(CardRulesPredicates.IS_WHITE);
+            return PaperCardPredicates.fromRules(
+                CardRulesPredicates.IS_WHITE
+                    .and(rules -> !rules.hasKeyword("Devoid")));
         }
 
         @Override
@@ -389,7 +391,9 @@ public enum EventEffect implements RogueEffect {
 
         @Override
         public Predicate<PaperCard> getDeckCardFilter() {
-            return PaperCardPredicates.fromRules(CardRulesPredicates.IS_BLACK);
+            return PaperCardPredicates.fromRules(
+                CardRulesPredicates.IS_BLACK
+                    .and(rules -> !rules.hasKeyword("Devoid")));
         }
 
         @Override

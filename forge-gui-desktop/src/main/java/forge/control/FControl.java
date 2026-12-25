@@ -230,12 +230,13 @@ public enum FControl implements KeyEventDispatcher {
      */
     public void initialize() {
         final ForgePreferences prefs = FModel.getPreferences();
+        boolean checkUpdates = prefs.getPrefBoolean(FPref.CHECK_SNAPSHOT_AT_STARTUP);
 
         // Preloads skin components (using progress bar).
         FSkin.loadFull(true);
 
         try {
-            if (BuildInfo.isDevelopmentVersion() && prefs.getPrefBoolean(FPref.CHECK_SNAPSHOT_AT_STARTUP)) {
+            if (BuildInfo.isDevelopmentVersion() && checkUpdates) {
                 AutoUpdater au = new AutoUpdater(false);
                 if (au.verifyUpdateable()) {
                     snapsVersion = au.getSnapsBuildDate();

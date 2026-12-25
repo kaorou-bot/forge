@@ -1217,7 +1217,7 @@ public class RecordActionsMacroSystem implements IMacroSystem {
     /** A netplay client's controller has no macro system of its own, so its buttons show the state sent here. */
     private void stateChanged() {
         if (playerControllerHuman.isRemoteClient()) {
-            playerControllerHuman.getGui().applyMacroState(new State(isReplaying(), isPaused(), hasRememberedActions()));
+            playerControllerHuman.getGui().applyMacroState(new State(isPaused(), isReplaying(), hasRememberedActions()));
         }
         playerControllerHuman.getInputQueue().updateObservers();
     }

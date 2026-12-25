@@ -38,7 +38,6 @@ import org.apache.commons.lang3.StringUtils;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HashSet;
 import java.util.Map.Entry;
@@ -320,7 +319,7 @@ public enum ColumnDef {
             from -> toDeck(from.getKey()).getLastModified(),
             from -> {
                 final long modified = toDeck(from.getKey()).getLastModified();
-                return modified == 0 ? null : LocalDate.ofInstant(Instant.ofEpochMilli(modified), ZoneId.systemDefault()).toString();
+                return modified == 0 ? null : Instant.ofEpochMilli(modified).atZone(ZoneId.systemDefault()).toLocalDate().toString();
             }),
     DECK_EVENT_TYPE("lblEventType", "lblEventType", 50, false, SortState.ASC,
             from -> eventFormatDisplay(eventTag(from.getKey(), "eventFormat")),

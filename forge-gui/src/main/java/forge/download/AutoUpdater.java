@@ -21,6 +21,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
+import java.util.function.BooleanSupplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -63,12 +64,13 @@ public class AutoUpdater {
         return snapsBuildDate;
     }
 
-    public boolean attemptToUpdate(CompletableFuture<String> cf) {
+    /** @param canExit asks the user whether Forge may close, before an update closes it */
+    public boolean attemptToUpdate(CompletableFuture<String> cf, BooleanSupplier canExit) {
         if (!verifyUpdateable()) {
             return false;
         }
         try {
-            if (downloadUpdate(cf)) {
+            if (downloadUpdate(cf, canExit)) {
                 extractAndRestart();
             }
         } catch (IOException | URISyntaxException | ExecutionException | InterruptedException e) {
@@ -202,7 +204,7 @@ public class AutoUpdater {
         }
     }
 
-    private boolean downloadUpdate(CompletableFuture<String> cf) throws URISyntaxException, IOException, ExecutionException, InterruptedException {
+    private boolean downloadUpdate(CompletableFuture<String> cf, BooleanSupplier canExit) throws URISyntaxException, IOException, ExecutionException, InterruptedException {
         // TODO Change the "auto" to be more auto.
         if (isLoading) {
             // We need to preload enough of a Skins to show a dialog and a button if we're in loading
@@ -215,7 +217,7 @@ public class AutoUpdater {
         String message = localizer.getMessage("lblNewVersionForgeAvailableUpdateConfirm", v, b) + logs;
         final List<String> options = List.of(localizer.getMessage("lblUpdateNow"), localizer.getMessage("lblUpdateLater"));
         if (SOptionPane.showOptionDialog(message, localizer.getMessage("lblNewVersionAvailable"), null, options, 0) == 0) {
-            return downloadFromForge();
+            return canExit.getAsBoolean() && downloadFromForge();
         }
 
         return false;

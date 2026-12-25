@@ -45,6 +45,7 @@ public interface IGuiGame {
     default void updateOperationClockForGame(final int gameId, final String text) {
         if (getGameView() != null && getGameView().getId() == gameId) updateOperationClock(text);
     }
+    int PLANAR_DICE_RESULT_TIMEOUT_MS = 1000;
 
     record OrderResult<T>(List<T> ordered, boolean rememberDecision) implements Serializable {}
 
@@ -167,6 +168,12 @@ public interface IGuiGame {
         message(message, "Forge");
     }
     void message(String message, String title);
+
+    /** Shows a planar die result and returns after the dialog is dismissed. */
+    default boolean showPlanarDiceResult(CardView source, String message, String title) {
+        message(message, title);
+        return true;
+    }
 
     default void showErrorDialog(final String message) {
         showErrorDialog(message, Localizer.getInstance().getMessage("lblError"));

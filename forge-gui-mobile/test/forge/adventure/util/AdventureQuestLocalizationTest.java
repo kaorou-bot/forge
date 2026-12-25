@@ -344,8 +344,8 @@ public class AdventureQuestLocalizationTest {
     public void expansionWorldsHaveExactContextCoverageWithoutChangingRules() {
         final String[] worlds = {"Amonkhet", "Crystal_Kingdoms", "Innistrad",
                 "Realm of Legends", "Shandalar Old Border"};
-        final int[] counts = {23, 53, 52, 53, 57};
-        final int[] mappings = {730, 1409, 1428, 1409, 1547};
+        final int[] counts = {23, 53, 52, 79, 57};
+        final int[] mappings = {730, 1409, 1428, 1656, 1547};
         for (int w = 0; w < worlds.length; w++) {
             final Path directory = root().resolve("forge-gui/res/adventure").resolve(worlds[w]);
             final Array<AdventureQuestData> templates = new Json().fromJson(Array.class,

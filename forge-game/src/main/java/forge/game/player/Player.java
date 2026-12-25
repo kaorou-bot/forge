@@ -3433,6 +3433,9 @@ public class Player extends GameEntity implements Comparable<Player> {
 
         String trigger = "Mode$ PlanarDice | Result$ Planeswalk | TriggerZones$ Command | ValidPlayer$ You | Secondary$ True | " +
                 "TriggerDescription$ " + PlanarDieText.WALK;
+        if (game.getRules().getGameType() == GameType.RogueCommander) {
+            trigger += " | Static$ True";
+        }
         String rolledWalk = "DB$ Planeswalk | Cause$ PlanarDie";
         Trigger planesWalkTrigger = TriggerHandler.parseTrigger(trigger, eff, true);
         planesWalkTrigger.setOverridingAbility(AbilityFactory.getAbility(rolledWalk, eff));

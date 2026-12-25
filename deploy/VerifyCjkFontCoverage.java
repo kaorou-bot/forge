@@ -24,7 +24,7 @@ public final class VerifyCjkFontCoverage {
             Path.of("forge-gui", "res", "adventure", "Shandalar", "languages", "quest-text-zh-CN.json"),
             Path.of("forge-gui", "src", "main", "resources", "forge-community-release-notes-zh-CN.txt"));
     private static final Set<Integer> RUNTIME_NORMALIZED = Set.of(
-            0x0160, 0x02E3, 0x2075, 0x2610, 0xA789, 0x2B689, 0x2B812);
+            0x0160, 0x02E3, 0x2070, 0x2075, 0x2610, 0xA789, 0x2B689, 0x2B812);
 
     private VerifyCjkFontCoverage() {
     }
@@ -52,6 +52,7 @@ public final class VerifyCjkFontCoverage {
                         .forEach(required::add);
             }
         }
+        required.add((int) '^'); // caret notation for unsupported exponent glyphs
         required.add(0x25A1); // runtime replacement for U+2610 BALLOT BOX
 
         List<Integer> missing = new ArrayList<>();

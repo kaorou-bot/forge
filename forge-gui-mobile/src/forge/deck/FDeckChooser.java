@@ -223,7 +223,25 @@ public class FDeckChooser extends FScreen {
             initialize(null, DeckType.RANDOM_DECK);
             break;
         }
-        lstDecks.setSelectionChangedHandler(selectionChangedHandler);
+        lstDecks.setSelectionChangedHandler(event -> {
+            if (selectionChangedHandler != null) {
+                selectionChangedHandler.handleEvent(event);
+            }
+            // The lobby also sets the selection, so only tell the player while they are choosing
+            if (optionPane != null || Forge.getCurrentScreen() == this) {
+                showNoDeckMessage();
+            }
+        });
+    }
+
+    private void showNoDeckMessage() {
+        if (lstDecks.getSelectedItem() instanceof RandomDeckGenerator random) {
+            final String message = random.getNoDeckMessage();
+            if (message != null) {
+                // The Random Deck button also leaves this screen, and a dialog opened before that would be hidden
+                FThreads.invokeInEdtLater(() -> FOptionPane.showMessageDialog(message));
+            }
+        }
     }
 
     private void accept() {
@@ -245,7 +263,7 @@ public class FDeckChooser extends FScreen {
         String selectedDeck = "";
         int index = 0;
         if (lstDecks.getSelectedItem() != null) {
-            selectedDeck = lstDecks.getSelectedItem().getDeck().toString();
+            selectedDeck = lstDecks.getSelectedItem().toString();
             index = lstDecks.getSelectedIndex();
         }
         if (lstDecks.getConfig().getViewIndex() == 1 && firstActivation) {
@@ -363,7 +381,10 @@ public class FDeckChooser extends FScreen {
         }
         if (isGeneratedDeck(selectedDeckType)) {
             Deck generatedDeck = deck.getDeck();
-            if (generatedDeck == null) { return; }
+            if (generatedDeck == null) {
+                showNoDeckMessage();
+                return;
+            }
             generatedDeck = (Deck)generatedDeck.copyTo(""); //prevent deck having a name by default
             editor = new FDeckEditor(getEditorConfig(), generatedDeck);
         } else {

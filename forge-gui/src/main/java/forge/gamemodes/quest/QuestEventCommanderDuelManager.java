@@ -20,7 +20,7 @@ import forge.util.MyRandom;
  * the CommanderDeckGenerator class.
  * Auth. Forge & Imakuni#8015
  */
-public class QuestEventCommanderDuelManager implements QuestEventDuelManagerInterface {
+public class QuestEventCommanderDuelManager implements IQuestEventDuelManager {
     /**
      * The list of all possible Commander variant duels.
      */

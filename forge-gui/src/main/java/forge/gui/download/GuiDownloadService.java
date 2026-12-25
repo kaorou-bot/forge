@@ -37,7 +37,13 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import java.io.*;
 import java.net.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
@@ -47,6 +53,10 @@ import java.util.regex.Pattern;
 public abstract class GuiDownloadService implements Runnable {
     private final Localizer localizer = Localizer.getInstance();
     public static final Proxy.Type[] TYPES = Proxy.Type.values();
+
+    private static final int TIMEOUT_MS = 15_000;
+
+    public enum Failure { NOT_FOUND, RATE_LIMITED, SERVER_ERROR, NO_CONNECTION, OTHER }
 
     //Components passed from GUI component displaying download
     private ITextField txtAddress;
@@ -76,7 +86,7 @@ public abstract class GuiDownloadService implements Runnable {
     protected boolean cancel;
     private final long[] times = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     private int tptr = 0;
-    private int skipped = 0;
+    protected final Map<String, Failure> failures = Collections.synchronizedMap(new LinkedHashMap<>()); // local path -> why it was not saved
     private long lTime = System.currentTimeMillis();
 
     protected GuiDownloadService() {
@@ -119,6 +129,18 @@ public abstract class GuiDownloadService implements Runnable {
 
             FThreads.invokeInEdtLater(() -> btnStart.requestFocusInWindow());
         }
+    }
+
+    /** Finds and downloads the files on the calling thread, for a GUI with no download dialog. */
+    public void run(final IProgressBar progressBar0) throws UnsupportedEncodingException {
+        progressBar = progressBar0;
+        files = getNeededFiles();
+        progressBar.setMaximum(files.size());
+        run();
+    }
+
+    public int getFailureCount() {
+        return failures.size();
     }
 
     protected String getStartOverrideDesc() {
@@ -211,7 +233,7 @@ public abstract class GuiDownloadService implements Runnable {
                 remaining.append(String.format("%02d", t2Go / 1000));
                 sb.append(localizer.getMessage("lblTimeRemaining", remaining));
             } else {
-                sb.append(localizer.getMessage("lblItemsFinished", count, files.size(), skipped));
+                sb.append(localizer.getMessage("lblItemsFinished", count, files.size(), failures.size()));
                 finish();
             }
 
@@ -221,6 +243,9 @@ public abstract class GuiDownloadService implements Runnable {
     }
 
     protected void finish() {
+        if (btnStart == null) {
+            return;
+        }
         btnStart.setText(localizer.getMessage("lblOK"));
         btnStart.setCommand(cmdClose);
         btnStart.setEnabled(true);
@@ -233,11 +258,8 @@ public abstract class GuiDownloadService implements Runnable {
 
         Proxy p = getProxy();
 
-        boolean cardSkipped;
-        int bufferLength;
         int count = 0;
         int totalCount = files.size();
-        byte[] buffer = new byte[1024];
 
         for (Entry<String, String> kv : files.entrySet()) {
             boolean isJPG = true;
@@ -248,7 +270,7 @@ public abstract class GuiDownloadService implements Runnable {
                 break; }
 
             count++;
-            cardSkipped = true; //assume skipped unless saved successfully
+            Failure failure = Failure.OTHER;
             String url = kv.getValue();
 
             String decodedKey = decodeURL(kv.getKey());
@@ -258,7 +280,6 @@ public abstract class GuiDownloadService implements Runnable {
 
             System.out.println(count + "/" + totalCount + " - .." + filePath.substring(filePath.lastIndexOf(subLastIndex)+1));
 
-            FileOutputStream fos = null;
             try {
                 final File base = fileDest.getParentFile();
                 if (ScryfallRateLimiter.isApiUrl(url)) {
@@ -268,17 +289,11 @@ public abstract class GuiDownloadService implements Runnable {
                     ScryfallRateLimiter.awaitCooldownCleared(() -> cancel, this::reportStatus);
                 }
                 if (!cancel && FileUtil.ensureDirectoryExists(base)) { //ensure destination directory exists
-                    URL imageUrl = new URL(url);
-                    HttpURLConnection conn = (HttpURLConnection) imageUrl.openConnection(p);
-                    // Scryfall asks for a descriptive User-Agent and rate-limits harder without one.
-                    conn.setRequestProperty("User-Agent", GuiBase.getInterface().getUserAgent());
-                    // don't allow redirections here -- they indicate 'file not found' on the server
+                    HttpURLConnection conn = openConnection(url, p);
                     // only allow redirections to consume Scryfall API
                     if (ScryfallRateLimiter.isApiUrl(url)) {
                         conn.setInstanceFollowRedirects(true);
                         ScryfallRateLimiter.acquire(url);
-                    } else {
-                        conn.setInstanceFollowRedirects(false);
                     }
                     conn.connect();
 
@@ -288,10 +303,7 @@ public abstract class GuiDownloadService implements Runnable {
                         fullborder = true;
                         conn.disconnect();
                         url = TextUtil.fastReplace(url, ".full.jpg", ".fullborder.jpg");
-                        imageUrl = new URL(url);
-                        conn = (HttpURLConnection) imageUrl.openConnection(p);
-                        conn.setRequestProperty("User-Agent", GuiBase.getInterface().getUserAgent());
-                        conn.setInstanceFollowRedirects(false);
+                        conn = openConnection(url, p);
                         conn.connect();
                     }
 
@@ -305,10 +317,7 @@ public abstract class GuiDownloadService implements Runnable {
                             System.out.println("File not found: .." + url.substring(url.lastIndexOf("/images/")+1));
                         }
                         url = url.substring(0,url.length() - 4) + ".png";
-                        imageUrl = new URL(TextUtil.fastReplace(url, ".fullborder.", ".full."));
-                        conn = (HttpURLConnection) imageUrl.openConnection(p);
-                        conn.setRequestProperty("User-Agent", GuiBase.getInterface().getUserAgent());
-                        conn.setInstanceFollowRedirects(false);
+                        conn = openConnection(TextUtil.fastReplace(url, ".fullborder.", ".full."), p);
                         conn.connect();
                     }
 
@@ -318,23 +327,28 @@ public abstract class GuiDownloadService implements Runnable {
 
                     switch (conn.getResponseCode()) {
                     case HttpURLConnection.HTTP_OK:
-                        fos = new FileOutputStream(fileDest);
-                        InputStream inputStream = conn.getInputStream();
-                        while ((bufferLength = inputStream.read(buffer)) > 0) {
-                            fos.write(buffer, 0, bufferLength);
+                        // moved into place once complete, so closing Forge mid-file leaves no cut-off image
+                        final Path tmp = Paths.get(fileDest.getPath() + ".part");
+                        try (InputStream inputStream = conn.getInputStream()) {
+                            Files.copy(inputStream, tmp, StandardCopyOption.REPLACE_EXISTING);
                         }
-                        cardSkipped = false;
+                        Files.move(tmp, fileDest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                        failure = null;
                         break;
                     case HttpURLConnection.HTTP_NOT_FOUND:
+                        failure = Failure.NOT_FOUND;
                         conn.disconnect();
                         if(url.contains("/images/") && !isJPG && !isLogged)
                             System.out.println("File not found: .." + url.substring(url.lastIndexOf("/images/")+1));
                         break;
                     case 429:
+                        failure = Failure.RATE_LIMITED;
                         ScryfallRateLimiter.noteIfRateLimited(429, url, conn.getHeaderField("Retry-After"));
                         conn.disconnect();
                         break;
                     default:
+                        failure = conn.getResponseCode() >= 500 ? Failure.SERVER_ERROR
+                                : conn.getResponseCode() < 400 ? Failure.NOT_FOUND : Failure.OTHER;
                         conn.disconnect();
                         System.out.println("  Connection failed for url: " + url);
                         break;
@@ -344,10 +358,15 @@ public abstract class GuiDownloadService implements Runnable {
                 }
             }
             catch (final ConnectException ce) {
+                failure = Failure.NO_CONNECTION;
                 System.out.println("  Connection refused for url: " + url);
             }
             catch (final MalformedURLException mURLe) {
                 System.out.println("  Error - possibly missing URL for: " + fileDest.getName());
+            }
+            catch (final SocketException | SocketTimeoutException | UnknownHostException ex) {
+                failure = Failure.NO_CONNECTION;
+                Logger.error(ex, "Error downloading pictures");
             }
             catch (final FileNotFoundException fnfe) {
                 String formatStr = "  Error - the LQ picture %s could not be found on the server. [%s] - %s";
@@ -356,24 +375,25 @@ public abstract class GuiDownloadService implements Runnable {
             catch (final Exception ex) {
                 Logger.error(ex, "Error downloading pictures");
             }
-            finally {
-                if (fos != null) {
-                    try {
-                        fos.close();
-                    }
-                    catch (IOException e) {
-                        System.out.println("  Error closing output stream");
-                    }
-                }
-            }
 
-            update(count);
-            if (cardSkipped) {
-                skipped++;
+            if (failure != null) {
+                failures.put(kv.getKey(), failure);
             }
+            update(count);
         }
 
         GuiBase.getInterface().preventSystemSleep(false);
+    }
+
+    private static HttpURLConnection openConnection(String url, Proxy proxy) throws IOException {
+        HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection(proxy);
+        // Scryfall asks for a descriptive User-Agent and rate-limits harder without one.
+        conn.setRequestProperty("User-Agent", GuiBase.getInterface().getUserAgent());
+        // don't allow redirections here -- they indicate 'file not found' on the server
+        conn.setInstanceFollowRedirects(false);
+        conn.setConnectTimeout(TIMEOUT_MS);
+        conn.setReadTimeout(TIMEOUT_MS);
+        return conn;
     }
 
     @SuppressWarnings("deprecation")

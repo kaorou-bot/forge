@@ -247,6 +247,8 @@ public class NetworkPlayIntegrationTest implements IHasForgeLog {
                         playerCount + "-player clients should receive Forge delta packets");
                 Assert.assertEquals(result.sendErrors, 0,
                         playerCount + "-player game should not add server send errors");
+                Assert.assertEquals(result.finishedClients, playerCount - 1, result.toSummary());
+                Assert.assertTrue(result.success, result.toSummary());
             }
         }
     }

@@ -13,7 +13,10 @@ import java.util.Map;
 
 public interface IMacroSystem {
     /** What the host's macro system is doing, sent to a netplay client so its macro buttons can show it. */
-    record State(boolean replaying, boolean paused, boolean hasActions) implements Serializable { }
+    record State(boolean recording, boolean replaying, boolean hasActions) implements Serializable {
+        // Manual recording ended; the existing wire flag now carries playback pause.
+        public boolean paused() { return replaying && recording; }
+    }
 
     void addRememberedAction(PlayerAction action);
     // Wire compatibility with manual recording and step requests from older clients.

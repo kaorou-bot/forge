@@ -405,6 +405,15 @@ public class ProtocolGuiGame extends NetworkGuiGame implements IHasForgeLog {
     }
 
     @Override
+    public boolean showPlanarDiceResult(final CardView source, final String message, final String title) {
+        if (source != null) {
+            return confirm(source, message, true, java.util.Collections.singletonList(forge.util.Localizer.getInstance().getMessage("lblOK")));
+        }
+        message(message, title);
+        return true;
+    }
+
+    @Override
     public void showErrorDialog(final String message, final String title) {
         send(ProtocolMethod.showErrorDialog, message, title);
     }
